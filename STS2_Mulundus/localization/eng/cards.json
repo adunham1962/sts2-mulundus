@@ -145,8 +145,6 @@
   "STS2_MULUNDUS-NECROTIC_WAVE.title": "Necrotic Wave",
   "STS2_MULUNDUS-BLOOD_WARP.description": "Gain {IntangiblePower:diff()} [gold]Intangible[/gold].\nLose {LoseHp:diff()} max HP.",
   "STS2_MULUNDUS-BLOOD_WARP.title": "Blood Warp",
-  "STS2_MULUNDUS-VIOLENT_FRENZY.description": "Deal {Damage:diff()} damage {hits:diff()} times to ALL enemies.\nCosts {Energy:energyIcons()} less to play equal to the amount of [gold]Debuffs[/gold] you've gained this turn.",
-  "STS2_MULUNDUS-VIOLENT_FRENZY.title": "Violent Frenzy",
   "STS2_MULUNDUS-DREAD_ARMAMENT.description": "Deal {Damage:diff()} damage.\nGain {Block:diff()} [gold]Block[/gold].\nExhaust {ExhaustAmount:diff()} random {ExhaustAmount:plural:card|cards} from your [gold]Draw Pile[/gold]. Add {ExhaustAmount:plural:that|those} {ExhaustAmount:plural:card's|cards's} damage and [gold]Block[/gold] to this card this combat.",
   "STS2_MULUNDUS-DREAD_ARMAMENT.title": "Dread Armament",
   "STS2_MULUNDUS-CHANNEL.description": "Gain {Energy:energyIcons()}.",

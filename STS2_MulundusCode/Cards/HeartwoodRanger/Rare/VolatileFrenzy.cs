@@ -11,6 +11,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Rare;
 [Pool(typeof(HeartwoodRangerCardPool))]
 public class VolatileFrenzy : HeartWoodRangerCard
 {
+    
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/volatile_frenzy.png";
     public VolatileFrenzy() : base(6, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
     {
         WithDamage(3);
