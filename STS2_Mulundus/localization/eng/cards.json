@@ -234,7 +234,7 @@
   "STS2_MULUNDUS-UNARMORED_DEFENSE.title": "Unarmored Defense",
   "STS2_MULUNDUS-DIVINE_FLARE.description": "Deal {Damage:diff()} damage to ALL enemies.\nIf you are [gold]Balanced[/gold], heal {Heal:diff()} HP.",
   "STS2_MULUNDUS-DIVINE_FLARE.title": "Divine Flare",
-  "STS2_MULUNDUS-DIVINE_THAUMATURGE.description": "Add a random Power into your [gold]Hand[/gold]. It's free to play this turn.",
+  "STS2_MULUNDUS-DIVINE_THAUMATURGE.description": "Add a random Power into your [gold]Hand[/gold]. If you are [gold]Balanced[/gold], it costs 0 {energyPrefix:energyIcons(1)}.",
   "STS2_MULUNDUS-DIVINE_THAUMATURGE.title": "Divine Thaumaturge",
   "STS2_MULUNDUS-FLUID_FORM.description": "Whenever you play a card that costs less than its original cost, draw a card.",
   "STS2_MULUNDUS-FLUID_FORM.title": "Fluid Form",
@@ -264,7 +264,7 @@
   "STS2_MULUNDUS-FLOOD.title": "Flood",
   "STS2_MULUNDUS-GUIDANCE.description": "Your next attack deals {GuidancePower:diff()} additional damage.",
   "STS2_MULUNDUS-GUIDANCE.title": "Guidance",
-  "STS2_MULUNDUS-TIDAL_UPPERCUT.description": "Deal {Damage:diff()} damage.\nApply {WeakPower:diff()} [gold]Weak[/gold] if the last card you played was a skill.",
+  "STS2_MULUNDUS-TIDAL_UPPERCUT.description": "Deal {Damage:diff()} damage.\nApply {WeakPower:diff()} [gold]Weak[/gold] if the last card you played was an attack.\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] if the last card you played was a skill.",
   "STS2_MULUNDUS-TIDAL_UPPERCUT.title": "Tidal Uppercut",
   "STS2_MULUNDUS-GRASPING_VINES.description": "Deal {Damage:diff()} damage and apply {ConstrictPower:diff()} [gold]Constrict[/gold] to ALL enemies.",
   "STS2_MULUNDUS-GRASPING_VINES.title": "Grasping Vines",
@@ -366,5 +366,7 @@
   "STS2_MULUNDUS-CUTTING_WAVE.description": "Deal {Damage:diff()} damage. Deal additional damage equal to your [gold]Dexterity[/gold].",
   "STS2_MULUNDUS-CUTTING_WAVE.title": "Cutting Wave",
   "STS2_MULUNDUS-TSUNAMI.description": "[gold]Consume[/gold] ALL [gold]Drenched[/gold].\nDeal {CalculatedDamage:diff()} damage. Deal {ExtraDamage:diff()} additional damage for each [gold]Drenched[/gold] you consume.\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] to EVERYONE.",
-  "STS2_MULUNDUS-TSUNAMI.title": "Tsunami"
+  "STS2_MULUNDUS-TSUNAMI.title": "Tsunami",
+  "STS2_MULUNDUS-OPEN_A_TAVERN.description": "Add 5 Crisp Ales into your [gold]Draw Pile[/gold].\nAt the end of combat, gain [gold]Gold[/gold] equal to the number of Crisp Ale in your [gold]Exhaust Pile[/gold] and [purple]Tipsy[/purple] cards in ANY [gold]Pile[/gold].",
+  "STS2_MULUNDUS-OPEN_A_TAVERN.title": "Open a Tavern"
 }

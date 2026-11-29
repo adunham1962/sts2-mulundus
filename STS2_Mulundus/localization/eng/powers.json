@@ -112,5 +112,8 @@
   "STS2_MULUNDUS-WATER_BREATHING_POWER.title": "Water Breathing",
   "STS2_MULUNDUS-HANGOVER_POWER.description": "Next turn, lose [blue]1[/blue] [gold]Dexterity[/gold].",
   "STS2_MULUNDUS-HANGOVER_POWER.smartDescription": "Next turn, lose {Amount} [gold]Dexterity[/gold].",
-  "STS2_MULUNDUS-HANGOVER_POWER.title": "Impending Hangover"
+  "STS2_MULUNDUS-HANGOVER_POWER.title": "Impending Hangover",
+  "STS2_MULUNDUS-TAVERN_EARNINGS_POWER.description": "At the end of combat, gain [gold]Gold[/gold] equal to the number of Crisp Ale in your [gold]Exhaust Pile[/gold] and [purple]Tipsy[/purple] cards in ANY [gold]Pile[/gold].",
+  "STS2_MULUNDUS-TAVERN_EARNINGS_POWER.smartDescription": "At the end of combat, gain [gold]Gold[/gold] equal to the number of Crisp Ale in your [gold]Exhaust Pile[/gold] and [purple]Tipsy[/purple] cards in ANY [gold]Pile[/gold].",
+  "STS2_MULUNDUS-TAVERN_EARNINGS_POWER.title": "Tavern Earnings"
 }

@@ -9,6 +9,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class DivineThaumaturge : EmeraldMonkCard
 {
+    protected override bool ShouldGlowGoldInternal => ShouldGlowGoldFromBalance;
+    protected override bool HasBalanceEffect => true;
 
     public DivineThaumaturge() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
@@ -22,7 +24,11 @@ public class DivineThaumaturge : EmeraldMonkCard
         var card = CardFactory.GetDistinctForCombat(Owner, Owner.Character.CardPool.GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint).Where(c => c.Type == CardType.Power), 1, Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault();
         if (card == null)
             return;
-        card.SetToFreeThisTurn();
+        if (TreatAsBalancedWhilePlaying)
+        {
+            card.SetToFreeThisTurn();
+        }
+        
         await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner);
     }
 

@@ -1,7 +1,9 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using STS2_Mulundus.STS2_MulundusCode.Enchantments;
@@ -31,6 +33,14 @@ public class CrispAle : ConstructedCardModel
         await CommonActions.ApplySelf<ConstitutionPower>(choiceContext, this);
         var card = (await CommonActions.Draw(this, choiceContext)).LastOrDefault();
         if (card != null) CardCmd.Enchant<Tipsy>(card, 1);
+    }
+    
+    public static IEnumerable<CrispAle> Create(Player owner, decimal amount, ICombatState combatState)
+    {
+        var crispAleList = new List<CrispAle>();
+        for (var index = 0; index < amount; ++index)
+            crispAleList.Add(combatState.CreateCard<CrispAle>(owner));
+        return crispAleList;
     }
 
     protected override void OnUpgrade()
