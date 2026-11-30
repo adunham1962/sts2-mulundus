@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using STS2_Mulundus.STS2_MulundusCode.Cards.Ancient;
 
@@ -28,7 +29,6 @@ public class PressurizedMagma : STS2_MulundusRelic
     
     private bool _isActivating;
     
-    [SavedProperty]
     private int CardsPlayedThisTurn
     {
         get => _cardsPlayedThisTurn;
@@ -90,7 +90,6 @@ public class PressurizedMagma : STS2_MulundusRelic
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         if (!DoesCardCountForRelic(cardPlay.Card)) return;
-        CardsPlayedThisTurn++;
         if (CardsPlayedThisTurn != 4) return;
         var magmaSurge = ModelDb.Card<MagmaSurge>();
         var cardPileAddResult = await CardPileCmd.AddGeneratedCardToCombat(Owner.Creature.CombatState?.CreateCard(magmaSurge, Owner)!, PileType.Discard, Owner);
@@ -100,6 +99,19 @@ public class PressurizedMagma : STS2_MulundusRelic
     public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side != Owner.Creature.Side) return Task.CompletedTask;
+        CardsPlayedThisTurn = 0;
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        if (side != Owner.Creature.Side) return Task.CompletedTask;
+        CardsPlayedThisTurn = 0;
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
         CardsPlayedThisTurn = 0;
         return Task.CompletedTask;
     }
