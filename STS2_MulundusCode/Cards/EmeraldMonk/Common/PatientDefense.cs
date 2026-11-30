@@ -11,6 +11,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Common;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class PatientDefense : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/patient_defense.png";
     public int RetainedThisCombat = 0;
     
     public PatientDefense() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)

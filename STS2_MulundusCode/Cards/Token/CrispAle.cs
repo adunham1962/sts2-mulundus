@@ -32,7 +32,7 @@ public class CrispAle : ConstructedCardModel
         await CommonActions.ApplySelf<HangoverPower>(choiceContext, this);
         await CommonActions.ApplySelf<ConstitutionPower>(choiceContext, this);
         var card = (await CommonActions.Draw(this, choiceContext)).LastOrDefault();
-        if (card != null) CardCmd.Enchant<Tipsy>(card, 1);
+        if (card != null && card.Type != CardType.Curse && card.Type != CardType.Quest && card.Type != CardType.None) CardCmd.Enchant<Tipsy>(card, 1);
     }
     
     public static IEnumerable<CrispAle> Create(Player owner, decimal amount, ICombatState combatState)

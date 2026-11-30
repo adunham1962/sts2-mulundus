@@ -7,7 +7,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class DrunkenFist : EmeraldMonkCard
 {
-    
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/drunken_fist.png";
     public DrunkenFist() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithCalculatedDamage(8, 8, (card, _) => card.EnergyCost.GetResolved() != 1 ? 2 : 0);
