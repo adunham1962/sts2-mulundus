@@ -10,7 +10,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Ancients;
 public class TheEternalForge : CustomAncientModel
 {
     protected override OptionPools MakeOptionPools => new([
-        AncientOption<EternitysResolve>()
+        AncientOption<EternitysResolve>(weight: 20),
+        AncientOption<ForgesFumingCoals>(weight: 80)
     ],[
         AncientOption<ReforgedArmory>()
     ],[
