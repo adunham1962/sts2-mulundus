@@ -10,6 +10,11 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class DexterousAttacksPower : CustomPowerModel
 {
+    
+    // ARTIST: Midjourney
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/dextrous_attacks_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/dextrous_attacks_power.png";
+    
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {

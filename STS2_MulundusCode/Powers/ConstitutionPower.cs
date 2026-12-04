@@ -13,7 +13,10 @@ public class ConstitutionPower : CustomPowerModel
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-
+    // ARTIST: Three musketeers (flaticon.com)
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/constitution_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/constitution_power.png";
+    
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {

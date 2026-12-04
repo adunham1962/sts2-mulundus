@@ -161,7 +161,7 @@
   "STS2_MULUNDUS-SURVIVAL_OF_THE_FITTEST.title": "Survival of the Fittest",
   "STS2_MULUNDUS-POISONED_BARBS.description": "Whenever you [gold]Block[/gold] damage while you have [gold]Thorns[/gold], apply {PoisonBarbsPower:diff()} [gold]Poison[/gold] to the enemy.",
   "STS2_MULUNDUS-POISONED_BARBS.title": "Poisoned Barbs",
-  "STS2_MULUNDUS-EXACT_VENGEANCE.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage for each time an enemy attacked you last turn.",
+  "STS2_MULUNDUS-EXACT_VENGEANCE.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage for each time an enemy attacked you this combat.",
   "STS2_MULUNDUS-EXACT_VENGEANCE.title": "Exact Vengeance",
   "STS2_MULUNDUS-HUNTERS_MARK.description": "Attacks deal {HuntersMarkPower:diff()} additional damage to the enemy.\nWhenever an enemy dies, return this card from your [gold]Exhaust Pile[/gold] into your [gold]Hand[/gold].",
   "STS2_MULUNDUS-HUNTERS_MARK.title": "Hunter's Mark",

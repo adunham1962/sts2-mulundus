@@ -15,7 +15,10 @@ public class DeflectAttacksPower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
     
-
+    // ARTIST: Leremy (flaticon.com)
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/deflect_attacks_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/deflect_attacks_power.png";
+    
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
         Creature? dealer, CardModel? cardSource)
     {

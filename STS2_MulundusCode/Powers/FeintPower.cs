@@ -11,7 +11,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class FeintPower : CustomPowerModel
 {
-
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/feint_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/feint_power.png";
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side == CombatSide.Player)

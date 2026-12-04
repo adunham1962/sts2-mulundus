@@ -10,6 +10,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class EmpoweredStrikesPower : CustomPowerModel
 {
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/empowered_strikers_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/empowered_strikes_power.png";
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 

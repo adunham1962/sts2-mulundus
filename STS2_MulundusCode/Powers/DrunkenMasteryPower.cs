@@ -9,6 +9,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class DrunkenMasteryPower : CustomPowerModel
 {
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/drunken_mastery_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/drunken_mastery_power.png";
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Single;
 

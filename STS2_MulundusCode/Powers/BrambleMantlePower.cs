@@ -12,6 +12,10 @@ public class BrambleMantlePower() : STS2_MulundusPower()
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    
+    // ARTIST: Aranagraphics (flaticon.com)
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/bramble_mantle_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/bramble_mantle_power.png";
 
     public override async Task AfterBlockGained(Creature creature, decimal amount, ValueProp props, CardModel? cardSource)
     {

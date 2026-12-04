@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
@@ -21,14 +22,11 @@ public class ForgesFumingCoals() : STS2_MulundusRelic
     public override async Task AfterObtained()
     {
         var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 3);
-
-        foreach (var card in (await CardSelectCmd.FromDeckForTransformation(Owner, prefs)).ToList())
+        var enchantment = ModelDb.Enchantment<Fumes>();
+        foreach (var card in (await CardSelectCmd.FromDeckForEnchantment(Owner, enchantment, 1, prefs)).ToList())
         {
-            CardCmd.Enchant<Fumes>(card, 1M);
-            var child = NCardEnchantVfx.Create(card);
-            if (child == null) continue;
-            var instance = NRun.Instance;
-            instance?.GlobalUi.CardPreviewContainer.AddChildSafely(child);
+            CardCmd.Enchant(enchantment.ToMutable(), card, 1);
+            CardCmd.Preview(card);
         }
     }
 }
