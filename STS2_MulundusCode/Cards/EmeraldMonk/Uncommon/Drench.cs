@@ -10,6 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 public class Drench : EmeraldMonkCard
 {
 
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/drench.png";
     public Drench() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithPower<DrenchedPower>(6);

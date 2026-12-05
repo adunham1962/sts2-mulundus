@@ -12,7 +12,7 @@ public class ControlWater : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/control_water.png";
     public ControlWater() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithKeyword(MulundusKeywords.Absorb);
+        WithKeyword(MulundusKeywords.Consume);
         WithKeyword(EmeraldMonkKeywords.Flow);
     }
 

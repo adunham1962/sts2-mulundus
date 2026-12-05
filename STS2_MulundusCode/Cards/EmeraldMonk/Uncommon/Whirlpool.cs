@@ -8,6 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class Whirlpool : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/whirlpool.png";
 
     public Whirlpool() : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
     {

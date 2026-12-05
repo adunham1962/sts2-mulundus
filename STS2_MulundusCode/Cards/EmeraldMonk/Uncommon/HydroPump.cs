@@ -8,6 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class HydroPump : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/hydro_pump.png";
     public HydroPump() : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithCalculatedDamage(10, 10, (card, _) => CombatManager.Instance.History.CardPlaysFinished.Last(e => e.Actor == card.Owner.Creature).CardPlay.Card.Type == CardType.Power ? 1 : 0);

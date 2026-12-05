@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8yr821pwa3ke"
-path="res://.godot/imported/card.png-11507ed467b6504f039aa7e1a6211b34.ctex"
+uid="uid://b3omske3q7bmv"
+path="res://.godot/imported/hydro_pump.png-8ef01411948474447a7ef793adbed10b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_Mulundus/images/card_portraits/card.png"
-dest_files=["res://.godot/imported/card.png-11507ed467b6504f039aa7e1a6211b34.ctex"]
+source_file="res://STS2_Mulundus/images/card_portraits/hydro_pump.png"
+dest_files=["res://.godot/imported/hydro_pump.png-8ef01411948474447a7ef793adbed10b.ctex"]
 
 [params]
 

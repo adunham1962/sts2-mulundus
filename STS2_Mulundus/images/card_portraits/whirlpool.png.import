@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbo5jkf61eg8d"
-path="res://.godot/imported/Cilef Base.png-716bf7ebdb3f6179256d60c61fc66b20.ctex"
+uid="uid://rgo0epu57lsf"
+path="res://.godot/imported/whirlpool.png-1aedb2af20e81b22277a03dbb850f0c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_Mulundus/images/card_portraits/Cilef Base.png"
-dest_files=["res://.godot/imported/Cilef Base.png-716bf7ebdb3f6179256d60c61fc66b20.ctex"]
+source_file="res://STS2_Mulundus/images/card_portraits/whirlpool.png"
+dest_files=["res://.godot/imported/whirlpool.png-1aedb2af20e81b22277a03dbb850f0c5.ctex"]
 
 [params]
 

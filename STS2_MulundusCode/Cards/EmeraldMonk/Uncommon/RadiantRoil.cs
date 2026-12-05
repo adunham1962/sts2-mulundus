@@ -9,6 +9,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class RadiantRoil : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/radiant_roil.png";
     public RadiantRoil() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithTip(EmeraldMonkKeywords.Balanced);
