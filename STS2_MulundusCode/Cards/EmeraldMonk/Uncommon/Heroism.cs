@@ -10,7 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 public class Heroism : EmeraldMonkCard
 {
     protected override bool ShouldGlowGoldInternal => ShouldGlowGoldFromBalance;
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/heroism.png";
     public Heroism() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<WisdomPower>(2);

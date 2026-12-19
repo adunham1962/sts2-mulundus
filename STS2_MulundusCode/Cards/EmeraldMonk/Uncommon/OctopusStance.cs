@@ -11,7 +11,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class OctopusStance : EmeraldMonkCard
 {
-    
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/octopus_stance.png";
     public OctopusStance() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithKeyword(EmeraldMonkKeywords.Sink);

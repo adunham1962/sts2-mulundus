@@ -12,6 +12,7 @@ public class DivineThaumaturge : EmeraldMonkCard
     protected override bool ShouldGlowGoldInternal => ShouldGlowGoldFromBalance;
     protected override bool HasBalanceEffect => true;
 
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/divine_thaumaturge.png";
     public DivineThaumaturge() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithKeyword(CardKeyword.Exhaust);

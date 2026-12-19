@@ -10,6 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Special;
 [Pool(typeof(TokenCardPool))]
 public class RainBarrage : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/rain_barrage.png";
     public RainBarrage() : base(1, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
     {
         WithDamage(1);

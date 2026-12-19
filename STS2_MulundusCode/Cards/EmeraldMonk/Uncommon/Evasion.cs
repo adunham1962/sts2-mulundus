@@ -10,7 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class Evasion : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/evasion.png";
     public Evasion() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithEnergy(1);
