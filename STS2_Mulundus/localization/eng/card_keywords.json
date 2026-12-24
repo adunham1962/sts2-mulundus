@@ -14,5 +14,9 @@
   "STS2_MULUNDUS-ABSORB.description": "Remove a power from one or more enemies, and gain that much of that power.",
   "STS2_MULUNDUS-ABSORB.title": "Absorb",
   "STS2_MULUNDUS-CONSUME.description": "Remove and use the amount of target power, ability, etc.",
-  "STS2_MULUNDUS-CONSUME.title": "Consume"
+  "STS2_MULUNDUS-CONSUME.title": "Consume",
+  "STS2_MULUNDUS-DEXTEROUS.description": "This attack deals additional damage equal to your [gold]Dexterity[/gold] rather than your [gold]Strength[/gold].",
+  "STS2_MULUNDUS-DEXTEROUS.title": "Dexterous",
+  "STS2_MULUNDUS-BRUTISH.description": "This card gains additional [gold]Block[/gold] equal to your [gold]Strength[/gold] rather than your [gold]Dexterity[/gold].",
+  "STS2_MULUNDUS-BRUTISH.title": "Brutish"
 }

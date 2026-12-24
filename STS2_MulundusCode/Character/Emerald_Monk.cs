@@ -5,10 +5,10 @@ using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Basic;
 using STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Common;
-using STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 using STS2_Mulundus.STS2_MulundusCode.Extensions;
 using STS2_Mulundus.STS2_MulundusCode.Relics;
 
