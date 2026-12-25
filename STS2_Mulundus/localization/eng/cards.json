@@ -262,7 +262,7 @@
   "STS2_MULUNDUS-FLOOD.title": "Flood",
   "STS2_MULUNDUS-GUIDANCE.description": "Your next attack deals {GuidancePower:diff()} additional damage.",
   "STS2_MULUNDUS-GUIDANCE.title": "Guidance",
-  "STS2_MULUNDUS-TIDAL_UPPERCUT.description": "Deal {Damage:diff()} damage.\nApply {WeakPower:diff()} [gold]Weak[/gold] if the last card you played was an attack.\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] if the last card you played was a skill.",
+  "STS2_MULUNDUS-TIDAL_UPPERCUT.description": "Deal {Damage:diff()} damage and apply {WeakPower:diff()} [gold]Weak[/gold].",
   "STS2_MULUNDUS-TIDAL_UPPERCUT.title": "Tidal Uppercut",
   "STS2_MULUNDUS-GRASPING_VINES.description": "Deal {Damage:diff()} damage and apply {ConstrictPower:diff()} [gold]Constrict[/gold] to ALL enemies.",
   "STS2_MULUNDUS-GRASPING_VINES.title": "Grasping Vines",
@@ -361,10 +361,12 @@
   "STS2_MULUNDUS-WATER_BREATHING.title": "Water Breathing",
   "STS2_MULUNDUS-CRISP_ALE.description": "Gain {CrispAleStrengthPower:diff()} [gold]Strength[/gold] this turn.\nGain {ConstitutionPower:diff()} [gold]Constitution[/gold].\nDraw a card.\nNext turn, lose {HangoverPower:diff()} [gold]Dexterity[/gold].",
   "STS2_MULUNDUS-CRISP_ALE.title": "Crisp Ale",
-  "STS2_MULUNDUS-CUTTING_WAVE.description": "Deal {Damage:diff()} damage. Deal additional damage equal to your [gold]Dexterity[/gold].",
+  "STS2_MULUNDUS-CUTTING_WAVE.description": "Deal {Damage:diff()} damage.",
   "STS2_MULUNDUS-CUTTING_WAVE.title": "Cutting Wave",
   "STS2_MULUNDUS-TSUNAMI.description": "[gold]Consume[/gold] ALL [gold]Drenched[/gold].\nDeal {CalculatedDamage:diff()} damage. Deal {ExtraDamage:diff()} additional damage for each [gold]Drenched[/gold] you consume.\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] to EVERYONE.",
   "STS2_MULUNDUS-TSUNAMI.title": "Tsunami",
   "STS2_MULUNDUS-OPEN_A_TAVERN.description": "Add 5 Crisp Ales into your [gold]Draw Pile[/gold].\nAt the end of combat, gain [gold]Gold[/gold] equal to the number of Crisp Ale in your [gold]Exhaust Pile[/gold] and [purple]Tipsy[/purple] cards in ANY [gold]Pile[/gold].",
-  "STS2_MULUNDUS-OPEN_A_TAVERN.title": "Open a Tavern"
+  "STS2_MULUNDUS-OPEN_A_TAVERN.title": "Open a Tavern",
+  "STS2_MULUNDUS-VORTEX_STRIKE.description": "Deal {Damage:diff()} damage.\nApply {CalculatedDrenchedPower:diff()} [gold]Drenched[/gold]. Applies additional [gold]Drenched[/gold] equal to your [gold]Dexterity[/gold].",
+  "STS2_MULUNDUS-VORTEX_STRIKE.title": "Vortex Strike"
 }

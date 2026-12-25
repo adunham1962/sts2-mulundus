@@ -15,6 +15,7 @@ public class CuttingWave : EmeraldMonkCard
     {
         WithDamage(16);
         WithKeyword(EmeraldMonkKeywords.Flow);
+        WithKeyword(MulundusKeywords.Dexterous);
     }
 
     protected override async Task OnPlay(
@@ -22,13 +23,6 @@ public class CuttingWave : EmeraldMonkCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-    }
-    
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource, CardPlay? cardPlay)
-    {
-        if (cardSource != this || dealer != Owner.Creature) return 0;
-        return Owner.Creature.GetPowerAmount<DexterityPower>();
     }
 
     protected override void OnUpgrade()
