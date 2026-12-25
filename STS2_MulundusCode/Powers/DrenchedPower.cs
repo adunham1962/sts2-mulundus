@@ -29,6 +29,6 @@ public class DrenchedPower : CustomPowerModel
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
-        return target == Owner && cardSource is EmeraldMonkCard && (cardSource.HasEbb() || cardSource.HasFlow() || cardSource.IsStance()) ? Amount : 0;
+        return target == Owner && cardSource is not null && (cardSource.HasEbb() || cardSource.HasFlow() || cardSource.IsStance()) ? Amount : 0;
     }
 }

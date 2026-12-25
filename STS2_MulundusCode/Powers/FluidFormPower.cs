@@ -11,8 +11,8 @@ public class FluidFormPower : CustomPowerModel
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (card.Owner == Owner.Player && card.EnergyCost.HasLocalModifiers &&
-            card.EnergyCost.Canonical > card.EnergyCost.GetResolved())
+        var energySpent = cardPlay.Resources.EnergySpent;
+        if (card.Owner == Owner.Player && energySpent < card.EnergyCost.Canonical)
         {
             await CardPileCmd.Draw(context, Amount, Owner.Player);
         }

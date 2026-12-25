@@ -24,6 +24,6 @@ public class TwinfoldCuts : EmeraldMonkCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }

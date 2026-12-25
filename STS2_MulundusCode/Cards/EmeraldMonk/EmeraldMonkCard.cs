@@ -13,9 +13,6 @@ public abstract class EmeraldMonkCard(int cost, CardType type, CardRarity rarity
     MulundusCard(cost, type, rarity, target)
 {
 
-    private bool _isEbbReduced = false;
-    private bool _isFlowReduced = false;
-
     protected bool ShouldGlowGoldFromBalance => HasBalanceEffect &&
                                                 (PileType.Hand.GetPile(Owner).Cards
                                                     .Count(c => c.Type == CardType.Attack) == PileType.Hand
@@ -29,12 +26,30 @@ public abstract class EmeraldMonkCard(int cost, CardType type, CardRarity rarity
     {
         get
         {
-            var otherType = Type == CardType.Skill ? CardType.Attack : CardType.Skill;
-            
-            return HasBalanceEffect &&
-                   (PileType.Hand.GetPile(Owner).Cards
-                       .Count(c => c.Type == Type) + 1 == PileType.Hand
-                       .GetPile(Owner).Cards.Count(c => c.Type == otherType) || ShouldGlowGoldFromBalance);
+            if (!HasBalanceEffect)
+                return false;
+
+            var hand = PileType.Hand.GetPile(Owner).Cards;
+            if (hand.Any(c => c is Balance))
+                return true;
+
+            var attacks = hand.Count(c => c.Type == CardType.Attack);
+            var skills = hand.Count(c => c.Type == CardType.Skill);
+
+            if (!hand.Contains(this))
+            {
+                if (Type == CardType.Attack)
+                {
+                    attacks++;
+                }
+
+                if (Type == CardType.Skill)
+                {
+                    skills++;
+                }
+            }
+
+            return attacks == skills;
         }
     }
 
@@ -76,36 +91,6 @@ public abstract class EmeraldMonkCard(int cost, CardType type, CardRarity rarity
             {
                 if (!LatestCardsCreated.Contains(cardModel))
                     CardPileCmd.RemoveFromCombat(cardModel);
-            }
-        }
-
-        if (this.HasEbb() && card != this)
-        {
-            switch (_isEbbReduced)
-            {
-                case false when card.Type == CardType.Attack:
-                    EnergyCost.AddUntilPlayed(-1);
-                    _isEbbReduced = true;
-                    break;
-                case true when card.Type != CardType.Attack:
-                    EnergyCost.AfterCardPlayedCleanup();
-                    _isEbbReduced = false;
-                    break;
-            }
-        }
-        
-        if (this.HasFlow() && card != this)
-        {
-            switch (_isFlowReduced)
-            {
-                case false when card.Type == CardType.Skill:
-                    EnergyCost.AddUntilPlayed(-1);
-                    _isFlowReduced = true;
-                    break;
-                case true when card.Type != CardType.Skill:
-                    EnergyCost.AfterCardPlayedCleanup();
-                    _isFlowReduced = false;
-                    break;
             }
         }
 

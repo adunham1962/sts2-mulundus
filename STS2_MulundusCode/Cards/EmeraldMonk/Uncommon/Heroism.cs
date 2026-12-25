@@ -9,6 +9,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class Heroism : EmeraldMonkCard
 {
+    protected override bool HasBalanceEffect => true;
     protected override bool ShouldGlowGoldInternal => ShouldGlowGoldFromBalance;
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/heroism.png";
     public Heroism() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
@@ -23,11 +24,12 @@ public class Heroism : EmeraldMonkCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
+        var wasBalanced = TreatAsBalancedWhilePlaying;
         
-        var statuses = PileType.Draw.GetPile(Owner).Cards.Where(card => card.Type == CardType.Status).ToList();
-        statuses = statuses.Concat(PileType.Hand.GetPile(Owner).Cards.Where(card => card.Type == CardType.Status))
-            .ToList();
-        statuses = statuses.Concat(PileType.Discard.GetPile(Owner).Cards.Where(card => card.Type == CardType.Status))
+        var statuses = PileType.Draw.GetPile(Owner).Cards
+            .Concat(PileType.Hand.GetPile(Owner).Cards)
+            .Concat(PileType.Discard.GetPile(Owner).Cards)
+            .Where(card => card.Type == CardType.Status)
             .ToList();
 
         foreach (var cardModel in statuses)
@@ -35,7 +37,9 @@ public class Heroism : EmeraldMonkCard
             await CardCmd.Exhaust(choiceContext, cardModel);
         }
 
-        if (TreatAsBalancedWhilePlaying)
+        await CreatureCmd.Heal(Owner.Creature, DynamicVars.Heal.BaseValue);
+        
+        if (wasBalanced)
         {
             await CommonActions.ApplySelf<WisdomPower>(choiceContext, this);
         }

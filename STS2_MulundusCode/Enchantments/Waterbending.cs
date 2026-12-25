@@ -11,27 +11,13 @@ public class Waterbending : CustomEnchantmentModel
     
     protected override string CustomIconPath => "res://STS2_Mulundus/images/enchantments/waterbending.png";
 
-    private bool _isReducedByThis = false;
-
     public override bool CanEnchant(CardModel card)
     {
-        if (card is EmeraldMonkCard && (card.HasEbb() || card.HasFlow())) return false;
-        
-        return base.CanEnchant(card) && !card.Keywords.Contains(CardKeyword.Unplayable) && !card.EnergyCost.CostsX;
-    }
-    
-    public override Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        if (cardPlay.Card.Type != Card.Type && cardPlay.Card.Owner == Card.Owner && !_isReducedByThis)
-        {
-            Card.EnergyCost.SetThisTurnOrUntilPlayed(Card.EnergyCost.GetResolved() - 1);
-            _isReducedByThis = true;
-        } else if (cardPlay.Card.Type == Card.Type && cardPlay.Card.Owner == Card.Owner && _isReducedByThis)
-        {
-            Card.EnergyCost.SetThisTurnOrUntilPlayed(Card.EnergyCost.GetResolved() + 1);
-            _isReducedByThis = false;
-        }
-        
-        return Task.CompletedTask;
+        if (card.HasEbb() || card.HasFlow())
+            return false;
+
+        return base.CanEnchant(card) &&
+               !card.Keywords.Contains(CardKeyword.Unplayable) &&
+               !card.EnergyCost.CostsX;
     }
 }

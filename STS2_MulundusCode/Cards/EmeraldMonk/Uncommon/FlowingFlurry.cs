@@ -25,7 +25,7 @@ public class FlowingFlurry : EmeraldMonkCard
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (card.Owner == Owner && card != this && card is EmeraldMonkCard && card.HasFlow() && CardPile.GetCards(Owner, PileType.Discard).Contains(this))
+        if (card.Owner == Owner && card != this && card.HasFlow() && CardPile.GetCards(Owner, PileType.Discard).Contains(this))
         {
             await CardPileCmd.Add(this, PileType.Hand);
         }
