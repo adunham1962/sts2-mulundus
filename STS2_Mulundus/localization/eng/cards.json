@@ -378,5 +378,13 @@
   "STS2_MULUNDUS-DIVINE_JUDGEMENT.description": "Deal {CalculatedDamage:diff()} damage. Deals additional damage equal to twice your [gold]Wisdom[/gold].",
   "STS2_MULUNDUS-DIVINE_JUDGEMENT.title": "Divine Judgement",
   "STS2_MULUNDUS-PRESSURE_POINT.description": "Apply {WeakPower:diff()} [gold]Weak[/gold] and {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
-  "STS2_MULUNDUS-PRESSURE_POINT.title": "Pressure Point"
+  "STS2_MULUNDUS-PRESSURE_POINT.title": "Pressure Point",
+  "STS2_MULUNDUS-EYE_OF_THE_STORM.description": "Apply {CalculatedDrenchedPower:diff()} [gold]Drenched[/gold] to ALL enemies. Applies an additional [gold]Drenched[/gold] for each Skill card you played this turn.",
+  "STS2_MULUNDUS-EYE_OF_THE_STORM.title": "Eye of the Storm",
+  "STS2_MULUNDUS-BODY_AND_MIND.description": "Put an Attack and a Skill from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold].",
+  "STS2_MULUNDUS-BODY_AND_MIND.title": "Body and Mind",
+  "STS2_MULUNDUS-BODY_AND_MIND.selectionScreenPrompt": "Choose 1 Attack and 1 Skill.",
+  "STS2_MULUNDUS-UNFETTERED_STRIKE.description": "Deal {Damage:diff()} damage.\nChoose a card with [gold]Deepen[/gold] in your [gold]Hand[/gold] and play it.",
+  "STS2_MULUNDUS-UNFETTERED_STRIKE.title": "Unfettered Strike",
+  "STS2_MULUNDUS-UNFETTERED_STRIKE.selectionScreenPrompt": "Choose a card with [gold]Deepen[/gold]."
 }

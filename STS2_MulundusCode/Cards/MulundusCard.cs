@@ -48,4 +48,25 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
         return amount;
     }
 
+    protected async Task PlayAgainstRandom(CardModel card, PlayerChoiceContext choiceContext)
+    {
+        var target = card.TargetType switch
+        {
+            TargetType.AnyEnemy => GetRandomTarget(card),
+            TargetType.Self => Owner.Creature,
+            _ => null
+        };
+        await CardCmd.AutoPlay(choiceContext, card, target);
+    }
+    
+    protected Creature GetRandomTarget(CardModel card)
+    {
+        var target = Owner.Creature;
+        if (card.TargetType != TargetType.AnyEnemy || CombatState == null) return target;
+        var random = Random.Shared.Next(CombatState.HittableEnemies.Count);
+        target = CombatState.HittableEnemies[random];
+
+        return target;
+    }
+    
 }

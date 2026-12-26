@@ -1,9 +1,7 @@
 ﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using static MegaCrit.Sts2.Core.Entities.Cards.TargetType;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger;
 
@@ -19,27 +17,6 @@ public abstract class HeartWoodRangerCard(int cost, CardType type, CardRarity ra
             await PlayAgainstRandom(card, choiceContext);
             await CardPileCmd.Add(rangerCard, PileType.Exhaust);
         }
-    }
-
-    protected async Task PlayAgainstRandom(CardModel card, PlayerChoiceContext choiceContext)
-    {
-        var target = card.TargetType switch
-        {
-            AnyEnemy => GetRandomTarget(card),
-            Self => Owner.Creature,
-            _ => null
-        };
-        await CardCmd.AutoPlay(choiceContext, card, target);
-    }
-    
-    protected Creature GetRandomTarget(CardModel card)
-    {
-        var target = Owner.Creature;
-        if (card.TargetType != AnyEnemy || CombatState == null) return target;
-        var random = Random.Shared.Next(CombatState.HittableEnemies.Count);
-        target = CombatState.HittableEnemies[random];
-
-        return target;
     }
     
     //Image size:
