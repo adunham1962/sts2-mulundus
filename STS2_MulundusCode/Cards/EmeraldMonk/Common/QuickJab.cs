@@ -14,8 +14,9 @@ public class QuickJab : EmeraldMonkCard
 
     public QuickJab() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(4);
+        WithDamage(3);
         WithCards(1);
+        WithKeyword(MulundusKeywords.Dexterous);
     }
 
     protected override async Task OnPlay(

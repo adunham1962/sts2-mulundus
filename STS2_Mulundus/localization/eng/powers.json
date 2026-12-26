@@ -98,8 +98,8 @@
   "STS2_MULUNDUS-PORE_OVER_THE_PAGES_POWER.description": "Whenever you [gold]Exhaust[/gold] a card, draw a card and discard a card.",
   "STS2_MULUNDUS-PORE_OVER_THE_PAGES_POWER.smartDescription": "Whenever you [gold]Exhaust[/gold] a card, draw {Amount:plural:a|{}} {Amount:plural:card|cards} and discard a card.",
   "STS2_MULUNDUS-PORE_OVER_THE_PAGES_POWER.title": "Pore over the Pages",
-  "STS2_MULUNDUS-DRUNKEN_MASTERY_POWER.description": "Whenever you play a card with [gold]Ebb[/gold] or [gold]Flow[/gold], if its cost was reduced, randomize the cost of ALL cards in your hand.",
-  "STS2_MULUNDUS-DRUNKEN_MASTERY_POWER.smartDescription": "Whenever you play a card with [gold]Ebb[/gold] or [gold]Flow[/gold], if its cost was reduced, randomize the cost of ALL cards in your hand.",
+  "STS2_MULUNDUS-DRUNKEN_MASTERY_POWER.description": "Whenever you play a card with [gold]Ebb[/gold] or [gold]Flow[/gold], if its cost was reduced, add [blue]a[/blue] [gold]Crisp Ale[/gold] into your [gold]Hand[/gold].",
+  "STS2_MULUNDUS-DRUNKEN_MASTERY_POWER.smartDescription": "Whenever you play a card with [gold]Ebb[/gold] or [gold]Flow[/gold], if its cost was reduced, add {Amount:plural:a|{}} [gold]Crisp {Amount:plural:Ale|Ales}[/gold] into your [gold]Hand[/gold].",
   "STS2_MULUNDUS-DRUNKEN_MASTERY_POWER.title": "Drunken Mastery",
   "STS2_MULUNDUS-EMPOWERED_STRIKES_POWER.description": "Your cards containing \"Strike\" deal [blue]2[/blue] additional damage and are unaffected by [gold]Weak[/gold].",
   "STS2_MULUNDUS-EMPOWERED_STRIKES_POWER.smartDescription": "Your cards containing \"Strike\" deal {Amount} additional damage and are unaffected by [gold]Weak[/gold].",
@@ -112,5 +112,11 @@
   "STS2_MULUNDUS-HANGOVER_POWER.title": "Impending Hangover",
   "STS2_MULUNDUS-TAVERN_EARNINGS_POWER.description": "At the end of combat, gain [gold]Gold[/gold] equal to the number of Crisp Ale in your [gold]Exhaust Pile[/gold] and [purple]Tipsy[/purple] cards in ANY [gold]Pile[/gold].",
   "STS2_MULUNDUS-TAVERN_EARNINGS_POWER.smartDescription": "At the end of combat, gain [gold]Gold[/gold] equal to the number of Crisp Ale in your [gold]Exhaust Pile[/gold] and [purple]Tipsy[/purple] cards in ANY [gold]Pile[/gold].",
-  "STS2_MULUNDUS-TAVERN_EARNINGS_POWER.title": "Tavern Earnings"
+  "STS2_MULUNDUS-TAVERN_EARNINGS_POWER.title": "Tavern Earnings",
+  "STS2_MULUNDUS-WALL_OF_WATER_POWER.description": "Whenever you are attacked this turn, apply [blue]1[/blue] [gold]Drenched[/gold] to the attacker.",
+  "STS2_MULUNDUS-WALL_OF_WATER_POWER.smartDescription": "Whenever you are attacked this turn, apply {Amount} [gold]Drenched[/gold] to the attacker.",
+  "STS2_MULUNDUS-WALL_OF_WATER_POWER.title": "Wall Of Water",
+  "STS2_MULUNDUS-WITH_THE_TIDE_POWER.description": "Each turn, switch your base [gold]Strength[/gold] and [gold]Dexterity[/gold] between [blue]1[/blue] and -[blue]1[/blue].",
+  "STS2_MULUNDUS-WITH_THE_TIDE_POWER.smartDescription": "Each turn, switch your base [gold]Strength[/gold] and [gold]Dexterity[/gold] between {Amount} and -{Amount}.",
+  "STS2_MULUNDUS-WITH_THE_TIDE_POWER.title": "With The Tide"
 }

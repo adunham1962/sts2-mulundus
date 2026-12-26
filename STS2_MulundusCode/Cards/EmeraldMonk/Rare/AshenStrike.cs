@@ -14,6 +14,7 @@ public class AshenStrike: EmeraldMonkCard
     {
         WithCalculatedDamage(9, 9, (card, creature) => creature != null && creature.HasPower<VulnerablePower>() ? 1 : 0);
         WithTags(CardTag.Strike);
+        WithKeywords(MulundusKeywords.Dexterous);
     }
     
     protected override async Task OnPlay(

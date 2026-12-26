@@ -1,6 +1,5 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -16,8 +15,8 @@ public class PalmStrike : EmeraldMonkCard
 
     public PalmStrike() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(6);
-        WithPower<VulnerablePower>(2);
+        WithDamage(7);
+        WithPower<VulnerablePower>(1);
         WithTags(CardTag.Strike);
     }
 
@@ -26,15 +25,11 @@ public class PalmStrike : EmeraldMonkCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        var lastCard = CombatManager.Instance.History.Entries.OfType<CardPlayFinishedEntry>().LastOrDefault(e => e.Actor == Owner.Creature)?.CardPlay.Card;
-        if (lastCard is not null && lastCard.Owner == Owner && lastCard.Type == CardType.Skill && play.Target is not null)
-        {
-            await CommonActions.Apply<VulnerablePower>(choiceContext, play.Target, this);
-        }
+        if (play.Target != null) await CommonActions.Apply<VulnerablePower>(choiceContext, play.Target, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }
