@@ -8,6 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class PerfectlyBalanced : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/perfectly_balanced.png";
     public PerfectlyBalanced() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<PerfectlyBalancedPower>(1);

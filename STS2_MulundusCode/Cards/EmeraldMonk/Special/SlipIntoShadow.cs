@@ -11,6 +11,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Special;
 [Pool(typeof(TokenCardPool))]
 public class SlipIntoShadow : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/slip_into_shadow.png";
     public SlipIntoShadow() : base(3, CardType.Skill, CardRarity.Token, TargetType.Self)
     {
         WithPower<IntangiblePower>(1);

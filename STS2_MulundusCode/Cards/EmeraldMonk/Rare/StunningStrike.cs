@@ -10,6 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class StunningStrike : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/stunning_strike.png";
     protected override bool ShouldGlowGoldInternal => ShouldStun;
 
     private bool ShouldStun => CombatManager.Instance.History.CardPlaysFinished.Count(e =>

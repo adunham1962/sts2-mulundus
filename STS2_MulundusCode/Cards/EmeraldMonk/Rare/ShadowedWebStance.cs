@@ -10,6 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class ShadowedWebStance : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/shadowed_web_stance.png";
     public ShadowedWebStance() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
         WithKeyword(EmeraldMonkKeywords.Sink);

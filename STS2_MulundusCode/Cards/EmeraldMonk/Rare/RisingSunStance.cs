@@ -11,7 +11,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class RisingSunStance : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/rising_sun_stance.png";
     public RisingSunStance() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
         WithKeyword(EmeraldMonkKeywords.Sink);

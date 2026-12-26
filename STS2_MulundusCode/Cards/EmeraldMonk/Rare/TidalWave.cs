@@ -9,7 +9,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class TidalWave : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/tidal_wave.png";
     public TidalWave() : base(4, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
     {
         WithPower<WeakPower>(1);

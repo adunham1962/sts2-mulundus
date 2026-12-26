@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards;
 
@@ -67,6 +68,11 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
         target = CombatState.HittableEnemies[random];
 
         return target;
+    }
+    
+    protected bool HasIntent(Creature creature, IntentType intentType)
+    {
+        return creature.Monster?.NextMove.Intents.Any(intent => intent.IntentType == intentType) ?? false;
     }
     
 }

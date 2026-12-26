@@ -12,6 +12,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class EyeOfTheStorm : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/eye_of_the_storm.png";
     public EyeOfTheStorm() : base(0, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
     {
         WithCalculatedVar("CalculatedDrenchedPower", 1, 1,

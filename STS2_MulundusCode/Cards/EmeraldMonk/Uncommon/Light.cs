@@ -9,7 +9,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class Light : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/light.png";
     public Light() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<LightPower>(1);

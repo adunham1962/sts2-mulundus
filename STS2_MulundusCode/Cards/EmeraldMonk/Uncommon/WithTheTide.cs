@@ -8,6 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class WithTheTide : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/with_the_tide.png";
     public WithTheTide() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<WithTheTidePower>(1);

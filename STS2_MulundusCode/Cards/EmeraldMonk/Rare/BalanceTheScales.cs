@@ -8,7 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class BalanceTheScales : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/balance_the_scales.png";
     public BalanceTheScales() : base(3, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
     {
         WithKeyword(CardKeyword.Ethereal);

@@ -9,7 +9,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class DrunkenMastery() : EmeraldMonkCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/drunken_master.png";
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

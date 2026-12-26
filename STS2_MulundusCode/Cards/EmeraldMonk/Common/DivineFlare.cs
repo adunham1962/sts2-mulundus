@@ -17,8 +17,8 @@ public class DivineFlare : EmeraldMonkCard
 
     public DivineFlare() : base(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
     {
-        WithDamage(8);
-        WithHeal(3);
+        WithDamage(7);
+        WithCards(1);
         WithTip(EmeraldMonkKeywords.Balanced);
     }
 
@@ -29,14 +29,12 @@ public class DivineFlare : EmeraldMonkCard
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
         if (TreatAsBalancedWhilePlaying)
         {
-            await CreatureCmd.Heal(Owner.Creature, DynamicVars.Heal.BaseValue);
+            await CommonActions.Draw(this, choiceContext);
         }
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(3);
-        DynamicVars.Heal.UpgradeValueBy(2);
-        
     }
 }

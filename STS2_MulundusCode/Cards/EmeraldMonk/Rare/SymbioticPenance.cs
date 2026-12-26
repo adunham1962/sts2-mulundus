@@ -10,7 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class SymbioticPenance : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/symbiotic_penance.png";
     public SymbioticPenance() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<VulnerablePower>(3);

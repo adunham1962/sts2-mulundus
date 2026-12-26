@@ -11,6 +11,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class OpenATavern : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/open_a_tavern.png";
     public OpenATavern() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<TavernEarningsPower>(1);

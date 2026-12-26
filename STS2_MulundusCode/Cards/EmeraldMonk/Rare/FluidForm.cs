@@ -9,7 +9,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class FluidForm : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/fluid_form.png";
     public FluidForm() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<FluidFormPower>(1);

@@ -11,7 +11,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Special;
 [Pool(typeof(TokenCardPool))]
 public class SerpentStrike : EmeraldMonkCard 
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/serpent_strike.png";
     public SerpentStrike() : base(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
     {
         WithDamage(6);

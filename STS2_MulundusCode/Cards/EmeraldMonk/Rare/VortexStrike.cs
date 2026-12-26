@@ -11,6 +11,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class VortexStrike : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/vortex_strike.png";
     public VortexStrike() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
         WithTags(CardTag.Strike);

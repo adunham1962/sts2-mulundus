@@ -1,27 +1,41 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class OrdersDemand : EmeraldMonkCard
 {
-    public OrdersDemand() : base(0, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/orders_demand.png";
+    protected override bool HasBalanceEffect => true;
+    protected override bool ShouldGlowGoldInternal => ShouldGlowGoldFromBalance;
+
+    public OrdersDemand() : base(2, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
     {
-        WithPower<WeakPower>(1);
+        WithKeyword(CardKeyword.Exhaust);
     }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        if (CombatState != null) await CommonActions.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, this);
+        if (!TreatAsBalancedWhilePlaying) return;
+
+        if (CombatState != null)
+        {
+            var enemies = CombatState.HittableEnemies.Where(e => HasIntent(e, IntentType.Attack));
+            foreach (var enemy in enemies)
+            {
+                await CreatureCmd.Stun(enemy);
+            }
+        }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["WeakPower"].UpgradeValueBy(1);
+        EnergyCost.UpgradeBy(-1);
     }
 }

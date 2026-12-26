@@ -8,6 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class ReactiveCombatant : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/reactive_combatant.png";
 
     public ReactiveCombatant() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {

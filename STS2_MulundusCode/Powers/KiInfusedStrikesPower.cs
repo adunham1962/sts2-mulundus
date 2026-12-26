@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
-public class EmpoweredStrikesPower : CustomPowerModel
+public class KiInfusedStrikesPower : CustomPowerModel
 {
     public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/empowered_strikes_power.png";
     public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/empowered_strikes_power.png";
@@ -20,20 +20,9 @@ public class EmpoweredStrikesPower : CustomPowerModel
     {
         if (dealer == Owner && cardSource is not null && cardSource.Tags.Contains(CardTag.Strike))
         {
-            return Amount;
+            return Amount * Owner.GetPowerAmount<WisdomPower>();
         }
 
         return 0;
-    }
-
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource, CardPlay? cardPlay)
-    {
-        if (dealer == Owner && cardSource is not null && cardSource.Tags.Contains(CardTag.Strike) && Owner.HasPower<WeakPower>())
-        {
-            return 4m / 3m;
-        }
-
-        return 1;
     }
 }

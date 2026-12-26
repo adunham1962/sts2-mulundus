@@ -8,6 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class UnarmoredMovement : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/unarmored_movement.png";
     public UnarmoredMovement() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<UnarmoredMovementPower>(1);

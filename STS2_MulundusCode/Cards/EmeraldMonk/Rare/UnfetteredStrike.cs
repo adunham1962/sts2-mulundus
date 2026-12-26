@@ -10,8 +10,10 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class UnfetteredStrike : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/unfettered_strike.png";
     public UnfetteredStrike() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
+        WithTags(CardTag.Strike);
         WithDamage(10);
         WithKeyword(MulundusKeywords.Dexterous);
     }

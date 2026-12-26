@@ -9,7 +9,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class MartialDance : EmeraldMonkCard
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/martial_dance.png";
     public MartialDance() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<MartialDancePower>(1);

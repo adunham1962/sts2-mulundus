@@ -7,22 +7,23 @@ using STS2_Mulundus.STS2_MulundusCode.Powers;
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 
 [Pool(typeof(EmeraldMonkCardPool))]
-public class EmpoweredStrikes : EmeraldMonkCard
+public class KiInfusedStrikes : EmeraldMonkCard
 {
-    public EmpoweredStrikes() : base(0, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/ki_infused_strikes.png";
+    public KiInfusedStrikes() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
-        WithPower<EmpoweredStrikesPower>(2);
+        WithPower<KiInfusedStrikesPower>(1);
     }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.ApplySelf<EmpoweredStrikesPower>(choiceContext, this);
+        await CommonActions.ApplySelf<KiInfusedStrikesPower>(choiceContext, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["EmpoweredStrikesPower"].UpgradeValueBy(2);
+        DynamicVars["KiInfusedStrikesPower"].UpgradeValueBy(1);
     }
 }

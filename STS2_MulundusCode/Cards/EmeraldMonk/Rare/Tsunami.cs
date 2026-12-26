@@ -8,6 +8,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class Tsunami : EmeraldMonkCard
 {
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/tsunami.png";
     public Tsunami() : base(3, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
     {
         WithCalculatedDamage(15, 3, (card, _) => card.CombatState!.Creatures.Sum(c => c.GetPowerAmount<DrenchedPower>()));
