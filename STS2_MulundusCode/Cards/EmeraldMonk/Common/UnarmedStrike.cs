@@ -21,6 +21,10 @@ public class UnarmedStrike : EmeraldMonkCard
                 : 4);
     }
 
+    protected override bool ShouldGlowGoldInternal => !CombatManager.Instance.History.Entries
+        .OfType<CardPlayFinishedEntry>().Any(e =>
+            e.CardPlay.Card.Type == CardType.Attack && e.HappenedThisTurn(CombatState));
+
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

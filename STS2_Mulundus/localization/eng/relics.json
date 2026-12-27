@@ -97,5 +97,14 @@
   "STS2_MULUNDUS-ARDENS_SIMULACRUM.title": "Arden's Simulacrum",
   "STS2_MULUNDUS-FORGES_FUMING_COALS.description": "On pickup, enchant three cards with [purple]Fumes[/purple].",
   "STS2_MULUNDUS-FORGES_FUMING_COALS.flavor": "",
-  "STS2_MULUNDUS-FORGES_FUMING_COALS.title": "Forge's Fuming Coals"
+  "STS2_MULUNDUS-FORGES_FUMING_COALS.title": "Forge's Fuming Coals",
+  "STS2_MULUNDUS-DRUNIAZTH.description": "On pickup, add [gold]Druniazth, the Freezing Nightmare[/gold] into your [gold]Deck[/gold]. You lose 10 max HP.",
+  "STS2_MULUNDUS-DRUNIAZTH.flavor": "",
+  "STS2_MULUNDUS-DRUNIAZTH.title": "Druniazth",
+  "STS2_MULUNDUS-OPHIDION_EYE.description": "On pickup, [gold]Enchant[/gold] ALL of your Attack cards with [purple]Corrupted[/purple]. Heal to max HP.",
+  "STS2_MULUNDUS-OPHIDION_EYE.flavor": "",
+  "STS2_MULUNDUS-OPHIDION_EYE.title": "Ophidion Eye",
+  "STS2_MULUNDUS-WITCHS_FAVOR.description": "On pickup, remove [gold]Exhaust[/gold] and [gold]Ethereal[/gold] from ALL cards in your [gold]Deck[/gold]. Then add a [red]Witch's Curse[/red] into your [gold]Deck[/gold].",
+  "STS2_MULUNDUS-WITCHS_FAVOR.flavor": "",
+  "STS2_MULUNDUS-WITCHS_FAVOR.title": "Witch's Favor"
 }

@@ -13,7 +13,7 @@ public class Tipsy : CustomEnchantmentModel
     
     public override bool CanEnchant(CardModel card)
     {
-        return base.CanEnchant(card) && !card.Keywords.Contains(CardKeyword.Unplayable) && !card.EnergyCost.CostsX;
+        return base.CanEnchant(card) && !card.Keywords.Contains(CardKeyword.Unplayable) && !card.EnergyCost.CostsX && card.Enchantment == null;
     }
 
     public override Task AfterCardDrawn(

@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
@@ -15,6 +16,11 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 [Pool(typeof(HeartwoodRangerRelicPool))]
 public class CloakOfBloodWarping : STS2_MulundusRelic
 {
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/cloak_of_blood_warping.png";
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromCard<BloodWarp>()
+    ];
     public override async Task AfterObtained()
     {
         var cardPileAddResultList = new List<CardPileAddResult>(1);
