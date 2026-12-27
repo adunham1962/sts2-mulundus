@@ -13,6 +13,7 @@ public class ToxicFortitude : HeartWoodRangerCard
     {
         WithBlock(14);
         WithPower<PoisonPower>(2);
+        WithKeyword(MulundusKeywords.Brutish);
     }
 
     protected override async Task OnPlay(

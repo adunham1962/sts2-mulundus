@@ -97,7 +97,7 @@
   "STS2_MULUNDUS-BARBED_SHIELD.title": "Barbed Shield",
   "STS2_MULUNDUS-LIFE_ON_THE_EDGE.description": "At the start of your turn, draw {LifeOnTheEdgePower:diff()} additional cards and gain {LifeOnTheEdgePower:diff()} [gold]Poison[/gold].",
   "STS2_MULUNDUS-LIFE_ON_THE_EDGE.title": "Live Fast",
-  "STS2_MULUNDUS-TOXIN_FUELED_RAGE.description": "Whenever you gain [gold]Poison[/gold], deal that much damage to ALL enemies, and heal that much HP.\nThis costs {energyPrefix:energyIcons(1)} less for each time you've gained [gold]Poison[/gold] this combat.",
+  "STS2_MULUNDUS-TOXIN_FUELED_RAGE.description": "Whenever you gain [gold]Poison[/gold], deal that much damage to ALL enemies, and heal that much HP.\nThis costs 1 less {energyPrefix:energyIcons(1)} for each time you've gained [gold]Poison[/gold] this combat.",
   "STS2_MULUNDUS-TOXIN_FUELED_RAGE.title": "Toxin-Fueled Rage",
   "STS2_MULUNDUS-BRAMBLE_MANTLE.description": "Whenever you gain [gold]Block[/gold], gain {BrambleMantlePower:diff()} [gold]Thorns[/gold].",
   "STS2_MULUNDUS-BRAMBLE_MANTLE.title": "Bramble Mantle",
@@ -394,5 +394,11 @@
   "STS2_MULUNDUS-DRUNIAZTH.description": "Deal {CalculatedDamage:diff()} damage. Deals {ExtraDamage:diff()} additional damage for each Curse card in you [gold]Deck[/gold].\nLose 2 max HP.",
   "STS2_MULUNDUS-DRUNIAZTH.title": "Druniazth, the Freezing Nightmare",
   "STS2_MULUNDUS-WITCHS_CURSE.description": "At the end of your turn, if this is in your hand, take 5 damage.",
-  "STS2_MULUNDUS-WITCHS_CURSE.title": "Witch's Curse"
+  "STS2_MULUNDUS-WITCHS_CURSE.title": "Witch's Curse",
+  "STS2_MULUNDUS-NOTHING_LEFT_TO_MOURN.description": "Deal {Damage:diff()} damage.\nCosts 1 less {energyPrefix:energyIcons(1)} for each card you [gold]Exhausted[/gold] this turn.",
+  "STS2_MULUNDUS-NOTHING_LEFT_TO_MOURN.title": "Nothing Left to Mourn",
+  "STS2_MULUNDUS-SEVER_THE_SOUL.description": "Deal {Damage:diff()} damage.\nThe enemy loses {StrengthPower:diff()} [gold]Strength[/gold] and you gain {StrengthPower:diff()} [gold]Strength[/gold].",
+  "STS2_MULUNDUS-SEVER_THE_SOUL.title": "Sever the Soul",
+  "STS2_MULUNDUS-BRIARS_BOUNTY.description": "Deal {Damage:diff()} damage.\nIf you have [gold]Thorns[/gold] and an enemy is [gold]Constricted[/gold], put 2 [gold]{IfUpgraded:show:Goodberry+|Goodberry}[/gold] into your [gold]Hand[/gold].",
+  "STS2_MULUNDUS-BRIARS_BOUNTY.title": "Briar's Bounty"
 }
