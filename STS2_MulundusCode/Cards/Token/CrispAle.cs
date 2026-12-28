@@ -15,7 +15,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.Token;
 [Pool(typeof(TokenCardPool))]
 public class CrispAle : ConstructedCardModel
 {
-
+    public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/crisp_ale.png";
     public CrispAle() : base(0, CardType.Skill, CardRarity.Token, TargetType.Self)
     {
         WithPower<CrispAleStrengthPower>(1);

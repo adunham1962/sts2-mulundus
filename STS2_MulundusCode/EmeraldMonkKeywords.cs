@@ -9,7 +9,7 @@ public static class EmeraldMonkKeywords
     [CustomEnum, KeywordProperties(AutoKeywordPosition.None)]
     public static CardKeyword Sink;
     
-    [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
+    [CustomEnum, KeywordProperties(AutoKeywordPosition.None)]
     public static CardKeyword Stance;
     
     [CustomEnum, KeywordProperties(AutoKeywordPosition.After)]
