@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bh5d87dhr110d"
-path="res://.godot/imported/cilef model.png-c6bf5ccd52360f5acc293b939715cc27.ctex"
+uid="uid://b2xjlpjxelxw3"
+path="res://.godot/imported/cilef_model.png-7dd693726ee2cadd5405276bf684578b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_Mulundus/images/character/cilef model.png"
-dest_files=["res://.godot/imported/cilef model.png-c6bf5ccd52360f5acc293b939715cc27.ctex"]
+source_file="res://STS2_Mulundus/images/character/cilef_model.png"
+dest_files=["res://.godot/imported/cilef_model.png-7dd693726ee2cadd5405276bf684578b.ctex"]
 
 [params]
 

@@ -103,4 +103,6 @@ public class EmeraldMonk : PlaceholderCharacterModel
     public override Color RemoteTargetingLineColor => new("E15847FF");
 
     public override Color RemoteTargetingLineOutline => new("801212FF");
+    
+    public override string CustomVisualPath => "res://STS2_Mulundus/images/character/Lloyd_Combat_Model.tscn";
 }

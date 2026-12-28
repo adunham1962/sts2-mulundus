@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3kbgvebw1fop"]
+
+[ext_resource type="Texture2D" uid="uid://usrf4bjxsu0y" path="res://STS2_Mulundus/images/character/lloyd_model.png" id="1_ihtm0"]
+
+[node name="LloydCombatModel" type="Node2D"]
+
+[node name="Visuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-220, -312)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_ihtm0")
+centered = false
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+offset_left = -115.0
+offset_top = -270.0
+offset_right = 115.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -160)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -325)

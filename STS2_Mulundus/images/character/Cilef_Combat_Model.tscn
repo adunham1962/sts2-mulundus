@@ -1,33 +1,29 @@
-[gd_scene load_steps=3 format=3 uid="uid://wavkfewaq7jm"]
+[gd_scene load_steps=2 format=3 uid="uid://wavkfewaq7jm"]
 
-[ext_resource type="Texture2D" uid="uid://bh5d87dhr110d" path="res://STS2_Mulundus/images/character/cilef model.png" id="1_he5nc"]
+[ext_resource type="Texture2D" uid="uid://b2xjlpjxelxw3" path="res://STS2_Mulundus/images/character/cilef_model.png" id="1_cilef"]
 
-[sub_resource type="ImageTexture" id="ImageTexture_al4q1"]
-
-[node name="CilefCombatModel" type="Control"]
-layout_mode = 3
-anchors_preset = 0
+[node name="CilefCombatModel" type="Node2D"]
 
 [node name="Visuals" type="Sprite2D" parent="."]
-position = Vector2(-170, -310)
+unique_name_in_owner = true
+position = Vector2(-169, -389)
 scale = Vector2(0.35, 0.35)
-texture = SubResource("ImageTexture_al4q1")
+texture = ExtResource("1_cilef")
 centered = false
 
-[node name="TextureRect" type="TextureRect" parent="Visuals"]
-offset_right = 1232.0
-offset_bottom = 928.0
-texture = ExtResource("1_he5nc")
-
 [node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
 anchors_preset = 0
-offset_left = -84.0
-offset_top = -301.0
-offset_right = 164.0
-offset_bottom = -1.0
-
-[node name="IntentPosition" type="Marker2D" parent="."]
-position = Vector2(41, -308)
+offset_left = -110.0
+offset_top = -270.0
+offset_right = 110.0
+mouse_filter = 2
 
 [node name="CenterPos" type="Marker2D" parent="."]
-position = Vector2(40, -150)
+unique_name_in_owner = true
+position = Vector2(0, -160)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -345)
