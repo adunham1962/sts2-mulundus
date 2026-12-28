@@ -30,8 +30,6 @@ public class DreadnoughtHide : STS2_MulundusRelic
             list.ForEach(c =>
             {
                 CardCmd.Enchant<AstralReinforcement>(c, 1M);
-                if (!c.Keywords.Contains(CardKeyword.Ethereal))
-                    c.AddKeyword(CardKeyword.Ethereal);
                 var child = NCardEnchantVfx.Create(c);
                 if (child is null) return;
             

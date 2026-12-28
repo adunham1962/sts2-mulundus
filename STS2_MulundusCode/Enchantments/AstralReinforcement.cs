@@ -21,6 +21,14 @@ public class AstralReinforcement : CustomEnchantmentModel
         return 2;
     }
 
+    protected override void OnEnchant()
+    {
+        if (!Card.Keywords.Contains(CardKeyword.Ethereal))
+        {
+            Card.AddKeyword(CardKeyword.Ethereal);
+        }
+    }
+    
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (cardPlay.Card == Card)

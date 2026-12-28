@@ -10,7 +10,9 @@ public class QuickJab : EmeraldMonkCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/quick_jab.png";
     protected override bool ShouldGlowGoldInternal =>
-        CombatManager.Instance.History.CardPlaysFinished.LastOrDefault()?.CardPlay.Card.Type == CardType.Skill && CombatManager.Instance.History.CardPlaysFinished.LastOrDefault()?.CardPlay.Card.Owner == Owner;
+        CombatManager.Instance.History.CardPlaysFinished
+            .LastOrDefault(e => e.CardPlay.Card.Owner == Owner)
+            ?.CardPlay.Card.Type == CardType.Skill;
 
     public QuickJab() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
@@ -23,8 +25,11 @@ public class QuickJab : EmeraldMonkCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
+        var shouldDraw = ShouldGlowGoldInternal;
+
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        if (ShouldGlowGoldInternal)
+
+        if (shouldDraw)
         {
             await CommonActions.Draw(this, choiceContext);
         }
