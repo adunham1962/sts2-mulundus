@@ -14,6 +14,7 @@ public class DragonsTorrent :EmeraldMonkCard
     public DragonsTorrent() : base(2, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
     {
         WithKeyword(EmeraldMonkKeywords.Stance);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
         WithDamage(16);
         WithPower<WeakPower>(1);
     }

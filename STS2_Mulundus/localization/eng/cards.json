@@ -278,7 +278,7 @@
   "STS2_MULUNDUS-UNYIELDING.title": "Unyielding",
   "STS2_MULUNDUS-SUDDEN_RECOLLECTION.description": "Put 5 random cards in your [gold]Exhaust Pile[/gold] into your [gold]Discard Pile[/gold] and gain [gold]Block[/gold] equal to their total energy.",
   "STS2_MULUNDUS-SUDDEN_RECOLLECTION.title": "Sudden Recollection",
-  "STS2_MULUNDUS-ATONEMENT.description": "Next turn, gain {Energy:energyIcons()}.\nIf you are [gold]Balanced[/gold], gain {Energy:energyIcons()}.",
+  "STS2_MULUNDUS-ATONEMENT.description": "Next turn, gain {Energy:energyIcons()}.\nIf you are [gold]Balanced[/gold], gain {WisdomPower:diff()} [gold]Wisdom[/gold].",
   "STS2_MULUNDUS-ATONEMENT.title": "Atonement",
   "STS2_MULUNDUS-LIGHT.description": "Powers cost {energyPrefix:energyIcons(1)} less.",
   "STS2_MULUNDUS-LIGHT.title": "Light",
@@ -321,7 +321,7 @@
   "STS2_MULUNDUS-FLOWING_FLURRY.title": "Flowing Flurry",
   "STS2_MULUNDUS-RAIN_BARRAGE.description": "Deal {Damage:diff()} damage to ALL enemies {Hits:diff()} times.\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] to ALL enemies.",
   "STS2_MULUNDUS-RAIN_BARRAGE.title": "Rain Barrage",
-  "STS2_MULUNDUS-RAIN_STANCE.description": "[gold]Sink[/gold] into a stance.\n[gold]Consume[/gold] ALL [gold]Slippery[/gold] and [gold]Drenched[/gold] and add that many [gold]Rain Barrages[/gold] into your [gold]Hand[/gold].",
+  "STS2_MULUNDUS-RAIN_STANCE.description": "[gold]Sink[/gold] into a stance.\n[gold]Consume[/gold] ALL [gold]Drenched[/gold]. Add that many [gold]Rain Barrages[/gold] into your [gold]Hand[/gold].",
   "STS2_MULUNDUS-RAIN_STANCE.title": "Rain Stance",
   "STS2_MULUNDUS-WITHDRAW.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "STS2_MULUNDUS-WITHDRAW.title": "Withdraw",
@@ -363,7 +363,7 @@
   "STS2_MULUNDUS-CRISP_ALE.title": "Crisp Ale",
   "STS2_MULUNDUS-CUTTING_WAVE.description": "Deal {Damage:diff()} damage.",
   "STS2_MULUNDUS-CUTTING_WAVE.title": "Cutting Wave",
-  "STS2_MULUNDUS-TSUNAMI.description": "[gold]Consume[/gold] ALL [gold]Drenched[/gold].\nDeal {CalculatedDamage:diff()} damage. Deal {ExtraDamage:diff()} additional damage for each [gold]Drenched[/gold] you consume.\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] to EVERYONE.",
+  "STS2_MULUNDUS-TSUNAMI.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] to EVERYONE.",
   "STS2_MULUNDUS-TSUNAMI.title": "Tsunami",
   "STS2_MULUNDUS-OPEN_A_TAVERN.description": "Add 5 Crisp Ales into your [gold]Draw Pile[/gold].\nAt the end of combat, gain [gold]Gold[/gold] equal to the number of Crisp Ale in your [gold]Exhaust Pile[/gold] and [purple]Tipsy[/purple] cards in ANY [gold]Pile[/gold].",
   "STS2_MULUNDUS-OPEN_A_TAVERN.title": "Open a Tavern",
@@ -400,5 +400,9 @@
   "STS2_MULUNDUS-SEVER_THE_SOUL.description": "Deal {Damage:diff()} damage.\nThe enemy loses {StrengthPower:diff()} [gold]Strength[/gold] and you gain {StrengthPower:diff()} [gold]Strength[/gold].",
   "STS2_MULUNDUS-SEVER_THE_SOUL.title": "Sever the Soul",
   "STS2_MULUNDUS-BRIARS_BOUNTY.description": "Deal {Damage:diff()} damage.\nIf you have [gold]Thorns[/gold] and an enemy is [gold]Constricted[/gold], put 2 [gold]{IfUpgraded:show:Goodberry+|Goodberry}[/gold] into your [gold]Hand[/gold].",
-  "STS2_MULUNDUS-BRIARS_BOUNTY.title": "Briar's Bounty"
+  "STS2_MULUNDUS-BRIARS_BOUNTY.title": "Briar's Bounty",
+  "STS2_MULUNDUS-BARROOM_BRAWL.description": "Deal {Damage:diff()} damage to a random enemy {CalculatedHits:diff()} times. Hits additional times equal to the amount of [gold]Impending Hangover[/gold] you have.",
+  "STS2_MULUNDUS-BARROOM_BRAWL.title": "Barroom Brawl",
+  "STS2_MULUNDUS-LIQUID_COURAGE.description": "Deal {Damage:diff()} damage.\nPut a [gold]Crisp Ale[/gold] into your [gold]Discard Pile[/gold].",
+  "STS2_MULUNDUS-LIQUID_COURAGE.title": "Liquid Courage"
 }

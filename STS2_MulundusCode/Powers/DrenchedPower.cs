@@ -1,14 +1,11 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.ValueProps;
-using STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk;
-
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class DrenchedPower : CustomPowerModel
@@ -18,17 +15,39 @@ public class DrenchedPower : CustomPowerModel
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if (!cardPlay.Card.IsWater()) return;
+        
+        switch (cardPlay.Card.TargetType)
+        {
+            case TargetType.AllEnemies:
+            {
+                if (Owner.IsEnemy)
+                    await PowerCmd.Remove(this);
+                break;
+            }
+            case TargetType.AllAllies:
+            {
+                if (Owner.IsPlayer)
+                    await PowerCmd.Remove(this);
+                break;
+            }
+            case TargetType.Self:
+            case TargetType.AnyEnemy:
+            case TargetType.RandomEnemy:
+            case TargetType.AnyPlayer:
+            case TargetType.AnyAlly:
+                await PowerCmd.Remove<DrenchedPower>(cardPlay.Target!);
+                break;
+        }
+    }
+
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side is CombatSide.Enemy && Owner.HasPower<DrenchedPower>())
         {
             await CommonActions.Apply<DrenchedPower>(choiceContext, Owner, null, -1);
         }
-    }
-
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource, CardPlay? cardPlay)
-    {
-        return target == Owner && cardSource is not null && (cardSource.HasEbb() || cardSource.HasFlow() || cardSource.IsStance()) ? Amount : 0;
     }
 }

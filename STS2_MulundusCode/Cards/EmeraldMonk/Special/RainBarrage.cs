@@ -17,6 +17,7 @@ public class RainBarrage : EmeraldMonkCard
         WithKeyword(EmeraldMonkKeywords.Stance);
         WithVar("Hits", 2);
         WithPower<DrenchedPower>(1);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
     }
 
     protected override async Task OnPlay(

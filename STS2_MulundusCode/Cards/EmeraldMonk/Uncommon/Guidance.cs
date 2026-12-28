@@ -4,12 +4,12 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
 
-namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Common;
+namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 [Pool(typeof(EmeraldMonkCardPool))]
 public class Guidance : EmeraldMonkCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/guidance.png";
-    public Guidance() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+    public Guidance() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<GuidancePower>(4);
     }

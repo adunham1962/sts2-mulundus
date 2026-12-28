@@ -14,6 +14,7 @@ public class Maelstrom : EmeraldMonkCard
         WithDamage(5);
         WithKeyword(EmeraldMonkKeywords.Flow);
         WithPower<DrenchedPower>(4);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

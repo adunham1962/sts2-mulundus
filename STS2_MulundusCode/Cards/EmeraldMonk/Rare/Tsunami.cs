@@ -14,6 +14,7 @@ public class Tsunami : EmeraldMonkCard
         WithCalculatedDamage(15, 3, (card, _) => card.CombatState!.Creatures.Sum(c => c.GetPowerAmount<DrenchedPower>()));
         WithPower<DrenchedPower>(3);
         WithKeyword(MulundusKeywords.Consume);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

@@ -14,6 +14,7 @@ public class RadiantRoil : EmeraldMonkCard
     {
         WithTip(EmeraldMonkKeywords.Balanced);
         WithCards(4);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

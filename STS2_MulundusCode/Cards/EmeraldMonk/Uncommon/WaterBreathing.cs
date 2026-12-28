@@ -13,6 +13,7 @@ public class WaterBreathing : EmeraldMonkCard
     {
         WithPower<WaterBreathingPower>(1);
         WithKeyword(EmeraldMonkKeywords.Ebb);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

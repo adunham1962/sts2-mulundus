@@ -16,6 +16,7 @@ public class Sunbeam : EmeraldMonkCard
         WithDamage(16);
         WithPower<VulnerablePower>(3);
         WithKeyword(EmeraldMonkKeywords.Stance);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
     }
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

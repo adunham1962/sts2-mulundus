@@ -17,6 +17,7 @@ public class CuttingWave : EmeraldMonkCard
         WithDamage(16);
         WithKeyword(EmeraldMonkKeywords.Flow);
         WithKeyword(MulundusKeywords.Dexterous);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

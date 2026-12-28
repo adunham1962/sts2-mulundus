@@ -14,6 +14,7 @@ public class WithTheTide : EmeraldMonkCard
         WithPower<WithTheTidePower>(1);
         WithKeyword(EmeraldMonkKeywords.Ebb);
         WithKeyword(EmeraldMonkKeywords.Flow);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

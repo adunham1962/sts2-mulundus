@@ -13,6 +13,7 @@ public class ShapeWater : EmeraldMonkCard
     public ShapeWater() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
         WithBlock(7);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

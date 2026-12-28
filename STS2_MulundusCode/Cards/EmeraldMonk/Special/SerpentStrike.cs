@@ -18,6 +18,7 @@ public class SerpentStrike : EmeraldMonkCard
         WithPower<PoisonPower>(5);
         WithKeyword(EmeraldMonkKeywords.Stance);
         WithTags(CardTag.Strike);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
     }
 
     protected override async Task OnPlay(

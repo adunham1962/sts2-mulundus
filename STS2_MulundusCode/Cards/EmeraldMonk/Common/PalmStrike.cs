@@ -11,7 +11,10 @@ public class PalmStrike : EmeraldMonkCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/palm_strike.png";
     protected override bool ShouldGlowGoldInternal =>
-        CombatManager.Instance.History.CardPlaysFinished.Last().CardPlay.Card.Type == CardType.Skill && CombatManager.Instance.History.CardPlaysFinished.Last().CardPlay.Card.Owner == Owner;
+        CombatState != null &&
+        CombatManager.Instance.History.CardPlaysFinished
+            .LastOrDefault(e => e.Actor == Owner.Creature)
+            ?.CardPlay.Card.Type == CardType.Skill;
 
     public PalmStrike() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {

@@ -11,8 +11,19 @@ public class HydroPump : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/hydro_pump.png";
     public HydroPump() : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
-        WithCalculatedDamage(10, 10, (card, _) => CombatManager.Instance.History.CardPlaysFinished.Last(e => e.Actor == card.Owner.Creature).CardPlay.Card.Type == CardType.Power ? 1 : 0);
-        WithKeyword(EmeraldMonkKeywords.Flow);
+        WithCalculatedDamage(10, 10, (card, _) =>
+        {
+            if (card.CombatState == null)
+                return 0;
+
+            var lastCard = CombatManager.Instance.History
+                .CardPlaysFinished
+                .LastOrDefault(e => e.Actor == card.Owner.Creature)
+                ?.CardPlay.Card;
+
+            return lastCard?.Type == CardType.Power ? 1 : 0;
+        });        WithKeyword(EmeraldMonkKeywords.Flow);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

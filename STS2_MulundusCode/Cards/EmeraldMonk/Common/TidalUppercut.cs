@@ -14,6 +14,7 @@ public class TidalUppercut : EmeraldMonkCard
         WithDamage(10);
         WithPower<WeakPower>(2);
         WithKeyword(EmeraldMonkKeywords.Ebb);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

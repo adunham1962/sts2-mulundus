@@ -14,6 +14,8 @@ public class ControlWater : EmeraldMonkCard
     {
         WithKeyword(MulundusKeywords.Consume);
         WithKeyword(EmeraldMonkKeywords.Flow);
+        WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

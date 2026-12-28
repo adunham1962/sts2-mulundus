@@ -15,6 +15,7 @@ public class Drench : EmeraldMonkCard
     {
         WithPower<DrenchedPower>(6);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

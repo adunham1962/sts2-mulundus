@@ -13,6 +13,7 @@ public class ConvergingCurrents : EmeraldMonkCard
     {
         WithDamage(8);
         WithKeywords([EmeraldMonkKeywords.Ebb, EmeraldMonkKeywords.Flow]);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

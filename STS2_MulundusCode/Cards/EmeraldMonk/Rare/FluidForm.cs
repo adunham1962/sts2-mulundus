@@ -13,6 +13,7 @@ public class FluidForm : EmeraldMonkCard
     public FluidForm() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<FluidFormPower>(1);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

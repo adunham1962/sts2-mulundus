@@ -19,6 +19,7 @@ public class LunarBlast : EmeraldMonkCard
     {
         WithDamage(16);
         WithKeyword(EmeraldMonkKeywords.Stance);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
         WithCalculatedVar("CalculatedHeal", 2, 2, (card, _) =>
         {
             if (card is LunarBlast lb) return lb.RetainedThisCombat;

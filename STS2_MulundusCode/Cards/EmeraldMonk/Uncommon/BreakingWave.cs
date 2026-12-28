@@ -16,6 +16,7 @@ public class BreakingWave : EmeraldMonkCard
         WithDamage(10);
         WithPower<DrenchedPower>(3);
         WithKeyword(EmeraldMonkKeywords.Flow);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

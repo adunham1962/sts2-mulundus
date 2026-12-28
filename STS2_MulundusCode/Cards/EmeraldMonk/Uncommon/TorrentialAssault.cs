@@ -16,6 +16,7 @@ public class TorrentialAssault : EmeraldMonkCard
         WithDamage(2);
         WithCalculatedVar("CalculatedHits", 2, (card, _) => CombatManager.Instance.History.Entries.OfType<CardPlayFinishedEntry>().Count(e =>
             e.HappenedThisTurn(card.CombatState) && e.Actor == card.Owner.Creature && e.CardPlay.Card.Type == CardType.Attack), 2);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

@@ -13,6 +13,7 @@ public class Flood : EmeraldMonkCard
     public Flood() : base(1, CardType.Skill, CardRarity.Common, TargetType.AllEnemies)
     {
         WithPower<DrenchedPower>(3);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

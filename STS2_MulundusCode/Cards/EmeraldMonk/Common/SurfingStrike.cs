@@ -13,7 +13,7 @@ public class SurfingStrike : EmeraldMonkCard
     {
         WithDamage(7);
         WithKeyword(EmeraldMonkKeywords.Flow);
-        WithTags(CardTag.Strike);
+        WithTags(CardTag.Strike, MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

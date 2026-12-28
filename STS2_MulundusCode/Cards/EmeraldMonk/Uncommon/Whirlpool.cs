@@ -14,6 +14,7 @@ public class Whirlpool : EmeraldMonkCard
     {
         WithCalculatedDamage(7, 2, (card, _) => CombatManager.Instance.History.CardPlaysFinished.Count(c => c.CardPlay.Card == card));
         WithKeyword(EmeraldMonkKeywords.Flow);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

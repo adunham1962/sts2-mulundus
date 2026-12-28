@@ -15,6 +15,7 @@ public class Waterjet : EmeraldMonkCard
         WithDamage(4);
         WithPower<DrenchedPower>(1);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

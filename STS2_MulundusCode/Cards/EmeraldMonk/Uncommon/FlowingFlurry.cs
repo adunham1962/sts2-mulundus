@@ -13,6 +13,7 @@ public class FlowingFlurry : EmeraldMonkCard
     public FlowingFlurry() : base(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithDamage(4);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

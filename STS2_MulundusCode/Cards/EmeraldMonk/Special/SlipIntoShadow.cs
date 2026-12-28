@@ -16,6 +16,7 @@ public class SlipIntoShadow : EmeraldMonkCard
     {
         WithPower<IntangiblePower>(1);
         WithKeyword(EmeraldMonkKeywords.Stance);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
     }
 
     protected override async Task OnPlay(

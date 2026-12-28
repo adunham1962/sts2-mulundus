@@ -15,6 +15,7 @@ public class WaterWhip : EmeraldMonkCard
     {
         WithDamage(6);
         WithPower<WaterWhipPower>(2);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

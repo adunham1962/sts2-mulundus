@@ -14,7 +14,7 @@ public class VortexStrike : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/vortex_strike.png";
     public VortexStrike() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
-        WithTags(CardTag.Strike);
+        WithTags(CardTag.Strike, MulundusTags.Water);
         WithDamage(10);
         WithCalculatedVar("CalculatedDrenchedPower", 1, 1, (card, _) => card.Owner.Creature.GetPowerAmount<DexterityPower>());
     }

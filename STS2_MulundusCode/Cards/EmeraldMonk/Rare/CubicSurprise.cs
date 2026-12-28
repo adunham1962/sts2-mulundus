@@ -16,6 +16,7 @@ public class CubicSurprise : EmeraldMonkCard
         WithPower<IntangiblePower>(1);
         WithPower<ShadowStepPower>(1);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

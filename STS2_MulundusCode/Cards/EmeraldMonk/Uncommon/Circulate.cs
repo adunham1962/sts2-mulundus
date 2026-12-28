@@ -15,6 +15,7 @@ public class Circulate : EmeraldMonkCard
         WithCards(2);
         WithKeyword(EmeraldMonkKeywords.Flow);
         WithPower<CirculatePower>(2);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

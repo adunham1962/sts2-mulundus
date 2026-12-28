@@ -16,6 +16,7 @@ public class FrogsLeap : EmeraldMonkCard
         WithKeyword(EmeraldMonkKeywords.Stance);
         WithPower<FrogsLeapPower>(4);
         WithCards(3);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
     }
 
     protected override async Task OnPlay(

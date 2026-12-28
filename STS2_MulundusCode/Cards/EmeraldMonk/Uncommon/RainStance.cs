@@ -3,7 +3,6 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models.Powers;
 using STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Special;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
@@ -26,8 +25,7 @@ public class RainStance : EmeraldMonkCard
         CardPlay play)
     {
         if (CombatState is null || play.Card != this) return;
-        var amount = await Consume<SlipperyPower>(CombatState.HittableEnemies);
-        amount += await Consume<DrenchedPower>(CombatState.HittableEnemies);
+        var amount = await Consume<DrenchedPower>(CombatState.HittableEnemies);
         var cards = RainBarrage.Create(Owner, amount, CombatState).ToList();
         cards.ForEach(card =>
         {

@@ -15,6 +15,7 @@ public class TidalWave : EmeraldMonkCard
         WithPower<WeakPower>(1);
         WithDamage(33);
         WithKeyword(EmeraldMonkKeywords.Flow);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

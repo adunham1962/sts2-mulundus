@@ -15,6 +15,7 @@ public class WallOfWater : EmeraldMonkCard
         WithBlock(10);
         WithPower<WallOfWaterPower>(1);
         WithKeyword(EmeraldMonkKeywords.Ebb);
+        WithTags(MulundusTags.Water);
     }
     
     protected override async Task OnPlay(

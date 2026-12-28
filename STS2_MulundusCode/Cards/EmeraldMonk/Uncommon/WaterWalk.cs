@@ -16,6 +16,7 @@ public class WaterWalk : EmeraldMonkCard
     {
         WithCalculatedVar("CalculatedDraw", 1, (c, _) => c.Owner.Creature.GetPowerAmount<DexterityPower>());
         WithKeyword(EmeraldMonkKeywords.Ebb);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

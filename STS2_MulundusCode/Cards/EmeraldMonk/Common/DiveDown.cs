@@ -13,6 +13,7 @@ public class DiveDown : EmeraldMonkCard
     {
         WithBlock(6);
         WithKeyword(EmeraldMonkKeywords.Ebb);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(

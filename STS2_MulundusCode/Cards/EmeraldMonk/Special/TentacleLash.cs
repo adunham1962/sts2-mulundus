@@ -16,6 +16,7 @@ public class TentacleLash : EmeraldMonkCard
         WithDamage(4);
         WithBlock(4);
         WithKeyword(EmeraldMonkKeywords.Stance);
+        WithTags(MulundusTags.Water, MulundusTags.Stance);
     }
     
     protected override async Task OnPlay(

@@ -42,7 +42,7 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
         return amount;
     }
     
-    protected async Task<int> Consume<TPower>(Creature target) where TPower : PowerModel
+    public static async Task<int> Consume<TPower>(Creature target) where TPower : PowerModel
     {
         var amount = target.GetPowerAmount<TPower>();
         await PowerCmd.Remove<TPower>(target);

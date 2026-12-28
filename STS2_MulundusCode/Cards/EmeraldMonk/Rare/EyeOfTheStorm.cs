@@ -19,6 +19,7 @@ public class EyeOfTheStorm : EmeraldMonkCard
             (card, _) => CombatManager.Instance.History.CardPlaysFinished.Count(e =>
                 e.HappenedThisTurn(e.CardPlay.Card.CombatState) && e.CardPlay.Card.Owner == card.Owner && e.CardPlay.Card.Type == CardType.Skill));
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Water);
     }
 
     protected override async Task OnPlay(
