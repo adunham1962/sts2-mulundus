@@ -26,15 +26,12 @@ public class LunarBlast : EmeraldMonkCard
         });
     }
 
-    public override Task AfterFlush(PlayerChoiceContext choiceContext, Player player, IReadOnlyCollection<CardModel> flushedCards,
-        IReadOnlyCollection<CardModel> retainedCards)
+    public override async Task AfterFlush(PlayerChoiceContext choiceContext, Player player, IReadOnlyCollection<CardModel> flushedCards, IReadOnlyCollection<CardModel> retainedCards)
     {
-        if (player == Owner && PileType.Hand.GetPile(Owner).Cards.Contains(this))
-        {
-            RetainedThisCombat++;
-        }
+        await base.AfterFlush(choiceContext, player, flushedCards, retainedCards);
 
-        return Task.CompletedTask;
+        if (player == Owner && retainedCards.Contains(this))
+            RetainedThisCombat++;
     }
     
     protected override async Task OnPlay(

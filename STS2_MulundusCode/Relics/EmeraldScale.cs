@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Nodes;
@@ -16,6 +17,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 public class EmeraldScale : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<Waterbending>();
     
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/emerald_scale.png";
 
