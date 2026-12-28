@@ -64,7 +64,8 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
     {
         var target = Owner.Creature;
         if (card.TargetType != TargetType.AnyEnemy || CombatState == null) return target;
-        var random = Random.Shared.Next(CombatState.HittableEnemies.Count);
+        var random = Owner.RunState.Rng.CombatTargets.NextInt(CombatState.HittableEnemies.Count);
+
         target = CombatState.HittableEnemies[random];
 
         return target;

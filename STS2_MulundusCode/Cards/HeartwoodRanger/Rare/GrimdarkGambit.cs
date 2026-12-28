@@ -22,9 +22,8 @@ public class GrimdarkGambit : HeartWoodRangerCard
         var possibleCards = PileType.Exhaust.GetPile(Owner).Cards.ToList().FindAll(c => c != this);
         for (var i = 0; i < possibleCards.Count && i < DynamicVars["CardsToPlay"].BaseValue; i++)
         {
-            var random = Random.Shared.Next(possibleCards.Count);
-            var randomCard = possibleCards[random];
-            await PlayAgainstRandom(randomCard, choiceContext);
+            var randomCard = Owner.RunState.Rng.CombatCardSelection.NextItem(possibleCards);
+            if (randomCard != null) await PlayAgainstRandom(randomCard, choiceContext);
             possibleCards = PileType.Exhaust.GetPile(Owner).Cards.ToList().FindAll(c => c != this);
         }
 

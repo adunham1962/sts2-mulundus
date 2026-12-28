@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using STS2_Mulundus.STS2_MulundusCode.Enchantments;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
+using MegaCrit.Sts2.Core.Models;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.Token;
 
@@ -31,8 +32,15 @@ public class CrispAle : ConstructedCardModel
         await CommonActions.ApplySelf<CrispAleStrengthPower>(choiceContext, this);
         await CommonActions.ApplySelf<HangoverPower>(choiceContext, this);
         await CommonActions.ApplySelf<ConstitutionPower>(choiceContext, this);
-        var card = (await CommonActions.Draw(this, choiceContext)).LastOrDefault();
-        if (card != null && card.Type != CardType.Curse && card.Type != CardType.Quest && card.Type != CardType.None) CardCmd.Enchant<Tipsy>(card, 1);
+        var card = (await CommonActions.Draw(this, choiceContext))
+            .LastOrDefault();
+
+        var tipsy = ModelDb.Enchantment<Tipsy>();
+
+        if (card != null && tipsy.CanEnchant(card))
+        {
+            CardCmd.Enchant<Tipsy>(card, 1);
+        }
     }
     
     public static IEnumerable<CrispAle> Create(Player owner, decimal amount, ICombatState combatState)

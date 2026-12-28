@@ -45,6 +45,6 @@ public class BriarsBounty : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(11);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

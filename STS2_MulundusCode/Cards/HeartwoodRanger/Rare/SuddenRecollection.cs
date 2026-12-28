@@ -20,18 +20,28 @@ public class SuddenRecollection : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var possibleCards = PileType.Exhaust.GetPile(Owner).Cards.ToList().FindAll(c => c != this);
+        var possibleCards = PileType.Exhaust.GetPile(Owner).Cards
+            .Where(c => c != this)
+            .ToList();
+
         var block = 0;
-        for (var i = 0; i < possibleCards.Count && i < 5; i++)
+
+        for (var i = 0; i < 5 && possibleCards.Count > 0; i++)
         {
-            var random = Random.Shared.Next(possibleCards.Count);
-            var randomCard = possibleCards[random];
+            var randomCard = Owner.RunState.Rng.CombatCardSelection.NextItem(possibleCards);
+
+            if (randomCard is null)
+                break;
+
             await CardPileCmd.Add(randomCard, PileType.Discard);
+
             block += randomCard.EnergyCost.GetResolved();
-            possibleCards = PileType.Exhaust.GetPile(Owner).Cards.ToList().FindAll(c => c != this);
+
+            possibleCards.Remove(randomCard);
         }
 
-        await CommonActions.CardBlock(this, new BlockVar(block, ValueProp.Move), play);
+        await CommonActions.CardBlock(
+            this, new BlockVar(block, ValueProp.Move), play);
     }
 
     protected override void OnUpgrade()

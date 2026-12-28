@@ -1,6 +1,5 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
@@ -14,13 +13,23 @@ public class TavernEarningsPower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
+    public override Task AfterCombatEnd(CombatRoom room)
     {
-        if (player.Creature != Owner || room is null || room.RoomType != RoomType.Monster) return false;
-        var exhaustPile = player.Piles.First(p => p.Type == PileType.Exhaust);
-        var piles = player.Piles;
-        var gold = exhaustPile.Cards.Count(c => c is CrispAle) + piles.Sum(nonExhaustPile => nonExhaustPile.Cards.Count(c => c.Enchantment is Tipsy));
-        rewards.Add(new GoldReward(gold, player));
-        return true;
+        var player = Owner.Player;
+        if (player is null)
+            return Task.CompletedTask;
+
+        var exhaustPile = PileType.Exhaust.GetPile(player);
+        var aleCount = exhaustPile.Cards.Count(c => c is CrispAle);
+        var tipsyCount = player.Piles
+            .Where(p => p.IsCombatPile)
+            .Sum(p => p.Cards.Count(c => c.Enchantment is Tipsy));
+
+        var gold = aleCount + tipsyCount;
+        if (gold <= 0) return Task.CompletedTask;
+        Flash();
+        room.AddExtraReward(player, new GoldReward(gold, player));
+
+        return Task.CompletedTask;
     }
 }

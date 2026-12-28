@@ -238,7 +238,7 @@
   "STS2_MULUNDUS-FLUID_FORM.title": "Fluid Form",
   "STS2_MULUNDUS-CONJURE_FOG.description": "Apply {SlipperyPower:diff()} [gold]Slippery[/gold] to EVERYONE.",
   "STS2_MULUNDUS-CONJURE_FOG.title": "Conjure Fog",
-  "STS2_MULUNDUS-FOG_STANCE.description": "Add a [gold]Conjure Fog[/gold] into your [gold]Hand[/gold].",
+  "STS2_MULUNDUS-FOG_STANCE.description": "Add a [gold]Conjure Fog{IfUpgraded:show:+}[/gold] into your [gold]Hand[/gold].",
   "STS2_MULUNDUS-FOG_STANCE.title": "Fog Stance",
   "STS2_MULUNDUS-HEROISM.description": "[gold]Exhaust[/gold] ALL your Status cards and heal {Heal:diff()} HP.\nIf you are [gold]Balanced[/gold], gain {WisdomPower:diff()} [gold]Wisdom[/gold].",
   "STS2_MULUNDUS-HEROISM.title": "Heroism",
