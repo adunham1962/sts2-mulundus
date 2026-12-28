@@ -6,6 +6,9 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class DrenchedPower : CustomPowerModel
@@ -17,7 +20,12 @@ public class DrenchedPower : CustomPowerModel
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!cardPlay.Card.IsWater()) return;
+        if (!cardPlay.Card.IsWater() && !cardPlay.Card.IsFire() && !cardPlay.Card.IsWood()) return;
+
+        if (cardPlay.Card.IsFire())
+        {
+            await DamageCmd.Attack(Amount).TargetingAllOpponents(CombatState).Execute(choiceContext);
+        }
         
         switch (cardPlay.Card.TargetType)
         {
@@ -49,5 +57,13 @@ public class DrenchedPower : CustomPowerModel
         {
             await CommonActions.Apply<DrenchedPower>(choiceContext, Owner, null, -1);
         }
+    }
+    
+    public override decimal ModifyPowerAmountGivenAdditive(PowerModel power, Creature giver, decimal amount, Creature? target, CardModel? cardSource)
+    {
+        if (amount <= 0 || cardSource?.IsWood() != true)
+            return 0m;
+
+        return power is ThornsPower or ConstrictPower ? Amount : 0m;
     }
 }

@@ -17,6 +17,7 @@ public class DeathBloom : HeartWoodRangerCard
         WithPower<ThornsPower>(1);
         WithPower<StrengthPower>(1);
         WithPower<PoisonPower>(3);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

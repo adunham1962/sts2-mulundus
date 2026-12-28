@@ -18,6 +18,7 @@ public class CommuneWithNature : HeartWoodRangerCard
     {
         WithCards(2);
         WithEnergy(1);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

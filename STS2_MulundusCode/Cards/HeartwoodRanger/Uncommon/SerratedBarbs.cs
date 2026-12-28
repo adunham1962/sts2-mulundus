@@ -14,6 +14,7 @@ public class SerratedBarbs : HeartWoodRangerCard
     {
         WithPower<SerratedBarbsPower>(1);
         WithKeyword(HeartwoodRangerKeywords.Grim);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

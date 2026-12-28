@@ -57,7 +57,7 @@
   "STS2_MULUNDUS-SOLEMNITY.title": "Solemnity",
   "STS2_MULUNDUS-RELENTLESS_PURSUIT.description": "Deal {Damage:diff()} damage.\nIf you are debuffed, draw a card.",
   "STS2_MULUNDUS-RELENTLESS_PURSUIT.title": "Relentless Pursuit",
-  "STS2_MULUNDUS-WEIRDING_WOOD.description": "Deal {Damage:diff()} damage.\nWhenever you [gold]Exhaust[/gold] another card, put this card into your [gold]Hand[/gold] from your [gold]Exhaust Pile[/gold].",
+  "STS2_MULUNDUS-WEIRDING_WOOD.description": "Deal {Damage:diff()} damage.\nWhenever you [gold]Exhaust[/gold] a [color=#C49A6C]Wood[/color] card other than [gold]Weirding Wood[/gold], put this card into your [gold]Hand[/gold] from your [gold]Exhaust Pile[/gold].",
   "STS2_MULUNDUS-WEIRDING_WOOD.title": "Weirding Wood",
   "STS2_MULUNDUS-INFLICT_WOUNDS.description": "The enemy loses {CalculatedDamage:diff()} HP.\nIt loses {ExtraDamage:diff()} additional HP for each card in your [gold]Exhaust Pile[/gold].",
   "STS2_MULUNDUS-INFLICT_WOUNDS.title": "Inflict Wounds",

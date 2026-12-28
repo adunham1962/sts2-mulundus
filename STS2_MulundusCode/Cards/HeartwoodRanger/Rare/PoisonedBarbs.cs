@@ -12,6 +12,7 @@ public class PoisonedBarbs : HeartWoodRangerCard
     public PoisonedBarbs() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<PoisonBarbsPower>(1);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

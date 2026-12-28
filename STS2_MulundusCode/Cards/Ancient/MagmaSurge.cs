@@ -14,6 +14,7 @@ public class MagmaSurge: ConstructedCardModel
     public MagmaSurge() : base(0, CardType.Attack, CardRarity.Ancient, TargetType.RandomEnemy)
     {
         WithDamage(12);
+        WithTags(MulundusTags.Fire);
     }
 
     protected override async Task OnPlay(
@@ -21,5 +22,10 @@ public class MagmaSurge: ConstructedCardModel
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

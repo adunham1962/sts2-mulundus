@@ -13,6 +13,7 @@ public class WallOfThorns : HeartWoodRangerCard
     {
         WithBlock(7);
         WithPower<ThornsPower>(1);
+        WithTags(MulundusTags.Wood);
     }
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

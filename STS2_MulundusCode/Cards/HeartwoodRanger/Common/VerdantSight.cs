@@ -12,6 +12,7 @@ public class VerdantSight : HeartWoodRangerCard
     {
         WithCards(2);
         WithKeyword(HeartwoodRangerKeywords.Grim);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

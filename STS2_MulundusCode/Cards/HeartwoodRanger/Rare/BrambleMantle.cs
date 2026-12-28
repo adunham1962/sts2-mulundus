@@ -13,6 +13,7 @@ public class BrambleMantle : HeartWoodRangerCard
     public BrambleMantle() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<BrambleMantlePower>(1);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

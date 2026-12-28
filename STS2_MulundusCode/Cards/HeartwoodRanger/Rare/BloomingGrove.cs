@@ -17,6 +17,7 @@ public class BloomingGrove : HeartWoodRangerCard
     {
         WithHeal(6);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

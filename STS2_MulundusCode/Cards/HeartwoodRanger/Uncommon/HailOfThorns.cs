@@ -12,6 +12,7 @@ public class HailOfThorns : HeartWoodRangerCard
     public HailOfThorns() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.RandomEnemy)
     {
         WithDamage(2);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

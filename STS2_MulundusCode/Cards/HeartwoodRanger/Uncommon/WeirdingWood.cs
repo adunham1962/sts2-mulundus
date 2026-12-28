@@ -13,6 +13,8 @@ public class WeirdingWood : HeartWoodRangerCard
     public WeirdingWood() : base(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithDamage(4);
+        WithTags(MulundusTags.Wood);
+        WithKeyword(CardKeyword.Exhaust);
     }
 
     protected override async Task OnPlay(
@@ -24,7 +26,7 @@ public class WeirdingWood : HeartWoodRangerCard
 
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
-        if (card.Id != Id && Owner == card.Owner && Pile is { Type: PileType.Exhaust })
+        if (card.Id != Id && Owner == card.Owner && Pile is { Type: PileType.Exhaust } && card.IsWood())
         {
             await CardPileCmd.Add(this, PileType.Hand);
         }

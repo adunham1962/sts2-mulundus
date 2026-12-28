@@ -15,6 +15,7 @@ public class Wither : HeartWoodRangerCard
     {
         WithPower<WeakPower>(3);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

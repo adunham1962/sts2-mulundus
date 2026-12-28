@@ -15,6 +15,7 @@ public class Bloom : HeartWoodRangerCard
     public Bloom() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
         WithPower<StrengthPower>(2);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

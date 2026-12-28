@@ -14,6 +14,7 @@ public class WrathOfNature : HeartWoodRangerCard
     {
         WithDamage(3);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

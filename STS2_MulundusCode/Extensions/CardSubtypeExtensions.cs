@@ -11,7 +11,17 @@ public static class CardSubtypeExtensions
         if (card.Tags.Contains(MulundusTags.Stance))
             yield return "Stance";
         
-        if (card.Tags.Contains(MulundusTags.Water))
+        if (card.IsWater())
             yield return "Water";
+
+        if (card.Tags.Contains(MulundusTags.Fire))
+        {
+            yield return "Fire";
+        }
+        
+        if (card.Tags.Contains(MulundusTags.Wood))
+        {
+            yield return "Wood";
+        }
     }
 }

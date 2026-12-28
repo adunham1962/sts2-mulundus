@@ -17,6 +17,7 @@ public class RootInvasion : HeartWoodRangerCard
     {
         WithDamage(4);
         WithPower<ConstrictPower>(2);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

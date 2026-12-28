@@ -13,6 +13,7 @@ public class ThornWhip : HeartWoodRangerCard
     {
         WithDamage(7);
         WithPower<ThornsPower>(1);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

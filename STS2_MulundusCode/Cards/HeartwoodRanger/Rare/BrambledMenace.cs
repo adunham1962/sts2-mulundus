@@ -7,8 +7,12 @@ using STS2_Mulundus.STS2_MulundusCode.Character;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Rare;
 [Pool(typeof(HeartwoodRangerCardPool))]
-public class BrambledMenace() : HeartWoodRangerCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class BrambledMenace : HeartWoodRangerCard
 {
+    public BrambledMenace() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+    {
+        WithTags(MulundusTags.Wood);
+    }
 
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/brambled_menace.png";
     

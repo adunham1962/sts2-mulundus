@@ -15,6 +15,7 @@ public class Barkskin : HeartWoodRangerCard
         WithBlock(10);
         WithPower<PlatingPower>(4);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

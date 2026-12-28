@@ -18,6 +18,7 @@ public class BrambledLegion : HeartWoodRangerCard
         WithPower<ThornsPower>(2);
         WithBlock(5);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

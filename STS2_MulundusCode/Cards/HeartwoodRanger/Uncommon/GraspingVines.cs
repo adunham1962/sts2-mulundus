@@ -15,6 +15,7 @@ public class GraspingVines : HeartWoodRangerCard
         WithDamage(6);
         WithPower<ConstrictPower>(3);
         WithKeyword(CardKeyword.Exhaust);
+        WithTags(MulundusTags.Wood);
     }
     
     protected override async Task OnPlay(

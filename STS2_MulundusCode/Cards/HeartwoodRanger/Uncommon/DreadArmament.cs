@@ -22,6 +22,7 @@ public class DreadArmament : HeartWoodRangerCard
         WithDamage(7);
         WithBlock(6);
         WithVar("ExhaustAmount", 1);
+        WithTags(MulundusTags.Wood);
     }
     
 

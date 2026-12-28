@@ -15,6 +15,7 @@ public class BarbedShield : HeartWoodRangerCard
     public BarbedShield() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<ThornsPower>(1);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

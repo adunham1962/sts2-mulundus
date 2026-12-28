@@ -16,6 +16,7 @@ public class CloakOfWilting : HeartWoodRangerCard
         WithPower<StrengthPower>(1);
         WithPower<CloakOfWiltingPower>(1);
         WithEnergy(1);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

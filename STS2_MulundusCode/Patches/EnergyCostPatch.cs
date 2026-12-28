@@ -14,22 +14,14 @@ public static class EnergyCostPatch
     [HarmonyPostfix]
     public static void EbbAndFlowCostPatch(CardModel card, decimal originalCost, ref decimal __result)
     {
-        if (card.EnergyCost.CostsX ||
-            originalCost < 0 ||
-            __result <= 0)
-        {
+        if (card.EnergyCost.CostsX || originalCost < 0 || __result <= 0)
             return;
-        }
         
-        var waterbending = card.Enchantment as Waterbending;
         
         // Ignore cards without any relevant keywords or enchantments.
-        if (!card.HasEbb() &&
-            !card.HasFlow() &&
-            waterbending is null)
-        {
+        if (!card.HasEbb() && !card.HasFlow())
             return;
-        }
+        
         
         var lastCard = CombatManager.Instance.History
             .CardPlaysFinished
@@ -46,9 +38,6 @@ public static class EnergyCostPatch
         // Flow
         if (card.HasFlow() && lastCard.Type == CardType.Skill)
             reduction += 1;
-        // Waterbending
-        if (waterbending is not null && lastCard.Type != card.Type)
-            reduction += waterbending.Amount;
         
         __result = Math.Max(0m, __result - reduction);
     }

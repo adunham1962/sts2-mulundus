@@ -13,6 +13,7 @@ public class SpikeGrowth : HeartWoodRangerCard
     public SpikeGrowth() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<ThornsPower>(3);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

@@ -14,6 +14,7 @@ public class Forage : HeartWoodRangerCard
     public Forage() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
         WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
+        WithTags(MulundusTags.Wood);
     }
 
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/forage.png";

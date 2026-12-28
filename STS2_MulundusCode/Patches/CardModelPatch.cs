@@ -28,7 +28,7 @@ public class CardModelPatches
             __result += dealer.GetPowerAmount<DexterityPower>();
         }
 
-        if (card.Tags.Contains(MulundusTags.Water) && target is not null)
+        if (card.IsWater() && target is not null)
             __result += target.GetPowerAmount<DrenchedPower>();
         
     }

@@ -8,11 +8,15 @@ using STS2_Mulundus.STS2_MulundusCode.Character;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Common;
 [Pool(typeof(HeartwoodRangerCardPool))]
-public class MetabolizeToxins() : HeartWoodRangerCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public class MetabolizeToxins : HeartWoodRangerCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/metabolize.png";
 
     protected override bool HasEnergyCostX => true;
+
+    public MetabolizeToxins() : base (0, CardType.Skill, CardRarity.Common, TargetType.Self) {
+        WithTags(MulundusTags.Wood);
+    }
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

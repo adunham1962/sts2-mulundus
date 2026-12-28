@@ -18,6 +18,7 @@ public class BriarsBounty : HeartWoodRangerCard
     public BriarsBounty() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithDamage(8);
+        WithTags(MulundusTags.Wood);
     }
     
     protected override async Task OnPlay(

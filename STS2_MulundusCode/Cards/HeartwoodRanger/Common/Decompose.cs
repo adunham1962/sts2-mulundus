@@ -18,6 +18,7 @@ public class Decompose : HeartWoodRangerCard
         WithVar("BerryAdd", 2);
         WithKeyword(CardKeyword.Exhaust);
         WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
+        WithTags(MulundusTags.Wood);
     }
 
     protected override async Task OnPlay(

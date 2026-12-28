@@ -10,8 +10,22 @@ public static class MulundusTags
 
     [CustomEnum] public static CardTag Water;
     
+    [CustomEnum] public static CardTag Fire;
+    
+    [CustomEnum] public static CardTag Wood;
+
+    public static bool IsWood(this CardModel card)
+    {
+        return card.Tags.Contains(Wood);
+    }
+    
     public static bool IsWater(this CardModel card)
     {
         return card.Tags.Contains(Water);
+    }
+
+    public static bool IsFire(this CardModel card)
+    {
+        return card.Tags.Contains(Fire);
     }
 }
