@@ -82,14 +82,14 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
         }
     }
 
-    public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (card.Owner != Owner) return Task.CompletedTask;
+        if (card.Owner != Owner) return;
         
         if (card.IsStance() && card == this)
         {
-            CardPileCmd.RemoveFromCombat(card);
+            await CardPileCmd.RemoveFromCombat(card);
         }
 
         if (card.HasSink() && card == this)
@@ -98,11 +98,9 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
             foreach (var cardModel in cards)
             {
                 if (!LatestCardsCreated.Contains(cardModel))
-                    CardPileCmd.RemoveFromCombat(cardModel);
+                    await CardPileCmd.RemoveFromCombat(cardModel);
             }
         }
-
-        return Task.CompletedTask;
     }
     
     protected async Task Absorb<TPower>(PlayerChoiceContext context, IReadOnlyList<Creature> targets) where TPower : PowerModel

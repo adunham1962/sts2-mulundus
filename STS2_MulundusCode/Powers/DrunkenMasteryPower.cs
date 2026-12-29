@@ -16,12 +16,11 @@ public class DrunkenMasteryPower : CustomPowerModel
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if ((cardPlay.Resources.EnergySpent >= cardPlay.Card.EnergyCost.Canonical || !cardPlay.Card.HasEbb()) &&
-            !cardPlay.Card.HasFlow() || Owner.Player is null || cardPlay.Player.Creature.CombatState == null) return Task.CompletedTask;
+            !cardPlay.Card.HasFlow() || Owner.Player is null || cardPlay.Player.Creature.CombatState == null) return;
         var ales = CrispAle.Create(Owner.Player, Amount, cardPlay.Player.Creature.CombatState);
-        CardPileCmd.AddGeneratedCardsToCombat(ales, PileType.Hand, Owner.Player);
-        return Task.CompletedTask;
+        await CardPileCmd.AddGeneratedCardsToCombat(ales, PileType.Hand, Owner.Player);
     }
 }
