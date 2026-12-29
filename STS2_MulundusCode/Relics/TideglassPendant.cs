@@ -17,6 +17,7 @@ public class TideglassPendant() : STS2_MulundusRelic
     
     public override decimal ModifyHandDraw(Player player, decimal count)
     {
+        if (player != Owner) return count;
         if (_isOddTurn) return count + 2;
         return count - 1;
     }

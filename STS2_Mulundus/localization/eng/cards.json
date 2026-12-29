@@ -220,7 +220,7 @@
   "STS2_MULUNDUS-EVASION.title": "Evasion",
   "STS2_MULUNDUS-FROGS_LEAP.description": "Gain {FrogsLeapPower:diff()} [gold]Dexterity[/gold] this turn.\nDraw {Cards:diff()} cards.",
   "STS2_MULUNDUS-FROGS_LEAP.title": "Frog's Leap",
-  "STS2_MULUNDUS-FROG_STANCE.description": "[gold]Sink[/gold] into a stance.\nAdd a [gold]Frog's Leap[/gold] into your [gold]Hand[/gold].",
+  "STS2_MULUNDUS-FROG_STANCE.description": "[gold]Sink[/gold] into a stance.\nAdd a [gold]Frog's Leap{IfUpgraded:show:+}[/gold] into your [gold]Hand[/gold].",
   "STS2_MULUNDUS-FROG_STANCE.title": "Frog Stance",
   "STS2_MULUNDUS-PALM_STRIKE.description": "Deal {Damage:diff()} damage and apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   "STS2_MULUNDUS-PALM_STRIKE.title": "Palm Strike",

@@ -20,7 +20,17 @@ public class DrenchedPower : CustomPowerModel
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!cardPlay.Card.IsWater() && !cardPlay.Card.IsFire() && !cardPlay.Card.IsWood()) return;
+        var card = cardPlay.Card;
+
+        var consumesWater =
+            card.IsWater() &&
+            (card.Type == CardType.Attack || card.GainsBlock);
+
+        var consumesFire = card.IsFire();
+        var consumesWood = card.IsWood();
+
+        if (!consumesWater && !consumesFire && !consumesWood)
+            return;
 
         if (cardPlay.Card.IsFire())
         {
