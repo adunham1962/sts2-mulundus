@@ -13,18 +13,14 @@ public class TideglassPendant() : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/tideglass_pendant.png";
-    private bool _isOddTurn = true;
     
     public override decimal ModifyHandDraw(Player player, decimal count)
     {
-        if (player != Owner) return count;
-        if (_isOddTurn) return count + 2;
-        return count - 1;
-    }
+        if (player != Owner || player.PlayerCombatState == null)
+            return count;
 
-    public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
-    {
-        if (side == CombatSide.Player) _isOddTurn = !_isOddTurn;
-        return Task.CompletedTask;
+        return player.PlayerCombatState.TurnNumber % 2 == 1
+            ? count + 2
+            : count - 1;
     }
 }
