@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://4kipwes8yhft"]
+
+[ext_resource type="Texture2D" uid="uid://33qmpy876nbx" path="res://STS2_Mulundus/images/ancients/Kiaransalee.png" id="1_6v8ur"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_6v8ur")

@@ -8,5 +8,7 @@
   "STS2_MULUNDUS-ASTRAL_REINFORCEMENT.description": "This card gains [gold]Ethereal[/gold] and its [gold]Block[/gold] is doubled. When you play this card, lose 1 [gold]Dexterity[/gold].",
   "STS2_MULUNDUS-ASTRAL_REINFORCEMENT.title": "Astral Reinforcement",
   "STS2_MULUNDUS-FUMES.description": "When you play this card, apply [blue]3[/blue] [gold]Poison[/gold] to ALL enemies.",
-  "STS2_MULUNDUS-FUMES.title": "Fumes"
+  "STS2_MULUNDUS-FUMES.title": "Fumes",
+  "STS2_MULUNDUS-ROT.description": "When this attack deals unblocked damage, apply that much [gold]Poison[/gold].",
+  "STS2_MULUNDUS-ROT.title": "Rot"
 }

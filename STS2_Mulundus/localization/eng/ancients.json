@@ -36,5 +36,9 @@
   "STS2_MULUNDUS-THE_BLACK_WITCH.epithet": "",
   "STS2_MULUNDUS-THE_BLACK_WITCH.talk.ANY.0-0r.ancient": "Reusable generic greeting.",
   "STS2_MULUNDUS-THE_BLACK_WITCH.talk.firstVisitEver.0-0.ancient": "First time greeting.",
-  "STS2_MULUNDUS-THE_BLACK_WITCH.title": "The Black Witch"
+  "STS2_MULUNDUS-THE_BLACK_WITCH.title": "The Black Witch",
+  "STS2_MULUNDUS-THE_REVENANCER.epithet": "",
+  "STS2_MULUNDUS-THE_REVENANCER.talk.ANY.0-0r.ancient": "Reusable generic greeting.",
+  "STS2_MULUNDUS-THE_REVENANCER.talk.firstVisitEver.0-0.ancient": "First time greeting.",
+  "STS2_MULUNDUS-THE_REVENANCER.title": "The Revenancer"
 }

@@ -109,5 +109,11 @@
   "STS2_MULUNDUS-WITCHS_FAVOR.title": "Witch's Favor",
   "STS2_MULUNDUS-SKELETAL_COMPANION.description": "On pickup, add a [gold]Reanimate[/gold] into to your [gold]Deck[/gold]. [gold]Enchant[/gold] it with [purple]Imbued[/purple].",
   "STS2_MULUNDUS-SKELETAL_COMPANION.flavor": "",
-  "STS2_MULUNDUS-SKELETAL_COMPANION.title": "Skeletal Companion"
+  "STS2_MULUNDUS-SKELETAL_COMPANION.title": "Skeletal Companion",
+  "STS2_MULUNDUS-REVENANTS_ELECTRODE.description": "Whenever you receive unblocked damage, [gold]Channel[/gold] 1 [gold]Lightning[/gold].",
+  "STS2_MULUNDUS-REVENANTS_ELECTRODE.flavor": "",
+  "STS2_MULUNDUS-REVENANTS_ELECTRODE.title": "Revenant's Electrode",
+  "STS2_MULUNDUS-REAVERS_CLAW.description": "On pickup, [gold]Enchant[/gold] 3 of your attack cards with [purple]Rot[/purple].",
+  "STS2_MULUNDUS-REAVERS_CLAW.flavor": "",
+  "STS2_MULUNDUS-REAVERS_CLAW.title": "Reaver's Claw"
 }
