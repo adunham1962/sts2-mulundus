@@ -24,21 +24,23 @@ public class WitchsFavor : STS2_MulundusRelic
     
     public override async Task AfterObtained()
     {
-        var cards = PileType.Deck.GetPile(Owner).Cards.Where(c =>
-            c.Keywords.Contains(CardKeyword.Exhaust) || c.Keywords.Contains(CardKeyword.Ethereal));
-
-        foreach (var card in cards)
-        {
-            if (card.Keywords.Contains(CardKeyword.Ethereal))
-                card.RemoveKeyword(CardKeyword.Ethereal);
-            if (card.Keywords.Contains(CardKeyword.Exhaust))
-                card.RemoveKeyword(CardKeyword.Exhaust);
-        }
-        
         var cardPileAddResultList = new List<CardPileAddResult>(1);
         var c = ModelDb.Card<WitchsCurse>();
         var cardPileAddResult = await CardPileCmd.Add(Owner.RunState.CreateCard(c, Owner), PileType.Deck);
         cardPileAddResultList.Add(cardPileAddResult);
         CardCmd.PreviewCardPileAdd(cardPileAddResultList, 2f);
+    }
+    
+    public override bool TryModifyKeywordsInCombat(
+        CardModel card,
+        ISet<CardKeyword> keywords)
+    {
+        if (card.Owner != Owner)
+            return false;
+
+        var modified = keywords.Remove(CardKeyword.Exhaust);
+        modified |= keywords.Remove(CardKeyword.Ethereal);
+
+        return modified;
     }
 }

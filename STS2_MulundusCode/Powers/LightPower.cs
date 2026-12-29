@@ -12,7 +12,7 @@ public class LightPower : CustomPowerModel
 
     public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
     {
-        if (card.Type == CardType.Power)
+        if (card.Type == CardType.Power && card.Owner == Owner.Player)
         {
             modifiedCost = originalCost - Amount;
             return true;
