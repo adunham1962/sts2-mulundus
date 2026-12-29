@@ -14,21 +14,28 @@ public class PerfectlyBalancedPower : CustomPowerModel
 
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        var hand = PileType.Hand.GetPile(Owner.Player).Cards;
+        var player = Owner.Player;
+
+        if (player == null || card.Owner != player)
+            return;
+
+        var wasInHand = oldPileType == PileType.Hand;
+        var isInHand = card.Pile?.Type == PileType.Hand;
+
+        // Ignore moves that do not change hand composition.
+        if (wasInHand == isInHand)
+            return;
+
+        // Powers and other card types cannot change Balance.
+        if (card.Type != CardType.Attack && card.Type != CardType.Skill)
+            return;
+
+        var hand = PileType.Hand.GetPile(player).Cards;
 
         var attacks = hand.Count(c => c.Type == CardType.Attack);
         var skills = hand.Count(c => c.Type == CardType.Skill);
 
-        Log.Info(
-            $"[PerfectlyBalanced] Card: {card.Id.Entry}, " +
-            $"Old pile: {oldPileType}, " +
-            $"New pile: {card.Pile?.Type}, " +
-            $"Attacks: {attacks}, Skills: {skills}");
-
-        if (attacks == skills)
-        {
-            Log.Info($"[PerfectlyBalanced] Granting {Amount} energy");
-            await PlayerCmd.GainEnergy(Amount, Owner.Player);
-        }
+        if (attacks == skills) 
+            await PlayerCmd.GainEnergy(Amount, player);
     }
 }

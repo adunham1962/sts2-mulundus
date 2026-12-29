@@ -34,11 +34,11 @@ public class EmeraldSerpentSash() : STS2_MulundusRelic
         return Task.CompletedTask;
     }
 
-    public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
         
-        if (card.Owner != Owner) return Task.CompletedTask;
+        if (card.Owner != Owner) return;
         
         var shouldDraw = false;
         switch (card.Type)
@@ -74,9 +74,7 @@ public class EmeraldSerpentSash() : STS2_MulundusRelic
 
         if (shouldDraw)
         {
-            CardPileCmd.Draw(context, Owner);
+            await CardPileCmd.Draw(context, Owner);
         }
-        
-        return Task.CompletedTask;
     }
 }
