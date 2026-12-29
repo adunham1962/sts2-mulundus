@@ -106,5 +106,8 @@
   "STS2_MULUNDUS-OPHIDION_EYE.title": "Ophidion Eye",
   "STS2_MULUNDUS-WITCHS_FAVOR.description": "On pickup, add a [red]Witch's Curse[/red] into your [gold]Deck[/gold]. You cards lose [gold]Exhaust[/gold] and [gold]Ethereal[/gold] during combat.",
   "STS2_MULUNDUS-WITCHS_FAVOR.flavor": "",
-  "STS2_MULUNDUS-WITCHS_FAVOR.title": "Witch's Favor"
+  "STS2_MULUNDUS-WITCHS_FAVOR.title": "Witch's Favor",
+  "STS2_MULUNDUS-SKELETAL_COMPANION.description": "On pickup, add a [gold]Reanimate[/gold] into to your [gold]Deck[/gold]. [gold]Enchant[/gold] it with [purple]Imbued[/purple].",
+  "STS2_MULUNDUS-SKELETAL_COMPANION.flavor": "",
+  "STS2_MULUNDUS-SKELETAL_COMPANION.title": "Skeletal Companion"
 }

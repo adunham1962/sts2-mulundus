@@ -14,6 +14,9 @@ public class WisdomPower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    // Artist: Smashicons (flaticon.com)
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/wisdom_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/wisdom_power.png";
     public override async Task AfterFlush(PlayerChoiceContext choiceContext, Player player, IReadOnlyCollection<CardModel> flushedCards,
         IReadOnlyCollection<CardModel> retainedCards)
     {

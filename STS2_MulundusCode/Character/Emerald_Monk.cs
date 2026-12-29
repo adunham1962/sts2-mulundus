@@ -87,10 +87,12 @@ public class EmeraldMonk : PlaceholderCharacterModel
     }
 
     public override string CustomCharacterSelectBg => "res://STS2_Mulundus/scenes/screens/char_select/lloyd_select.tscn";
-    public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
+    public override string CustomIconTexturePath => "res://STS2_Mulundus/images/charui/emerald_monk_map_icon.png";
     public override string CustomCharacterSelectIconPath => "res://STS2_Mulundus/images/charui/Lloyd_char_select_button.png";
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
-    public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
+    
+    // Artists: Skyclick (flaticon.com) and Austin (owner of STS2 Mulundus) 
+    public override string CustomMapMarkerPath => "res://STS2_Mulundus/images/charui/emerald_monk_map_icon.png";
     
     public override Color EnergyLabelOutlineColor => new("801212FF");
 

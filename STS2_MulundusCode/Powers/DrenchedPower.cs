@@ -1,4 +1,5 @@
 using BaseLib.Abstracts;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -27,7 +28,7 @@ public class DrenchedPower : CustomPowerModel
             (card.Type == CardType.Attack || card.GainsBlock);
 
         var consumesFire = card.IsFire();
-        var consumesWood = card.IsWood();
+        var consumesWood = card.IsWood() && card.GetDynamicVar("ThornsPower").BaseValue > 0 || card.GetDynamicVar("ConstrictPower").BaseValue > 0;
 
         if (!consumesWater && !consumesFire && !consumesWood)
             return;
@@ -39,6 +40,10 @@ public class DrenchedPower : CustomPowerModel
         
         switch (cardPlay.Card.TargetType)
         {
+            case TargetType.Self:
+                if (Owner == card.Owner.Creature)
+                    await PowerCmd.Remove(this);
+                break;
             case TargetType.AllEnemies:
             {
                 if (Owner.IsEnemy)
@@ -51,12 +56,12 @@ public class DrenchedPower : CustomPowerModel
                     await PowerCmd.Remove(this);
                 break;
             }
-            case TargetType.Self:
             case TargetType.AnyEnemy:
             case TargetType.RandomEnemy:
             case TargetType.AnyPlayer:
             case TargetType.AnyAlly:
-                await PowerCmd.Remove<DrenchedPower>(cardPlay.Target!);
+                if (Owner == cardPlay.Target)
+                    await PowerCmd.Remove<DrenchedPower>(cardPlay.Target);
                 break;
         }
     }

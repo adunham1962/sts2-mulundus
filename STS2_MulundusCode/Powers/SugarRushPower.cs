@@ -39,7 +39,7 @@ public class SugarRushPower() : CustomPowerModel()
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card is Goodberry)
+        if (cardPlay.Card is Goodberry && cardPlay.Card.Owner == Owner.Player)
         {
             await CardPileCmd.Draw(choiceContext, 1, cardPlay.Card.Owner);
         }

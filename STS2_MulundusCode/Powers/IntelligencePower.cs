@@ -10,10 +10,7 @@ public class IntelligencePower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
-    {
-        return base.AfterCardDrawn(choiceContext, card, fromHandDraw);
-        
-        
-    }
+    // Artist: VectorPortal (flaticon.com)
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/intelligence_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/intelligence_power.png";
 }
