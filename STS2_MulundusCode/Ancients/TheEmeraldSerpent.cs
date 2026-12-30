@@ -19,12 +19,13 @@ public class TheEmeraldSerpent : CustomAncientModel
         AncientOption<LeviathansCovenant>()
     ], [
         AncientOption<EmeraldScale>(),
-        AncientOption<PearlOfThePrimordialSea>()
+        AncientOption<PearlOfThePrimordialSea>(),
+        AncientOption<FontOfRenewal>()
     ]);
     
     public override bool IsValidForAct(ActModel act) => act.ActNumber() == 2;
 
-    public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => false;
+    public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => act.ActNumber() == 2;
     
     public override string? CustomScenePath => "res://STS2_Mulundus/scenes/events/background_scenes/sts2_mulundus-the_emerald_serpent.tscn";
 

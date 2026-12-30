@@ -11,7 +11,7 @@ public class TheBlackWitch : CustomAncientModel
 {
     public override bool IsValidForAct(ActModel act) => false;
     
-    public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Vakuu;
+    //public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Vakuu;
 
     protected override OptionPools MakeOptionPools => new([
         AncientOption<Druniazth>()

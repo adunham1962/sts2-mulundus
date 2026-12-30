@@ -18,7 +18,7 @@ public class TheDreamJelly : CustomAncientModel
     
     public override bool IsValidForAct(ActModel act) => false;
     
-    public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Pael;
+    //public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Pael;
     
     public override string? CustomScenePath => "res://STS2_Mulundus/scenes/events/background_scenes/sts2_mulundus-the_dream_jelly.tscn";
 

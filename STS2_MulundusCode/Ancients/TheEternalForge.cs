@@ -20,7 +20,7 @@ public class TheEternalForge : CustomAncientModel
     
     public override bool IsValidForAct(ActModel act) => false;
     
-    public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Tezcatara;
+    //public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Tezcatara;
     
     public override string? CustomScenePath => "res://STS2_Mulundus/scenes/events/background_scenes/sts2_mulundus-the_eternal_forge.tscn";
 
