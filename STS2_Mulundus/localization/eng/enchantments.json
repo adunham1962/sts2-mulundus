@@ -10,5 +10,7 @@
   "STS2_MULUNDUS-FUMES.description": "When you play this card, apply [blue]3[/blue] [gold]Poison[/gold] to ALL enemies.",
   "STS2_MULUNDUS-FUMES.title": "Fumes",
   "STS2_MULUNDUS-ROT.description": "When this attack deals unblocked damage, apply that much [gold]Poison[/gold].",
-  "STS2_MULUNDUS-ROT.title": "Rot"
+  "STS2_MULUNDUS-ROT.title": "Rot",
+  "STS2_MULUNDUS-FIREBENDING.title": "Firebending",
+  "STS2_MULUNDUS-FIREBENDING.description": "This card gains the [red]Fire[/red] type."
 }

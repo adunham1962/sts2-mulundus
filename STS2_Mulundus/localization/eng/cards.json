@@ -404,5 +404,7 @@
   "STS2_MULUNDUS-BARROOM_BRAWL.description": "Deal {Damage:diff()} damage to a random enemy {CalculatedHits:diff()} times. Hits additional times equal to the amount of [gold]Impending Hangover[/gold] you have.",
   "STS2_MULUNDUS-BARROOM_BRAWL.title": "Barroom Brawl",
   "STS2_MULUNDUS-LIQUID_COURAGE.description": "Deal {Damage:diff()} damage.\nPut a [gold]Crisp Ale[/gold] into your [gold]Discard Pile[/gold].",
-  "STS2_MULUNDUS-LIQUID_COURAGE.title": "Liquid Courage"
+  "STS2_MULUNDUS-LIQUID_COURAGE.title": "Liquid Courage",
+  "STS2_MULUNDUS-TIDE_OF_RENEWAL.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] to EVERYONE.",
+  "STS2_MULUNDUS-TIDE_OF_RENEWAL.title": "Tide of Renewal"
 }

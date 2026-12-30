@@ -14,7 +14,7 @@ public static class CardSubtypeExtensions
         if (card.IsWater())
             yield return "Water";
 
-        if (card.Tags.Contains(MulundusTags.Fire))
+        if (card.IsFire())
         {
             yield return "Fire";
         }

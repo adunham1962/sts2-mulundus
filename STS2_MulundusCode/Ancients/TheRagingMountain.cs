@@ -10,7 +10,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Ancients;
 public class TheRagingMountain : CustomAncientModel
 {
     protected override OptionPools MakeOptionPools => new([
-        AncientOption<TheFirstFlame>()
+        AncientOption<TheFirstFlame>(),
+        AncientOption<PrimordialCoal>()
     ], [
         AncientOption<DragonTitansScale>(weight: 50),
         AncientOption<HoardkeepersFang>(weight: 50),

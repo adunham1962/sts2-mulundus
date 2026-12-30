@@ -10,11 +10,16 @@ namespace STS2_Mulundus.STS2_MulundusCode.Ancients;
 public class TheEmeraldSerpent : CustomAncientModel
 {
     protected override OptionPools MakeOptionPools => new([
-        AncientOption<TideglassPendant>()
+        AncientOption<TideglassPendant>(),
+        AncientOption<StillwaterMirror>(),
+        AncientOption<TranquilAnchor>()
     ], [
-        AncientOption<SigilOfBrine>()
+        AncientOption<SigilOfBrine>(),
+        AncientOption<ConchOfTheDeep>(),
+        AncientOption<LeviathansCovenant>()
     ], [
-        AncientOption<EmeraldScale>()
+        AncientOption<EmeraldScale>(),
+        AncientOption<PearlOfThePrimordialSea>()
     ]);
     
     public override bool IsValidForAct(ActModel act) => act.ActNumber() == 2;
