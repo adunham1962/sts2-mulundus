@@ -28,7 +28,14 @@ public class DrenchedPower : CustomPowerModel
             (card.Type == CardType.Attack || card.GainsBlock);
 
         var consumesFire = card.IsFire();
-        var consumesWood = card.IsWood() && card.GetDynamicVar("ThornsPower").BaseValue > 0 || card.GetDynamicVar("ConstrictPower").BaseValue > 0;
+        var consumesWood = card.IsWood() &&
+                           (
+                               (card.DynamicVars.ContainsKey("ThornsPower") &&
+                                card.DynamicVars["ThornsPower"].BaseValue > 0)
+                               ||
+                               (card.DynamicVars.ContainsKey("ConstrictPower") &&
+                                card.DynamicVars["ConstrictPower"].BaseValue > 0)
+                           );
 
         if (!consumesWater && !consumesFire && !consumesWood)
             return;
@@ -76,7 +83,7 @@ public class DrenchedPower : CustomPowerModel
     
     public override decimal ModifyPowerAmountGivenAdditive(PowerModel power, Creature giver, decimal amount, Creature? target, CardModel? cardSource)
     {
-        if (amount <= 0 || cardSource?.IsWood() != true)
+        if (amount <= 0 || cardSource?.IsWood() != true || target != Owner)
             return 0m;
 
         return power is ThornsPower or ConstrictPower ? Amount : 0m;
