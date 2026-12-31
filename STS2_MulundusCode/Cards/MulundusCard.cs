@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
-using STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards;
 
@@ -15,43 +14,12 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
     ConstructedCardModel(cost, type, rarity, target)
 {
     protected IEnumerable<CardModel> LatestCardsCreated = [];
-    protected bool ShouldGlowGoldFromBalance => HasBalanceEffect &&
-                                                (PileType.Hand.GetPile(Owner).Cards
-                                                    .Count(c => c.Type == CardType.Attack) == PileType.Hand
-                                                    .GetPile(Owner).Cards.Count(c => c.Type == CardType.Skill) || PileType.Hand.GetPile(Owner).Cards.Any(c => c is Balance));
+    protected bool ShouldGlowGoldFromBalance => HasBalanceEffect && Owner.IsBalanced();
 
     protected virtual bool HasBalanceEffect => false;
 
-    protected bool TreatAsBalancedWhilePlaying
-    {
-        get
-        {
-            if (!HasBalanceEffect)
-                return false;
+    protected bool TreatAsBalancedWhilePlaying => HasBalanceEffect && Owner.IsBalanced(this);
 
-            var hand = PileType.Hand.GetPile(Owner).Cards;
-            if (hand.Any(c => c is Balance))
-                return true;
-
-            var attacks = hand.Count(c => c.Type == CardType.Attack);
-            var skills = hand.Count(c => c.Type == CardType.Skill);
-
-            if (!hand.Contains(this))
-            {
-                if (Type == CardType.Attack)
-                {
-                    attacks++;
-                }
-
-                if (Type == CardType.Skill)
-                {
-                    skills++;
-                }
-            }
-
-            return attacks == skills;
-        }
-    }
     public override Task BeforeFlush(PlayerChoiceContext choiceContext, Player player)
     {
         if (this.IsStance())

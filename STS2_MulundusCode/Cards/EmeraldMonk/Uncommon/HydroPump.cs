@@ -16,13 +16,11 @@ public class HydroPump : EmeraldMonkCard
             if (card.CombatState == null)
                 return 0;
 
-            var lastCard = CombatManager.Instance.History
-                .CardPlaysFinished
-                .LastOrDefault(e => e.Actor == card.Owner.Creature)
-                ?.CardPlay.Card;
-
-            return lastCard?.Type == CardType.Power ? 1 : 0;
-        });        WithKeyword(EmeraldMonkKeywords.Flow);
+            return CombatManager.Instance.History.CardPlaysFinished.Any(e =>
+                e.Actor == card.Owner.Creature && e.HappenedThisTurn(card.CombatState) &&
+                e.CardPlay.Card.Type == CardType.Power) ? 1 : 0;
+        });
+        WithKeyword(EmeraldMonkKeywords.Flow);
         WithTags(MulundusTags.Water);
     }
 

@@ -12,7 +12,7 @@ public class Whirlpool : EmeraldMonkCard
 
     public Whirlpool() : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
     {
-        WithCalculatedDamage(7, 2, (card, _) => CombatManager.Instance.History.CardPlaysFinished.Count(c => c.CardPlay.Card == card));
+        WithCalculatedDamage(10, 3, (card, _) => CombatManager.Instance.History.CardPlaysFinished.Count(c => c.CardPlay.Card == card));
         WithKeyword(EmeraldMonkKeywords.Flow);
         WithTags(MulundusTags.Water);
     }

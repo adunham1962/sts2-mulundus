@@ -12,9 +12,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 public class WaterWalk : EmeraldMonkCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/water_walk.png";
-    public WaterWalk() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public WaterWalk() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithCalculatedVar("CalculatedDraw", 1, (c, _) => c.Owner.Creature.GetPowerAmount<DexterityPower>());
+        WithCalculatedVar("CalculatedDraw", 2, (c, _) => c.Owner.Creature.GetPowerAmount<DexterityPower>());
         WithKeyword(EmeraldMonkKeywords.Ebb);
         WithTags(MulundusTags.Water);
     }

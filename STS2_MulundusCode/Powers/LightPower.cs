@@ -1,7 +1,10 @@
 using BaseLib.Abstracts;
-using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
@@ -10,15 +13,20 @@ public class LightPower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (card.Type == CardType.Power && card.Owner == Owner.Player)
-        {
-            modifiedCost = originalCost - Amount;
-            return true;
-        }
+        if (player != Owner.Player || !Owner.IsAlive || CombatState is null)
+            return;
 
-        modifiedCost = originalCost;
-        return false;
+        var attackers = CombatState.HittableEnemies
+            .Where(enemy => enemy.Monster?.NextMove.Intents.Any(intent => intent.IntentType == IntentType.Attack) == true)
+            .ToList();
+
+        if (attackers.Count == 0)
+            return;
+
+        var target = attackers[player.RunState.Rng.CombatTargets.NextInt(attackers.Count)];
+        Flash();
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, target, Amount, Owner, null);
     }
 }

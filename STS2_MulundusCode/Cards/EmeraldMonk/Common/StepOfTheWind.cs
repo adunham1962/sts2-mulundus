@@ -12,6 +12,7 @@ public class StepOfTheWind : EmeraldMonkCard
     public StepOfTheWind() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
         WithBlock(3);
+        WithKeyword(CardKeyword.Exhaust);
         WithPower<StepOfTheWindPower>(2);
     }
     

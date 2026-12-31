@@ -1,6 +1,8 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
 
@@ -13,6 +15,7 @@ public class Light : EmeraldMonkCard
     public Light() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<LightPower>(1);
+        WithTips(_ => [HoverTipFactory.FromPower<VulnerablePower>()]);
     }
     
     protected override async Task OnPlay(
@@ -24,6 +27,6 @@ public class Light : EmeraldMonkCard
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Innate);
+        DynamicVars["LightPower"].UpgradeValueBy(1);
     }
 }

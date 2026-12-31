@@ -10,7 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Uncommon;
 public class ControlWater : EmeraldMonkCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/control_water.png";
-    public ControlWater() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public ControlWater() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithKeyword(MulundusKeywords.Consume);
         WithKeyword(EmeraldMonkKeywords.Flow);
@@ -20,14 +20,14 @@ public class ControlWater : EmeraldMonkCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        if (CombatState == null) return;
-        var amount = await Consume<DrenchedPower>(CombatState.Creatures);
+        if (play.Target is null) return;
+        var amount = await Consume<DrenchedPower>(play.Target);
 
         await PlayerCmd.GainEnergy(amount, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        AddKeyword(EmeraldMonkKeywords.Flow);
+        AddKeyword(EmeraldMonkKeywords.Ebb);
     }
 }

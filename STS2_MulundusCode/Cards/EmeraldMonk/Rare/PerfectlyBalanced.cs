@@ -9,10 +9,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.EmeraldMonk.Rare;
 public class PerfectlyBalanced : EmeraldMonkCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/perfectly_balanced.png";
-    public PerfectlyBalanced() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
+    public PerfectlyBalanced() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<PerfectlyBalancedPower>(1);
-        WithCards(2);
         WithEnergy(1);
     }
 
@@ -21,11 +20,10 @@ public class PerfectlyBalanced : EmeraldMonkCard
         CardPlay play)
     {
         await CommonActions.ApplySelf<PerfectlyBalancedPower>(choiceContext, this);
-        await CommonActions.Draw(this, choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        AddKeyword(CardKeyword.Innate);
     }
 }

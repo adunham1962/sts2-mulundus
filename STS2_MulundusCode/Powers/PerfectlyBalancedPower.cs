@@ -1,8 +1,9 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Logging;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
@@ -12,30 +13,55 @@ public class PerfectlyBalancedPower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    private bool _triggeredThisTurn;
+    private bool _isFlushing;
+
+    public override Task AfterEnergyReset(Player player)
+    {
+        if (player == Owner.Player)
+        {
+            _triggeredThisTurn = false;
+            _isFlushing = false;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public override Task BeforeFlush(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player == Owner.Player)
+            _isFlushing = true;
+
+        return Task.CompletedTask;
+    }
+
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
         var player = Owner.Player;
-
-        if (player == null || card.Owner != player)
+        if (player is null || card.Owner != player ||
+            card.Type is not (CardType.Attack or CardType.Skill) ||
+            Owner.HasPower<BalancePower>())
             return;
 
         var wasInHand = oldPileType == PileType.Hand;
         var isInHand = card.Pile?.Type == PileType.Hand;
 
-        // Ignore moves that do not change hand composition.
-        if (wasInHand == isInHand)
+        // Adding or removing exactly one Attack or Skill changes natural Balance.
+        if (wasInHand != isInHand && player.IsNaturallyBalanced())
+            await TryGainEnergy(player);
+    }
+
+    // Called only when the Balance skill changes the owner from unbalanced to Balanced.
+    public Task OnForcedBalanceActivated(Player player) =>
+        player == Owner.Player ? TryGainEnergy(player) : Task.CompletedTask;
+
+    private async Task TryGainEnergy(Player player)
+    {
+        if (_triggeredThisTurn || _isFlushing || !Owner.IsAlive || CombatState?.CurrentSide != Owner.Side)
             return;
 
-        // Powers and other card types cannot change Balance.
-        if (card.Type != CardType.Attack && card.Type != CardType.Skill)
-            return;
-
-        var hand = PileType.Hand.GetPile(player).Cards;
-
-        var attacks = hand.Count(c => c.Type == CardType.Attack);
-        var skills = hand.Count(c => c.Type == CardType.Skill);
-
-        if (attacks == skills) 
-            await PlayerCmd.GainEnergy(Amount, player);
+        _triggeredThisTurn = true;
+        Flash();
+        await PlayerCmd.GainEnergy(Amount, player);
     }
 }

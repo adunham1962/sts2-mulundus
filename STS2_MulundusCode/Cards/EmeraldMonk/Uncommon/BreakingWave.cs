@@ -13,8 +13,8 @@ public class BreakingWave : EmeraldMonkCard
 
     public BreakingWave() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
     {
-        WithDamage(10);
-        WithPower<DrenchedPower>(3);
+        WithDamage(6);
+        WithPower<DrenchedPower>(2);
         WithKeyword(EmeraldMonkKeywords.Flow);
         WithTags(MulundusTags.Water);
     }
@@ -24,11 +24,17 @@ public class BreakingWave : EmeraldMonkCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        if (CombatState != null) await CommonActions.Apply<DrenchedPower>(choiceContext, CombatState.HittableEnemies, this);
+    }
+
+    public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        // The attack consumes existing Drenched in AfterCardPlayed. Apply fresh stacks afterwards.
+        if (cardPlay.Card == this && CombatState is not null)
+            await CommonActions.Apply<DrenchedPower>(choiceContext, CombatState.HittableEnemies, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DrenchedPower"].UpgradeValueBy(3);
+        DynamicVars["DrenchedPower"].UpgradeValueBy(2);
     }
 }

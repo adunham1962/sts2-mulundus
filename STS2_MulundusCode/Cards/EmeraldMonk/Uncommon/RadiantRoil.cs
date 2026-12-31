@@ -23,9 +23,7 @@ public class RadiantRoil : EmeraldMonkCard
     {
         await CardCmd.Discard(choiceContext, PileType.Hand.GetPile(Owner).Cards);
         await CommonActions.Draw(this, choiceContext);
-        var balanced = PileType.Hand.GetPile(Owner).Cards
-            .Count(c => c.Type == CardType.Attack) == PileType.Hand
-            .GetPile(Owner).Cards.Count(c => c.Type == CardType.Skill);
+        var balanced = Owner.IsBalanced();
         var heal = PileType.Hand.GetPile(Owner).Cards.Sum(card => card.EnergyCost.GetResolved());
         if (balanced)
         {

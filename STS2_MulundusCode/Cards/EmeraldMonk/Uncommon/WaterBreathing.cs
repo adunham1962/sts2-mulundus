@@ -13,6 +13,7 @@ public class WaterBreathing : EmeraldMonkCard
     {
         WithPower<WaterBreathingPower>(1);
         WithKeyword(EmeraldMonkKeywords.Ebb);
+        WithKeyword(CardKeyword.Exhaust);
         WithTags(MulundusTags.Water);
     }
 

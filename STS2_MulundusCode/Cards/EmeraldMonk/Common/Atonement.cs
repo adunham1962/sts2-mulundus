@@ -36,6 +36,6 @@ public class Atonement : EmeraldMonkCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Energy.UpgradeValueBy(1);
+        AddKeyword(CardKeyword.Retain);
     }
 }

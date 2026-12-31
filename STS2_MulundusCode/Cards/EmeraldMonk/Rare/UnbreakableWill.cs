@@ -12,7 +12,7 @@ public class UnbreakableWill : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/unbreakable_will.png";
     public UnbreakableWill() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
-        WithPower<ConstitutionPower>(8);
+        WithPower<ConstitutionPower>(6);
     }
 
     protected override async Task OnPlay(
