@@ -14,8 +14,8 @@
   "STS2_MULUNDUS-CLOAK_OF_WILTING_POWER.description": "Gain [blue]1[/blue] [gold]Energy[/gold] at the start of each turn.",
   "STS2_MULUNDUS-CLOAK_OF_WILTING_POWER.smartDescription": "Gain {Amount:energyIcons()} at the start of each turn.",
   "STS2_MULUNDUS-CLOAK_OF_WILTING_POWER.title": "Wilting Aura",
-  "STS2_MULUNDUS-LIVING_BASTION_POWER.description": "At the start of your turn, gain 2 [gold]Plating[/gold] and [gold]Heal[/gold] 1 HP.",
-  "STS2_MULUNDUS-LIVING_BASTION_POWER.smartDescription": "At the start of your turn, [gold]Heal[/gold] 2 HP.",
+  "STS2_MULUNDUS-LIVING_BASTION_POWER.description": "At the start of your turn, heal [blue]1[/blue] HP.",
+  "STS2_MULUNDUS-LIVING_BASTION_POWER.smartDescription": "At the start of your turn, heal {Amount} HP.",
   "STS2_MULUNDUS-LIVING_BASTION_POWER.title": "Living Bastion",
   "STS2_MULUNDUS-LIFE_ON_THE_EDGE_POWER.description": "At the start of your turn, draw [blue]2[/blue] additional cards and gain [blue]2[/blue] [gold]Poison[/gold].",
   "STS2_MULUNDUS-LIFE_ON_THE_EDGE_POWER.smartDescription": "At the start of your turn, draw {Amount} additional cards and gain {Amount} [gold]Poison[/gold].",
@@ -118,5 +118,8 @@
   "STS2_MULUNDUS-WALL_OF_WATER_POWER.title": "Wall Of Water",
   "STS2_MULUNDUS-WITH_THE_TIDE_POWER.description": "Each turn, switch your base [gold]Strength[/gold] and [gold]Dexterity[/gold] between [blue]1[/blue] and -[blue]1[/blue].",
   "STS2_MULUNDUS-WITH_THE_TIDE_POWER.smartDescription": "Each turn, switch your base [gold]Strength[/gold] and [gold]Dexterity[/gold] between {Amount} and -{Amount}.",
-  "STS2_MULUNDUS-WITH_THE_TIDE_POWER.title": "With The Tide"
+  "STS2_MULUNDUS-WITH_THE_TIDE_POWER.title": "With The Tide",
+  "STS2_MULUNDUS-BURNING_POWER.description": "Burning creatures lose HP at the end of their turn. Each turn, Burning is reduced by half.",
+  "STS2_MULUNDUS-BURNING_POWER.smartDescription": "This creature loses {Amount} HP at the end of its turn. Each turn, its Burning is reduced by half.",
+  "STS2_MULUNDUS-BURNING_POWER.title": "Burning"
 }

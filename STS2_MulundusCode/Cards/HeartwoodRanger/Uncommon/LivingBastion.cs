@@ -11,7 +11,7 @@ public class LivingBastion : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/living_bastion.png";
     public LivingBastion() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
-        WithPower<LivingBastionPower>(1);
+        WithPower<LivingBastionPower>(2);
         WithKeyword(HeartwoodRangerKeywords.Grim);
     }
 

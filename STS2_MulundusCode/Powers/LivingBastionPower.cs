@@ -12,7 +12,7 @@ public class LivingBastionPower() : CustomPowerModel()
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (side != CombatSide.Player) return;
-        await CreatureCmd.Heal(Owner, 2 * Amount);
+        await CreatureCmd.Heal(Owner, Amount);
     }
 
     public override PowerType Type => PowerType.Buff;

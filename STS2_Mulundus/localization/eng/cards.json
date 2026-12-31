@@ -89,7 +89,7 @@
   "STS2_MULUNDUS-BAD_MUSHROOM_TRIP.title": "Bad Mushroom Trip",
   "STS2_MULUNDUS-REAPERS_RECKONING.description": "Deal {Damage:diff()} damage to a random enemy.",
   "STS2_MULUNDUS-REAPERS_RECKONING.title": "Reaper's Reckoning",
-  "STS2_MULUNDUS-LIVING_BASTION.description": "At the start of your turn, heal 2 HP.",
+  "STS2_MULUNDUS-LIVING_BASTION.description": "At the start of your turn, heal {LivingBastionPower:diff()} HP.",
   "STS2_MULUNDUS-LIVING_BASTION.title": "Living Bastion",
   "STS2_MULUNDUS-LONGSTRIDER.description": "Gain {DexterityPower:diff()} [gold]Dexterity[/gold].\nGain {Block:diff()} [gold]Block[/gold].",
   "STS2_MULUNDUS-LONGSTRIDER.title": "Longstrider",
@@ -406,5 +406,8 @@
   "STS2_MULUNDUS-LIQUID_COURAGE.description": "Deal {Damage:diff()} damage.\nPut a [gold]Crisp Ale[/gold] into your [gold]Discard Pile[/gold].",
   "STS2_MULUNDUS-LIQUID_COURAGE.title": "Liquid Courage",
   "STS2_MULUNDUS-TIDE_OF_RENEWAL.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {DrenchedPower:diff()} [gold]Drenched[/gold] to EVERYONE.",
-  "STS2_MULUNDUS-TIDE_OF_RENEWAL.title": "Tide of Renewal"
+  "STS2_MULUNDUS-TIDE_OF_RENEWAL.title": "Tide of Renewal",
+  "STS2_MULUNDUS-RECLAIM_THE_FALLEN.title": "Reclaim the Fallen",
+  "STS2_MULUNDUS-RECLAIM_THE_FALLEN.description": "Choose an Attack from your [gold]Draw Pile[/gold] or [gold]Discard Pile[/gold]. Add it to your [gold]Hand[/gold] and [gold]Upgrade[/gold] it for this combat.",
+  "STS2_MULUNDUS-RECLAIM_THE_FALLEN.selectionScreenPrompt": "Choose an Attack to reclaim."
 }

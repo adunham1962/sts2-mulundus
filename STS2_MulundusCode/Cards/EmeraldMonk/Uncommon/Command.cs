@@ -33,6 +33,6 @@ public class Command : EmeraldMonkCard
 
     protected override void OnUpgrade()
     {
-       EnergyCost.UpgradeBy(-1);
+       AddKeyword(CardKeyword.Retain);
     }
 }

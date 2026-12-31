@@ -11,16 +11,21 @@ public class TheEternalForge : CustomAncientModel
 {
     protected override OptionPools MakeOptionPools => new([
         AncientOption<EternitysResolve>(weight: 20),
-        AncientOption<ForgesFumingCoals>(weight: 80)
+        AncientOption<ForgesFumingCoals>(weight: 40),
+        AncientOption<RelicOfTheEndlessWar>(weight: 40)
     ],[
-        AncientOption<ReforgedArmory>()
+        AncientOption<ReforgedArmory>(weight: 40),
+        AncientOption<ForgemastersTongs>(weight: 30),
+        AncientOption<HammerOfPerfection>(weight: 30)
     ],[
-        AncientOption<SteelheartForge>()
+        AncientOption<SteelheartForge>(weight: 40),
+        AncientOption<SigilOfStoicism>(weight: 30),
+        AncientOption<MagnetiteHeart>(weight: 30)
     ]);
     
     public override bool IsValidForAct(ActModel act) => false;
     
-    //public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Tezcatara;
+    public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Pael;
     
     public override string? CustomScenePath => "res://STS2_Mulundus/scenes/events/background_scenes/sts2_mulundus-the_eternal_forge.tscn";
 
