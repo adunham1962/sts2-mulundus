@@ -16,6 +16,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 public class UnquenchableFlame : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
+    
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/unquenchable_fire.png";
 
     private bool _usedThisTurn;
 

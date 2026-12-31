@@ -16,6 +16,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 public class SigilOfStoicism : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
+    
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/sigil_of_stoicism.png";
 
     private const int BlockAmount = 5;
     private const int DrawAmount = 1;

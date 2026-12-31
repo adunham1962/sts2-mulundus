@@ -9,11 +9,17 @@ namespace STS2_Mulundus.STS2_MulundusCode.Ancients;
 public class TheDreamJelly : CustomAncientModel
 {
     protected override OptionPools MakeOptionPools => new([
-        AncientOption<HypnagogicBloom>()
+        AncientOption<HypnagogicBloom>(),
+        AncientOption<TheInfiniteDrift>(),
+        AncientOption<TendrilOfPremonition>()
     ], [
-        AncientOption<SleeplessHalo>()
+        AncientOption<SleeplessHalo>(),
+        AncientOption<MindtideBell>(),
+        AncientOption<DreamcatchersWeb>()
     ], [
-        AncientOption<ReflectedDream>()
+        AncientOption<ReflectedDream>(),
+        AncientOption<AstralPolyps>(),
+        AncientOption<FragmentOfReverie>()
     ]);
     
     public override bool IsValidForAct(ActModel act) => act.ActNumber() == 2;

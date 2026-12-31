@@ -14,6 +14,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 public class HammerOfPerfection : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/hammer_of_perfection.png";
 
     private bool _usedThisTurn;
 

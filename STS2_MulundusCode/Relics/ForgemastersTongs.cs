@@ -12,6 +12,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 public class ForgemastersTongs : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
+    
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/forgemasters_tongs.png";
 
     private const int UpgradeCount = 2;
 

@@ -13,6 +13,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 public class MagnetiteHeart : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
+    
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/magnetite_heart.png";
 
     public override async Task BeforeHandDraw(Player player, PlayerChoiceContext choiceContext, ICombatState combatState)
     {

@@ -18,6 +18,8 @@ public class RelicOfTheEndlessWar : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/relic_of_the_endless_war.png";
+    
     private bool _addedThisCombat;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

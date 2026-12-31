@@ -409,5 +409,7 @@
   "STS2_MULUNDUS-TIDE_OF_RENEWAL.title": "Tide of Renewal",
   "STS2_MULUNDUS-RECLAIM_THE_FALLEN.title": "Reclaim the Fallen",
   "STS2_MULUNDUS-RECLAIM_THE_FALLEN.description": "Choose an Attack from your [gold]Draw Pile[/gold] or [gold]Discard Pile[/gold]. Add it to your [gold]Hand[/gold] and [gold]Upgrade[/gold] it for this combat.",
-  "STS2_MULUNDUS-RECLAIM_THE_FALLEN.selectionScreenPrompt": "Choose an Attack to reclaim."
+  "STS2_MULUNDUS-RECLAIM_THE_FALLEN.selectionScreenPrompt": "Choose an Attack to reclaim.",
+  "STS2_MULUNDUS-MIRAGE.title": "Mirage",
+  "STS2_MULUNDUS-MIRAGE.description": "Add {Cards:diff()} random {Cards:plural:Power|Powers} to your [gold]Hand[/gold]. Give {Cards:plural:it|them} [gold]Ethereal[/gold]."
 }
