@@ -23,11 +23,11 @@ public class JudgeAsWorthy : HeartWoodRangerCard
     {
         var count = ResolveEnergyXValue();
         if (IsUpgraded) ++count;
-        var loss = count * 2;
-        var heal = loss * 2;
+        if (count <= 0 || play.Target is not { IsAlive: true } target || target == Owner.Creature)
+            return;
 
-        await CreatureCmd.Damage(choiceContext, Owner.Creature, new DamageVar(loss, ValueProp.Move), Owner.Creature);
-        if (play.Target is null) return;
-        await CreatureCmd.Heal(play.Target, heal);
+        await CreatureCmd.Damage(choiceContext, Owner.Creature,
+            new DamageVar(count, ValueProp.Unpowered | ValueProp.Unblockable), Owner.Creature);
+        await CreatureCmd.Heal(target, count * 2);
     }
 }

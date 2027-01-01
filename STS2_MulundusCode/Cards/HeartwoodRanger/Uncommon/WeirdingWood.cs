@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.HoverTips;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +17,8 @@ public class WeirdingWood : HeartWoodRangerCard
         WithDamage(4);
         WithTags(MulundusTags.Wood);
         WithKeyword(CardKeyword.Exhaust);
+        WithKeyword(HeartwoodRangerKeywords.Cultivate);
+        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
     }
 
     protected override async Task OnPlay(
@@ -22,14 +26,7 @@ public class WeirdingWood : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-    }
-
-    public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
-    {
-        if (card.Id != Id && Owner == card.Owner && Pile is { Type: PileType.Exhaust } && card.IsWood())
-        {
-            await CardPileCmd.Add(this, PileType.Hand);
-        }
+        await Cultivate<ConstrictingVinesPower>(choiceContext, play.Target);
     }
 
     protected override void OnUpgrade()

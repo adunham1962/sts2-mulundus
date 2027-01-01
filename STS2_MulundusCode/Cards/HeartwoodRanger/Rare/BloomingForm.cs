@@ -2,7 +2,6 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models.Powers;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
 
@@ -13,7 +12,8 @@ public class BloomingForm : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/blooming_form.png";
     public BloomingForm() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
-        WithPower<PoisonPower>(2);
+        WithPower<BloomingFormPower>(1);
+        WithKeyword(HeartwoodRangerKeywords.Sow);
         WithTags(MulundusTags.Wood);
     }
 
@@ -21,12 +21,12 @@ public class BloomingForm : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<BloomingFormPower>(choiceContext, Owner.Creature, DynamicVars["PoisonPower"].BaseValue, Owner.Creature,
+        await PowerCmd.Apply<BloomingFormPower>(choiceContext, Owner.Creature, DynamicVars["BloomingFormPower"].BaseValue, Owner.Creature,
             this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["PoisonPower"].UpgradeValueBy(2);
+        DynamicVars["BloomingFormPower"].UpgradeValueBy(1);
     }
 }

@@ -1,3 +1,4 @@
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,7 +13,7 @@ public class ThornWhip : HeartWoodRangerCard
     public ThornWhip() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
         WithDamage(7);
-        WithPower<ThornsPower>(1);
+        WithPower<BleedPower>(2);
         WithTags(MulundusTags.Wood);
     }
 
@@ -21,11 +22,13 @@ public class ThornWhip : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await CommonActions.ApplySelf<ThornsPower>(choiceContext, this, DynamicVars["ThornsPower"].BaseValue);
+        if (play.Target is { IsAlive: true })
+            await CommonActions.Apply<BleedPower>(choiceContext, play.Target, this);
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars["BleedPower"].UpgradeValueBy(1);
     }
 }

@@ -14,7 +14,7 @@ public class DreadCleave : HeartWoodRangerCard
     
     public DreadCleave() : base(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
     {
-        WithDamage(8);
+        WithDamage(7);
         WithKeyword(HeartwoodRangerKeywords.Grim);
     }
     

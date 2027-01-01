@@ -14,7 +14,6 @@ public class SurvivalOfTheFittest : HeartWoodRangerCard
         WithPower<ConstitutionPower>(5);
         WithBlock(10);
         WithKeyword(CardKeyword.Exhaust);
-        WithKeyword(MulundusKeywords.Brutish);
     }
     
     protected override async Task OnPlay(
@@ -27,6 +26,6 @@ public class SurvivalOfTheFittest : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ConstitutionPower"].UpgradeValueBy(5);
+        AddKeyword(MulundusKeywords.Brutish);
     }
 }

@@ -15,6 +15,7 @@ public class Reposition : HeartWoodRangerCard
     {
         WithPower<DexterityPower>(2);
         WithPower<VulnerablePower>(1);
+        WithKeyword(CardKeyword.Exhaust);
     }
 
     protected override async Task OnPlay(

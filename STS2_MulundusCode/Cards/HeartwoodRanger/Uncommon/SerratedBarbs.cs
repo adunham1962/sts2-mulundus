@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,6 +14,7 @@ public class SerratedBarbs : HeartWoodRangerCard
     public SerratedBarbs() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<SerratedBarbsPower>(1);
+        WithTips(_ => [HoverTipFactory.FromPower<BleedPower>()]);
         WithKeyword(HeartwoodRangerKeywords.Grim);
         WithTags(MulundusTags.Wood);
     }
@@ -21,7 +23,6 @@ public class SerratedBarbs : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.ApplySelf<ThornsPower>(choiceContext, this, Owner.Creature.GetPowerAmount<ThornsPower>() * 2);
         await CommonActions.ApplySelf<SerratedBarbsPower>(choiceContext, this);
     }
 

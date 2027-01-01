@@ -32,6 +32,6 @@ public class NecroticWave : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        RemoveKeyword(CardKeyword.Exhaust);
+        EnergyCost.UpgradeBy(-1);
     }
 }

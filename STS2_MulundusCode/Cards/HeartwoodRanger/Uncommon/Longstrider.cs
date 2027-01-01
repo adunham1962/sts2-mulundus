@@ -1,7 +1,8 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Uncommon;
@@ -12,7 +13,9 @@ public class Longstrider : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/longstrider.png";
     public Longstrider() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithPower<DexterityPower>(1);
+        WithPower<LongstriderPower>(1);
+        WithKeyword(HeartwoodRangerKeywords.Sow);
+        WithTips(_ => [HoverTipFactory.FromPower<SownPower>()]);
         WithBlock(9);
     }
 
@@ -20,8 +23,8 @@ public class Longstrider : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.ApplySelf<DexterityPower>(choiceContext, this);
         await CommonActions.CardBlock(this, play);
+        await CommonActions.ApplySelf<LongstriderPower>(choiceContext, this);
     }
 
     protected override void OnUpgrade()

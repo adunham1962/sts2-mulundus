@@ -1,4 +1,6 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.HoverTips;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -11,8 +13,9 @@ public class ToxicFortitude : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/toxic_fortitude.png";
     public ToxicFortitude() : base(2, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithBlock(14);
-        WithPower<PoisonPower>(2);
+        WithCalculatedBlock(12, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
+        WithKeyword(HeartwoodRangerKeywords.Cultivate);
+        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<PoisonPower>()]);
         WithKeyword(MulundusKeywords.Brutish);
     }
 
@@ -20,12 +23,12 @@ public class ToxicFortitude : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardBlock(this, DynamicVars.Block, play);
-        await CommonActions.ApplySelf<PoisonPower>(choiceContext, this, DynamicVars["PoisonPower"].BaseValue);
+        await Cultivate<PoisonPower>(choiceContext, Owner.Creature);
+        await CommonActions.CardBlock(this, play);
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.CalculationBase.UpgradeValueBy(4);
     }
 }

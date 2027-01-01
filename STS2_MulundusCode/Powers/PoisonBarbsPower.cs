@@ -20,7 +20,7 @@ public class PoisonBarbsPower() : CustomPowerModel()
     {
         if (target == Owner && dealer is not null && dealer.IsMonster && (result.WasFullyBlocked || result.WasBlockBroken) && Owner.GetPowerAmount<ThornsPower>() > 0) 
         {
-            await CommonActions.Apply<PoisonPower>(choiceContext, dealer, cardSource, 1);
+            await CommonActions.Apply<PoisonPower>(choiceContext, dealer, cardSource, Amount);
         }
     }
 }

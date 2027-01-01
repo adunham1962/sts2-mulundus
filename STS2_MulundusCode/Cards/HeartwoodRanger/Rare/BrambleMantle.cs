@@ -12,7 +12,7 @@ public class BrambleMantle : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/bramble_mantle.png";
     public BrambleMantle() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
-        WithPower<BrambleMantlePower>(1);
+        WithPower<BrambleMantlePower>(4);
         WithTags(MulundusTags.Wood);
     }
 
@@ -23,6 +23,6 @@ public class BrambleMantle : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars["BrambleMantlePower"].UpgradeValueBy(1);
+        DynamicVars["BrambleMantlePower"].UpgradeValueBy(3);
     }
 }

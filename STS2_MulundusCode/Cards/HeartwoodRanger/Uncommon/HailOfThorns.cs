@@ -1,4 +1,6 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -11,7 +13,9 @@ public class HailOfThorns : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/hail_of_thorns.png";
     public HailOfThorns() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.RandomEnemy)
     {
-        WithDamage(2);
+        WithDamage(1);
+        WithKeyword(MulundusKeywords.Consume);
+        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>()]);
         WithTags(MulundusTags.Wood);
     }
 
@@ -19,13 +23,18 @@ public class HailOfThorns : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var thorns = Owner.Creature.Powers.ToList().Find(p => p is ThornsPower);
-        var hits = thorns?.Amount ?? 0;
-        await CommonActions.CardAttack(this, play, hits).Execute(choiceContext);
+        if (CombatState is null || Owner.Creature.GetPowerAmount<ThornsPower>() <= 0)
+            return;
+
+        var hits = await Consume<ThornsPower>(Owner.Creature);
+        if (hits > 0 && CombatState.HittableEnemies.Count > 0)
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+                .WithHitCount(hits).FromCard(this, play)
+                .TargetingRandomOpponents(CombatState).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(1);
     }
 }

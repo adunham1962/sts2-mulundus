@@ -1,5 +1,4 @@
 using BaseLib.Abstracts;
-using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -13,7 +12,7 @@ public class LifeOnTheEdgePower() : CustomPowerModel()
 
     public override decimal ModifyHandDraw(Player player, decimal count)
     {
-        if (player.Creature != Owner || !player.HasPower<PoisonPower>()) return count;
+        if (player.Creature != Owner) return count;
         var increase = Amount;
         return count + increase;
     }

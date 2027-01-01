@@ -25,6 +25,6 @@ public class SpikeGrowth : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ThornsPower"].UpgradeValueBy(1);
+        DynamicVars["ThornsPower"].UpgradeValueBy(2);
     }
 }

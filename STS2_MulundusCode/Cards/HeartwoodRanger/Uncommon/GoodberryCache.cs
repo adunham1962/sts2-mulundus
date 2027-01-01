@@ -1,3 +1,4 @@
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -14,26 +15,20 @@ public class GoodberryCache : HeartWoodRangerCard
 
     public GoodberryCache() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
+        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromPower<SownPower>()]);
+        WithKeyword(HeartwoodRangerKeywords.Sow);
     }
     
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var berries = Goodberry.Create(Owner, 10, CombatState!).ToList();
-        if (IsUpgraded)
-        {
-            berries.ForEach(b => CardCmd.Upgrade(b));
-        }
-        var card = this;
-        var pendingResults = berries.Select(b => CardPileCmd.AddGeneratedCardToCombat(b, PileType.Discard, Owner)).ToList();
-        var results = await Task.WhenAll(pendingResults);
-        CardCmd.PreviewCardPileAdd(results);
+        var berries = PileType.Exhaust.GetPile(Owner).Cards.Count(card => card is Goodberry);
+        await Sow(choiceContext, berries);
     }
 
     protected override void OnUpgrade()
     {
-        
+        EnergyCost.UpgradeBy(-1);
     }
 }

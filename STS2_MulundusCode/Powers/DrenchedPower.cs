@@ -8,7 +8,8 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2_Mulundus.STS2_MulundusCode.Extensions;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
@@ -19,58 +20,50 @@ public class DrenchedPower : CustomPowerModel
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    // Random-target attacks may have no explicit CardPlay.Target. Track actual recipients
+    // instead of treating every enemy as a target.
+    private HashSet<CardModel>? _randomHitCards;
+
+    public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
+        DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target == Owner && cardSource is { TargetType: TargetType.RandomEnemy } &&
+            dealer == cardSource.Owner.Creature &&
+            (cardSource.IsWood() || cardSource.IsWater() || cardSource.IsFire()))
+        {
+            (_randomHitCards ??= []).Add(cardSource);
+        }
+
+        return Task.CompletedTask;
+    }
+
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
+        var randomHit = _randomHitCards?.Remove(card) == true;
 
-        var consumesWater =
-            card.IsWater() &&
-            (card.Type == CardType.Attack || card.GainsBlock);
-
+        var consumesWood = card.IsWood();
+        var consumesWater = card.IsWater() && (card.Type == CardType.Attack || card.GainsBlock);
         var consumesFire = card.IsFire();
-        var consumesWood = card.IsWood() &&
-                           (
-                               (card.DynamicVars.ContainsKey("ThornsPower") &&
-                                card.DynamicVars["ThornsPower"].BaseValue > 0)
-                               ||
-                               (card.DynamicVars.ContainsKey("ConstrictPower") &&
-                                card.DynamicVars["ConstrictPower"].BaseValue > 0)
-                           );
-
-        if (!consumesWater && !consumesFire && !consumesWood)
+        if (!consumesWood && !consumesWater && !consumesFire)
             return;
 
-        if (cardPlay.Card.IsFire())
-        {
-            await DamageCmd.Attack(Amount).TargetingAllOpponents(CombatState).Execute(choiceContext);
-        }
-        
-        switch (cardPlay.Card.TargetType)
-        {
-            case TargetType.Self:
-                if (Owner == card.Owner.Creature)
-                    await PowerCmd.Remove(this);
-                break;
-            case TargetType.AllEnemies:
-            {
-                if (Owner.IsEnemy)
-                    await PowerCmd.Remove(this);
-                break;
-            }
-            case TargetType.AllAllies:
-            {
-                if (Owner.IsPlayer)
-                    await PowerCmd.Remove(this);
-                break;
-            }
-            case TargetType.AnyEnemy:
-            case TargetType.RandomEnemy:
-            case TargetType.AnyPlayer:
-            case TargetType.AnyAlly:
-                if (Owner == cardPlay.Target)
-                    await PowerCmd.Remove<DrenchedPower>(cardPlay.Target);
-                break;
-        }
+        if (!cardPlay.TargetsCreature(Owner, randomHit) || Owner.GetPower<DrenchedPower>() != this)
+            return;
+
+        var amount = Amount;
+        var caster = card.Owner.Creature;
+        var combatState = CombatState;
+        if (amount <= 0) return;
+
+        // All matching elemental reactions use the same snapshot; consume only once.
+        await PowerCmd.Remove(this);
+
+        if (consumesWood && caster.IsAlive)
+            await PowerCmd.Apply<SownPower>(choiceContext, caster, amount, caster, card);
+
+        if (consumesFire && combatState.HittableEnemies.Count > 0)
+            await DamageCmd.Attack(amount).TargetingAllOpponents(combatState).Execute(choiceContext);
     }
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
@@ -79,13 +72,5 @@ public class DrenchedPower : CustomPowerModel
         {
             await CommonActions.Apply<DrenchedPower>(choiceContext, Owner, null, -1);
         }
-    }
-    
-    public override decimal ModifyPowerAmountGivenAdditive(PowerModel power, Creature giver, decimal amount, Creature? target, CardModel? cardSource)
-    {
-        if (amount <= 0 || cardSource?.IsWood() != true || target != Owner)
-            return 0m;
-
-        return power is ThornsPower or ConstrictPower ? Amount : 0m;
     }
 }

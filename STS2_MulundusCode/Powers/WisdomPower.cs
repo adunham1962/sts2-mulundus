@@ -20,6 +20,8 @@ public class WisdomPower : CustomPowerModel
     public override async Task AfterFlush(PlayerChoiceContext choiceContext, Player player, IReadOnlyCollection<CardModel> flushedCards,
         IReadOnlyCollection<CardModel> retainedCards)
     {
+        if (player.Creature != Owner || !Owner.IsAlive) return;
+
         var cards = flushedCards.Concat(retainedCards);
         var types = cards.GroupBy(c => c.Type);
         var block = types.Count() * Amount;

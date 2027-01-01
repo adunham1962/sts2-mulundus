@@ -1,3 +1,4 @@
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,9 +13,9 @@ public class HarvestTheDead : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/harvest_the_dead.png";
     public HarvestTheDead() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
-        WithDamage(10);
-        WithKeyword(HeartwoodRangerKeywords.Grim);
-        WithVar("GainHp", 1);
+        WithDamage(8);
+        WithKeyword(HeartwoodRangerKeywords.Sow);
+        WithPower<SownPower>(3);
     }
     
     protected override async Task OnPlay(
@@ -22,18 +23,7 @@ public class HarvestTheDead : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-    }
-
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext,
-        Creature creature,
-        bool wasRemovalPrevented,
-        float deathAnimLength)
-    {
-        var shouldGain = CardPile.Get(PileType.Exhaust, Owner)?.Cards.ToList().Find(c => c == this);
-        if (creature.IsMonster && shouldGain is not null)
-        {
-            await CreatureCmd.GainMaxHp(Owner.Creature, DynamicVars["GainHp"].BaseValue);
-        }
+        await Sow(choiceContext, DynamicVars["SownPower"].IntValue);
     }
 
     protected override void OnUpgrade()

@@ -1,3 +1,4 @@
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -71,6 +72,34 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
         }
     }
     
+    protected async Task Sow(PlayerChoiceContext context, int amount)
+    {
+        if (amount > 0)
+            await PowerCmd.Apply<SownPower>(context, Owner.Creature, amount, Owner.Creature, this);
+    }
+
+    protected async Task<int> ConsumeSown()
+    {
+        var amount = Owner.Creature.GetPowerAmount<SownPower>();
+        return amount > 0 ? await Consume<SownPower>(Owner.Creature) : 0;
+    }
+
+    protected Task Cultivate<TPower>(PlayerChoiceContext context, Creature? target) where TPower : PowerModel =>
+        target is null ? Task.CompletedTask : Cultivate<TPower>(context, new[] { target });
+
+    protected async Task Cultivate<TPower>(PlayerChoiceContext context, IEnumerable<Creature> targets) where TPower : PowerModel
+    {
+        var livingTargets = targets.Where(target => target.IsAlive).Distinct().ToList();
+        if (livingTargets.Count == 0)
+            return;
+
+        var amount = await ConsumeSown();
+        if (amount <= 0)
+            return;
+
+        await PowerCmd.Apply<TPower>(context, livingTargets, amount, Owner.Creature, this);
+    }
+
     protected async Task Absorb<TPower>(PlayerChoiceContext context, IReadOnlyList<Creature> targets) where TPower : PowerModel
     {
         var amount = targets.Sum(creature => creature.GetPowerAmount<TPower>());

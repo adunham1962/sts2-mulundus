@@ -33,7 +33,7 @@ public class ToxinFueledRage : HeartWoodRangerCard
     
     public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (power is PoisonPower && applier == Owner.Creature)
+        if (power is PoisonPower && power.Owner == Owner.Creature && amount > 0)
         {
             EnergyCost.AddThisCombat(-1);
         }

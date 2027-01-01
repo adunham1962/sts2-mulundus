@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,8 +14,8 @@ public class GraspingVines : HeartWoodRangerCard
     public GraspingVines() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
     {
         WithDamage(6);
-        WithPower<ConstrictPower>(3);
-        WithKeyword(CardKeyword.Exhaust);
+        WithKeyword(HeartwoodRangerKeywords.Cultivate);
+        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
         WithTags(MulundusTags.Wood);
     }
     
@@ -24,11 +25,11 @@ public class GraspingVines : HeartWoodRangerCard
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
         if (CombatState != null)
-            await CommonActions.Apply<ConstrictPower>(choiceContext, CombatState.HittableEnemies, this);
+            await Cultivate<ConstrictingVinesPower>(choiceContext, CombatState.HittableEnemies);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ConstrictPower"].UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

@@ -23,10 +23,9 @@ public class CuttingEdgePower : CustomPowerModel
     {
         if (power.Type != PowerType.Debuff) return;
         if (Owner.CombatState is null) return;
-        if (amount < 1) return;
-        if (cardSource is null) return;
+        if (amount <= 0 || !Owner.IsAlive) return;
         if (power.Owner != Owner) return;
 
-        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner.CombatState.HittableEnemies, new DamageVar(Amount, ValueProp.Unpowered), Owner);
+        await CreatureCmd.Damage(choiceContext, Owner.CombatState.HittableEnemies, new DamageVar(Amount, ValueProp.Unpowered), Owner);
     }
 }

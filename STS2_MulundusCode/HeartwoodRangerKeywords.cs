@@ -8,6 +8,12 @@ public static class HeartwoodRangerKeywords
     [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Grim;
 
+    [CustomEnum, KeywordProperties(AutoKeywordPosition.None)]
+    public static CardKeyword Sow;
+
+    [CustomEnum, KeywordProperties(AutoKeywordPosition.None)]
+    public static CardKeyword Cultivate;
+
     public static bool IsGrim(this CardModel card)
     {
         return card.Keywords.Contains(Grim);

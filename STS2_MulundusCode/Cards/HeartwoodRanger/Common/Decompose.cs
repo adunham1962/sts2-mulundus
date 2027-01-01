@@ -1,3 +1,4 @@
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -15,9 +16,8 @@ public class Decompose : HeartWoodRangerCard
 
     public Decompose() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithVar("BerryAdd", 2);
-        WithKeyword(CardKeyword.Exhaust);
-        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
+        WithKeyword(HeartwoodRangerKeywords.Sow);
+        WithTips(_ => [HoverTipFactory.FromPower<SownPower>()]);
         WithTags(MulundusTags.Wood);
     }
 
@@ -35,17 +35,14 @@ public class Decompose : HeartWoodRangerCard
             return;
         if (Owner == card.Owner && CombatState is not null)
         {
+            var amount = card.EnergyCost.CostsX ? 0 : Math.Max(0, card.EnergyCost.GetResolved());
             await CardCmd.Exhaust(choiceContext, card);
-            var berries = Goodberry.Create(Owner, DynamicVars["BerryAdd"].BaseValue, CombatState).ToList();
-            foreach (var goodberry in berries)
-            {
-                await CardPileCmd.AddGeneratedCardToCombat(goodberry, PileType.Hand, Owner);
-            }
+            await Sow(choiceContext, amount);
         }
     }
 
     protected override void OnUpgrade()
     {
-        RemoveKeyword(CardKeyword.Exhaust);
+        EnergyCost.UpgradeBy(-1);
     }
 }

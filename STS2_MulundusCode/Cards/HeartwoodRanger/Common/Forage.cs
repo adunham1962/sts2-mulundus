@@ -1,3 +1,4 @@
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,7 +14,8 @@ public class Forage : HeartWoodRangerCard
 {
     public Forage() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
+        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromPower<SownPower>()]);
+        WithKeyword(HeartwoodRangerKeywords.Cultivate);
         WithTags(MulundusTags.Wood);
     }
 
@@ -22,16 +24,17 @@ public class Forage : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var berries = Goodberry.Create(Owner, 3, CombatState!).ToList();
-        var drawResult = await CardPileCmd.AddGeneratedCardToCombat(berries[0], PileType.Draw, Owner, CardPilePosition.Random);
-        var discardResult = await CardPileCmd.AddGeneratedCardToCombat(berries[1], PileType.Discard, Owner);
-        await CardPileCmd.AddGeneratedCardToCombat(berries[2], PileType.Hand, Owner);
-        
-        CardCmd.PreviewCardPileAdd([drawResult, discardResult]);
+        if (CombatState is null) return;
+        var amount = await ConsumeSown();
+        foreach (var berry in Goodberry.Create(Owner, amount, CombatState))
+        {
+            if (IsUpgraded) CardCmd.Upgrade(berry);
+            await CardPileCmd.AddGeneratedCardToCombat(berry, PileType.Hand, Owner);
+        }
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        // The generated Goodberries are upgraded in OnPlay.
     }
 }

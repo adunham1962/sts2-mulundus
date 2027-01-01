@@ -1,4 +1,8 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -15,8 +19,9 @@ public class BrambledLegion : HeartWoodRangerCard
     
     public BrambledLegion() : base(2, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
     {
-        WithPower<ThornsPower>(2);
-        WithBlock(5);
+        WithCalculatedBlock(0, (card, _) => card.Owner.Creature.GetPowerAmount<SownPower>());
+        WithKeyword(HeartwoodRangerKeywords.Cultivate);
+        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ThornsPower>()]);
         WithKeyword(CardKeyword.Exhaust);
         WithTags(MulundusTags.Wood);
     }
@@ -26,16 +31,22 @@ public class BrambledLegion : HeartWoodRangerCard
         CardPlay play)
     {
         if (CombatState is null) return;
-        foreach (var creature in CombatState.GetTeammatesOf(Owner.Creature).Where(c => c is { IsAlive: true, IsPlayer: true }))
+        var allies = CombatState.GetTeammatesOf(Owner.Creature)
+            .Where(c => c is { IsAlive: true, IsPlayer: true }).Distinct().ToList();
+        if (allies.Count == 0) return;
+
+        var amount = await ConsumeSown();
+        if (amount <= 0) return;
+
+        foreach (var creature in allies)
         {
-            await PowerCmd.Apply<ThornsPower>(choiceContext, creature, DynamicVars["ThornsPower"].BaseValue, Owner.Creature, this);
-            await CreatureCmd.GainBlock(creature, DynamicVars.Block, play);
+            await CreatureCmd.GainBlock(creature, new BlockVar(amount, ValueProp.Move), play);
+            await PowerCmd.Apply<ThornsPower>(choiceContext, creature, amount, Owner.Creature, this);
         }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ThornsPower"].UpgradeValueBy(1);
-        DynamicVars.Block.UpgradeValueBy(3);
+        EnergyCost.UpgradeBy(-1);
     }
 }

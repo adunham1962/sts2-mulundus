@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
-public class ConstrictPower : CustomPowerModel
+public class ConstrictingVinesPower : CustomPowerModel
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;

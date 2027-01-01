@@ -13,7 +13,7 @@ public class LesserRestoration : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/lesser_restoration.png";
     public LesserRestoration() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithCards(1);
+        WithHeal(1);
         WithKeyword(CardKeyword.Exhaust);
     }
     
@@ -21,12 +21,9 @@ public class LesserRestoration : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.Draw(this, choiceContext);
-        var debuffs = Owner.Creature.Powers.Where(p => p.Type == PowerType.Debuff).ToList();
-        foreach (var powerModel in debuffs)
-        {
-            await PowerCmd.Remove(powerModel);
-        }
+        var debuffs = Owner.Creature.Powers.Count(p => p.Type == PowerType.Debuff);
+        if (debuffs > 0)
+            await CreatureCmd.Heal(Owner.Creature, DynamicVars.Heal.BaseValue * debuffs);
     }
 
     protected override void OnUpgrade()

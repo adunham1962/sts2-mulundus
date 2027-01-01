@@ -21,7 +21,6 @@ public class ToxicRagePower : CustomPowerModel
         if (power.Owner == Owner && power is PoisonPower && amount > 0)
         {
             await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, new DamageVar(amount * Amount, ValueProp.Unpowered), Owner);
-            await CreatureCmd.Heal(Owner, amount * Amount);
         }
     }
 }

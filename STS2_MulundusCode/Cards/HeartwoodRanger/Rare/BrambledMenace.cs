@@ -1,5 +1,6 @@
 using BaseLib.Utils;
-using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.HoverTips;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -11,6 +12,8 @@ public class BrambledMenace : HeartWoodRangerCard
 {
     public BrambledMenace() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithKeyword(HeartwoodRangerKeywords.Cultivate);
+        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ThornsPower>()]);
         WithTags(MulundusTags.Wood);
     }
 
@@ -20,9 +23,7 @@ public class BrambledMenace : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var thorns = Owner.Creature.GetPowerAmount<ThornsPower>();
-        var power = Owner.Creature.GetPower<ThornsPower>();
-        if (power != null) await PowerCmd.ModifyAmount(choiceContext, power, thorns, Owner.Creature, this);
+        await Cultivate<ThornsPower>(choiceContext, Owner.Creature);
     }
 
     protected override void OnUpgrade()

@@ -17,7 +17,7 @@ public class SliceOfLife : HeartWoodRangerCard
     
     public SliceOfLife() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
     {
-        WithCalculatedDamage(8, 8, (card, _) => CardsExhaustedThisTurn(card));
+        WithCalculatedDamage(8, 4, (card, _) => CardsExhaustedThisTurn(card));
         WithCalculatedVar("CalculatedHeal", 1, 1, (card, _) => CardsExhaustedThisTurn(card));
     }
 
@@ -38,6 +38,5 @@ public class SliceOfLife : HeartWoodRangerCard
     protected override void OnUpgrade()
     {
         DynamicVars.CalculationBase.UpgradeValueBy(2);
-        DynamicVars.ExtraDamage.UpgradeValueBy(2);
     }
 }

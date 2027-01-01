@@ -1,13 +1,8 @@
 using BaseLib.Abstracts;
-using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.Nodes.Rooms;
-using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
@@ -20,17 +15,11 @@ public class BloomingFormPower() : CustomPowerModel()
 
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
-        if (CombatState.CurrentSide != Owner.Side || card.Owner != Owner.Player)
+        if (card.Owner != Owner.Player || !Owner.IsAlive)
             return;
+
         Flash();
-        await Cmd.CustomScaledWait(0.2f, 0.4f);
-        foreach (var hittableEnemy in CombatState.HittableEnemies)
-        {
-            var creatureNode = NCombatRoom.Instance?.GetCreatureNode(hittableEnemy);
-            if (creatureNode != null)
-                NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGaseousImpactVfx.Create(creatureNode.VfxSpawnPosition, new Color("83eb85")));
-        }
-        await PowerCmd.Apply<PoisonPower>(choiceContext, CombatState.HittableEnemies, Amount, Owner, null);
+        await PowerCmd.Apply<SownPower>(choiceContext, Owner, Amount, Owner, null);
     }
 
     public override PowerType Type => PowerType.Buff;
