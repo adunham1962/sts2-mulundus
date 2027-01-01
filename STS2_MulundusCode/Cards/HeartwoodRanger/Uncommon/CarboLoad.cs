@@ -27,6 +27,6 @@ public class CarboLoad : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["CarboLoadPower"].UpgradeValueBy(1);
     }
 }

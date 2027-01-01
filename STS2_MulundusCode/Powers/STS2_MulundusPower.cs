@@ -17,12 +17,5 @@ public abstract class STS2_MulundusPower : CustomPowerModel
         }
     }
 
-    public override string CustomBigIconPath
-    {
-        get
-        {
-            var path = $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigPowerImagePath();
-            return ResourceLoader.Exists(path) ? path : "power.png".BigPowerImagePath();
-        }
-    }
+    public override string CustomBigIconPath => CustomPackedIconPath;
 }

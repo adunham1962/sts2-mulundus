@@ -1,5 +1,5 @@
-using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -8,6 +8,7 @@ using STS2_Mulundus.STS2_MulundusCode.Cards.Token;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Uncommon;
+
 [Pool(typeof(HeartwoodRangerCardPool))]
 public class GoodberryCache : HeartWoodRangerCard
 {
@@ -15,20 +16,34 @@ public class GoodberryCache : HeartWoodRangerCard
 
     public GoodberryCache() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromPower<SownPower>()]);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
+        WithCards(3);
+        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
+        WithKeyword(CardKeyword.Exhaust);
     }
-    
-    protected override async Task OnPlay(
-        PlayerChoiceContext choiceContext,
-        CardPlay play)
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        var berries = PileType.Exhaust.GetPile(Owner).Cards.Count(card => card is Goodberry);
-        await Sow(choiceContext, berries);
+        var berries = PileType.Exhaust.GetPile(Owner).Cards
+            .Where(card => card is Goodberry && card.Owner == Owner)
+            .ToList();
+        var max = Math.Min(DynamicVars.Cards.IntValue, berries.Count);
+        if (max <= 0) return;
+
+        var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 0, max)
+        {
+            RequireManualConfirmation = true
+        };
+
+        var selected = (await CardSelectCmd.FromSimpleGrid(choiceContext, berries, Owner, prefs)).ToList();
+        foreach (var berry in selected.Where(card => card is Goodberry && card.Owner == Owner &&
+                     card.Pile?.Type == PileType.Exhaust).Distinct().Take(max))
+        {
+            await CardPileCmd.Add(berry, PileType.Hand);
+        }
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Cards.UpgradeValueBy(2);
     }
 }
