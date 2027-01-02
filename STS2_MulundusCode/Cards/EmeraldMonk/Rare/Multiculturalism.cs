@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +13,7 @@ public class Multiculturalism : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/multiculturalism.png";
     public Multiculturalism() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<WisdomPower>()]);
         WithPower<MulticulturalismPower>(1);
     }
 

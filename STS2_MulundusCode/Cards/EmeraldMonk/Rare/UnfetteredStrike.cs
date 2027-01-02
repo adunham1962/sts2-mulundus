@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -13,6 +14,7 @@ public class UnfetteredStrike : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/unfettered_strike.png";
     public UnfetteredStrike() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Stance)]);
         WithTags(CardTag.Strike);
         WithDamage(10);
         WithKeyword(MulundusKeywords.Dexterous);

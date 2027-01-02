@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +16,7 @@ public class WaterWalk : EmeraldMonkCard
     public WaterWalk() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithCalculatedVar("CalculatedDraw", 2, (c, _) => c.Owner.Creature.GetPowerAmount<DexterityPower>());
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithKeyword(EmeraldMonkKeywords.Ebb);
         WithTags(MulundusTags.Water);
     }

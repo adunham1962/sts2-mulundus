@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,6 +13,7 @@ public class UnarmoredMovement : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/unarmored_movement.png";
     public UnarmoredMovement() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithPower<UnarmoredMovementPower>(1);
     }
 

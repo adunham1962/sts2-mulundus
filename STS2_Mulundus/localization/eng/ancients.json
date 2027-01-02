@@ -40,5 +40,9 @@
   "STS2_MULUNDUS-THE_REVENANCER.epithet": "",
   "STS2_MULUNDUS-THE_REVENANCER.talk.ANY.0-0r.ancient": "Reusable generic greeting.",
   "STS2_MULUNDUS-THE_REVENANCER.talk.firstVisitEver.0-0.ancient": "First time greeting.",
-  "STS2_MULUNDUS-THE_REVENANCER.title": "The Revenancer"
+  "STS2_MULUNDUS-THE_REVENANCER.title": "The Revenancer",
+  "STS2_MULUNDUS-THE_GOLDEN_ARBITER.title": "The Golden Arbiter",
+  "STS2_MULUNDUS-THE_GOLDEN_ARBITER.epithet": "",
+  "STS2_MULUNDUS-THE_GOLDEN_ARBITER.talk.firstVisitEver.0-0.ancient": "All things must be weighed, mortal. What you gain, what you surrender, and what you choose to carry onward.",
+  "STS2_MULUNDUS-THE_GOLDEN_ARBITER.talk.ANY.0-0r.ancient": "The scales await your decision. Choose wisely; even a blessing carries its own weight."
 }

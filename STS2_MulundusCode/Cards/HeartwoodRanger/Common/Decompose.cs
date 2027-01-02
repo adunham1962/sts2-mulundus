@@ -16,6 +16,7 @@ public class Decompose : HeartWoodRangerCard
 
     public Decompose() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
+        WithTip(CardKeyword.Exhaust);
         WithKeyword(HeartwoodRangerKeywords.Sow);
         WithTips(_ => [HoverTipFactory.FromPower<SownPower>()]);
         WithTags(MulundusTags.Wood);

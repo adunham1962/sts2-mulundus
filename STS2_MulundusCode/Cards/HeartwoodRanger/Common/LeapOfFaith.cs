@@ -11,6 +11,7 @@ public class LeapOfFaith : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/leap_of_faith.png";
     public LeapOfFaith() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
+        WithTip(CardKeyword.Exhaust);
         WithBlock(8);
     }
 

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -14,6 +15,7 @@ public class ChaosStance : EmeraldMonkCard
 
     public ChaosStance() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Stance)]);
         WithKeyword(CardKeyword.Exhaust);
     }
     

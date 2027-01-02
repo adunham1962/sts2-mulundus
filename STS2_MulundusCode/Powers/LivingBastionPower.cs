@@ -8,6 +8,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class LivingBastionPower() : CustomPowerModel()
 {
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/living_bastion_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/living_bastion_power.png";
+
 
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {

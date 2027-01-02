@@ -13,6 +13,7 @@ public class PoreOverThePages : HeartWoodRangerCard
     public PoreOverThePages() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithPower<PoreOverThePagesPower>(1);
+        WithTip(CardKeyword.Exhaust);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +14,7 @@ public class MartialDance : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/martial_dance.png";
     public MartialDance() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Stance), HoverTipFactory.FromPower<DexterityPower>()]);
         WithPower<MartialDancePower>(1);
     }
     

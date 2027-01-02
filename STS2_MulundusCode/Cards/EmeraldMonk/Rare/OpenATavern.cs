@@ -1,3 +1,4 @@
+using STS2_Mulundus.STS2_MulundusCode.Enchantments;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +16,7 @@ public class OpenATavern : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/open_a_tavern.png";
     public OpenATavern() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithTips(_ => [..HoverTipFactory.FromEnchantment<Tipsy>()]);
         WithPower<TavernEarningsPower>(1);
         WithTips(_ => [HoverTipFactory.FromCard<CrispAle>()]);
     }

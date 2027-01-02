@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bisc74jsmwxc5"
-path="res://.godot/imported/tendril_of_reverie.png-4ec6e38f2435670aa35f14209e5e833a.ctex"
+uid="uid://bdt11mc2wwvu8"
+path="res://.godot/imported/balance_power.png-a0a6709567e78f61484a7aded0e94898.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_Mulundus/images/relics/tendril_of_reverie.png"
-dest_files=["res://.godot/imported/tendril_of_reverie.png-4ec6e38f2435670aa35f14209e5e833a.ctex"]
+source_file="res://STS2_Mulundus/images/powers/balance_power.png"
+dest_files=["res://.godot/imported/balance_power.png-a0a6709567e78f61484a7aded0e94898.ctex"]
 
 [params]
 

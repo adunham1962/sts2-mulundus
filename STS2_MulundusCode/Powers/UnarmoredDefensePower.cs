@@ -11,6 +11,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class UnarmoredDefensePower : CustomPowerModel
 {
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/unarmored_defense_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/unarmored_defense_power.png";
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 

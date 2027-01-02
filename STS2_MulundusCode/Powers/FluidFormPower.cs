@@ -8,6 +8,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class FluidFormPower : CustomPowerModel
 {
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/fluid_form_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/fluid_form_power.png";
+
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         var card = cardPlay.Card;

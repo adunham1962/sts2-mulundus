@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,6 +12,12 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class WallOfWaterPower : CustomPowerModel
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromPower<DrenchedPower>()];
+
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/wall_of_water_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/wall_of_water_power.png";
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 

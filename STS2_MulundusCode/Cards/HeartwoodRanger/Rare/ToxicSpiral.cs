@@ -16,6 +16,7 @@ public class ToxicSpiral : HeartWoodRangerCard
     
     public ToxicSpiral() : base(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
+        WithTip(CardKeyword.Exhaust);
         WithPower<PoisonPower>(2);
         WithVar("ExhaustAmount", 1);
         WithCalculatedVar("CalculatedHeal", 0, 1, (c, _) => c.Owner.Creature.GetPowerAmount<PoisonPower>());

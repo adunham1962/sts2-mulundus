@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -12,6 +13,7 @@ public class ShapeWater : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/shape_water.png";
     public ShapeWater() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Flow)]);
         WithBlock(7);
         WithTags(MulundusTags.Water);
     }

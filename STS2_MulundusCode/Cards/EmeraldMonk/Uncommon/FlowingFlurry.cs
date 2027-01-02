@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,6 +13,7 @@ public class FlowingFlurry : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/flowing_flurry.png";
     public FlowingFlurry() : base(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Flow)]);
         WithDamage(4);
         WithTags(MulundusTags.Water);
     }

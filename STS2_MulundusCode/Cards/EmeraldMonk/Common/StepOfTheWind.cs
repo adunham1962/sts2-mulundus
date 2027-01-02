@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,6 +13,7 @@ public class StepOfTheWind : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/step_of_the_wind.png";
     public StepOfTheWind() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithBlock(3);
         WithKeyword(CardKeyword.Exhaust);
         WithPower<StepOfTheWindPower>(2);

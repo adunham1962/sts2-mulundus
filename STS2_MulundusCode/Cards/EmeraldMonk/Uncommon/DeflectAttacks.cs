@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +13,7 @@ public class DeflectAttacks : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/deflect_attacks.png";
     public DeflectAttacks() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DeflectAttacksPower>()]);
         WithBlock(6);
     }
     

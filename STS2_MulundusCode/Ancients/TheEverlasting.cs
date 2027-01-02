@@ -10,9 +10,23 @@ namespace STS2_Mulundus.STS2_MulundusCode.Ancients;
 public class TheEverlasting : CustomAncientModel
 {
     protected override OptionPools MakeOptionPools => new(
-        [AncientOption<DreadnoughtHide>()], 
-        [AncientOption<ArdensSimulacrum>()], 
-        [AncientOption<HuntingContract>()]);
+        [
+            AncientOption<DreadnoughtHide>(),
+            AncientOption<GildedPhylactery>(),
+            AncientOption<UndyingEcho>(),
+            AncientOption<UnstableExperiment>()
+        ],
+        [
+            AncientOption<ArdensSimulacrum>(),
+            AncientOption<AstralSextant>(),
+            AncientOption<JarOfAstralFog>(),
+            AncientOption<AstralSail>()
+        ],
+        [
+            AncientOption<HuntingContract>(),
+            AncientOption<BenefactorsLedger>(),
+            AncientOption<ContractOfReinforcement>()
+        ]);
     
     public override bool IsValidForAct(ActModel act) => false;
     

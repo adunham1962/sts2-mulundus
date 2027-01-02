@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -8,8 +9,13 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.Ancient;
 [Pool(typeof(EventCardPool))]
-public class Jake() : ConstructedCardModel(1, CardType.Power, CardRarity.Ancient, TargetType.Self)
+public class Jake : ConstructedCardModel
 {
+    public Jake() : base(1, CardType.Power, CardRarity.Ancient, TargetType.Self)
+    {
+        WithTips(_ => [HoverTipFactory.FromPower<StrengthPower>()]);
+    }
+
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/jake.png";
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

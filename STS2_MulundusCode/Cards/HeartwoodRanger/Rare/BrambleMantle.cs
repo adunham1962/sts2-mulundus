@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +14,7 @@ public class BrambleMantle : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/bramble_mantle.png";
     public BrambleMantle() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>()]);
         WithPower<BrambleMantlePower>(4);
         WithTags(MulundusTags.Wood);
     }

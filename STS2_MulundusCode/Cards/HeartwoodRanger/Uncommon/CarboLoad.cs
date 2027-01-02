@@ -1,3 +1,5 @@
+using STS2_Mulundus.STS2_MulundusCode.Cards.Token;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,6 +15,7 @@ public class CarboLoad : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/carbo_load.png";
     public CarboLoad() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromPower<SownPower>()]);
         WithPower<CarboLoadPower>(1);
         WithKeyword(HeartwoodRangerKeywords.Sow);
         WithKeyword(CardKeyword.Exhaust);

@@ -12,5 +12,9 @@
   "STS2_MULUNDUS-ROT.description": "When this attack deals unblocked damage, apply that much [gold]Poison[/gold].",
   "STS2_MULUNDUS-ROT.title": "Rot",
   "STS2_MULUNDUS-FIREBENDING.title": "Firebending",
-  "STS2_MULUNDUS-FIREBENDING.description": "This card gains the [red]Fire[/red] type."
+  "STS2_MULUNDUS-FIREBENDING.description": "This card gains the [red]Fire[/red] type.",
+  "STS2_MULUNDUS-AMP.title": "Amp",
+  "STS2_MULUNDUS-AMP.description": "The first time this Attack is played each combat, it deals [blue]100%[/blue] more damage and draws a card.",
+  "STS2_MULUNDUS-DAMPEN.title": "Dampen",
+  "STS2_MULUNDUS-DAMPEN.description": "The first time this Skill is played each combat, it costs [blue]1[/blue] additional Energy."
 }

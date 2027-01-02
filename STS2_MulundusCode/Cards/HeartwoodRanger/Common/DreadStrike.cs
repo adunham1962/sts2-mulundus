@@ -12,6 +12,7 @@ public class DreadStrike : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/dread_strike.png";
     public DreadStrike() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
+        WithTip(CardKeyword.Exhaust);
         WithDamage(9);
         WithTags(CardTag.Strike);
     }

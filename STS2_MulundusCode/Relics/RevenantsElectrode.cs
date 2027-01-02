@@ -20,7 +20,8 @@ public class RevenantsElectrode : STS2_MulundusRelic
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromOrb<LightningOrb>()
+        HoverTipFactory.FromOrb<LightningOrb>(),
+        HoverTipFactory.Static(StaticHoverTip.Channeling)
     ];
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)

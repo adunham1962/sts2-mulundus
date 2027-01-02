@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,6 +15,7 @@ public class WaterWhip : EmeraldMonkCard
     
     public WaterWhip() : base(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithDamage(6);
         WithPower<WaterWhipPower>(2);
         WithTags(MulundusTags.Water);

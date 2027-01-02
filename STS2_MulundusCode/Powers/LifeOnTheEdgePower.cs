@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -9,6 +10,12 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class LifeOnTheEdgePower() : CustomPowerModel()
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromPower<PoisonPower>()];
+
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/life_on_the_edge_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/life_on_the_edge_power.png";
+
 
     public override decimal ModifyHandDraw(Player player, decimal count)
     {

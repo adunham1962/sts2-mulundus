@@ -7,5 +7,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class CinderbrandPower : TemporaryStrengthPower, ICustomPower
 {
+    public string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/cinderbrand_power.png";
+    public string CustomBigIconPath => "res://STS2_Mulundus/images/powers/cinderbrand_power.png";
+
     public override AbstractModel OriginModel => ModelDb.Relic<Cinderbrand>();
 }

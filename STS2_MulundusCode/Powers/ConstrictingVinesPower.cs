@@ -13,8 +13,8 @@ public class ConstrictingVinesPower : CustomPowerModel
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override string CustomPackedIconPath => "res://images/powers/constrict_power.png";
-    public override string CustomBigIconPath => "res://images/powers/constrict_power.png";
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/constricting_vines_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/constricting_vines_power.png";
 
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,

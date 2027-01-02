@@ -15,7 +15,7 @@ public class FragmentOfReverie : STS2_MulundusRelic
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
     
-    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/fragment_of_renewal.png";
+    public override string PackedIconPath => "res://STS2_Mulundus/images/relics/fragment_of_reverie.png";
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

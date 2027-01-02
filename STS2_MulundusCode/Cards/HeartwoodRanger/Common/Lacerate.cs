@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,6 +13,7 @@ public class Lacerate : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/lacerate.png";
     public Lacerate() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Grim)]);
         //WithDamage(6);
         //WithVar("Damage2", 1);
         WithCalculatedDamage(6, 1, (card, _) => CardPile.GetCards(card.Owner, [PileType.Discard, PileType.Draw, PileType.Hand, PileType.Exhaust]).Count(c => c.IsGrim()));

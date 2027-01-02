@@ -16,7 +16,9 @@ public class WitchsFavor : STS2_MulundusRelic
         RelicRarity.Ancient;
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<WitchsCurse>()
+        HoverTipFactory.FromCard<WitchsCurse>(),
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+        HoverTipFactory.FromKeyword(CardKeyword.Ethereal)
     ];
 
     // Artist: max.icons (flaticon.com) and Austin (creator of STS2_Mulundus)

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +16,7 @@ public class ThrillOfTheHunt : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/thrill_of_the_hunt.png";
     public ThrillOfTheHunt() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithCalculatedVar("CalculatedDexterity", 0,
             (c, _) => c.Owner.Creature.Powers.Count(p => p.Type == PowerType.Debuff));
     }

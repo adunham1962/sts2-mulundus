@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,6 +13,7 @@ public class PoisonedBarbs : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/poisoned_barbs.png";
     public PoisonedBarbs() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>(), HoverTipFactory.FromPower<PoisonPower>()]);
         WithPower<PoisonBarbsPower>(1);
         WithTags(MulundusTags.Wood);
     }

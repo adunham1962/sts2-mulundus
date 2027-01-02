@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +16,7 @@ public class DivineThaumaturge : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/divine_thaumaturge.png";
     public DivineThaumaturge() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Balanced)]);
         WithKeyword(CardKeyword.Exhaust);
     }
 

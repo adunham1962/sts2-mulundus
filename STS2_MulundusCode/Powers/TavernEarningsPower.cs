@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -10,6 +11,12 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class TavernEarningsPower : CustomPowerModel
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromCard<CrispAle>(), ..HoverTipFactory.FromEnchantment<Tipsy>()];
+
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/tavern_earnings_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/tavern_earnings_power.png";
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 

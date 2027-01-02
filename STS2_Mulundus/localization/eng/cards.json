@@ -94,7 +94,7 @@
   "STS2_MULUNDUS-LIVING_BASTION.title": "Living Bastion",
   "STS2_MULUNDUS-LONGSTRIDER.description": "Gain {Block:diff()} [gold]Block[/gold].\nNext turn, [color=#C49A6C]Sow[/color] 4 and draw a card.",
   "STS2_MULUNDUS-LONGSTRIDER.title": "Longstrider",
-  "STS2_MULUNDUS-BARBED_SHIELD.description": "Gain {Block:diff()} [gold]Block[/gold].\n[color=#C49A6C]Cultivate:[/color] Gain [gold]Thorns[/gold].",
+  "STS2_MULUNDUS-BARBED_SHIELD.description": "Gain {Block:diff()} [gold]Block[/gold].\nThe next time an enemy attacks you this turn, your [gold]Thorns[/gold] deal double damage to it.",
   "STS2_MULUNDUS-BARBED_SHIELD.title": "Barbed Shield",
   "STS2_MULUNDUS-LIFE_ON_THE_EDGE.description": "At the start of your turn, draw {LifeOnTheEdgePower:diff()} additional cards and gain {LifeOnTheEdgePower:diff()} [gold]Poison[/gold].",
   "STS2_MULUNDUS-LIFE_ON_THE_EDGE.title": "Live Fast",

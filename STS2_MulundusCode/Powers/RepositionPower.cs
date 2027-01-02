@@ -5,7 +5,10 @@ using STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Common;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
-public class RepositionPower : TemporaryDexterityPower, ICustomModel
+public class RepositionPower : TemporaryDexterityPower, ICustomPower
 {
+    public string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/reposition_power.png";
+    public string CustomBigIconPath => "res://STS2_Mulundus/images/powers/reposition_power.png";
+
     public override AbstractModel OriginModel => ModelDb.Card<Reposition>();
 }

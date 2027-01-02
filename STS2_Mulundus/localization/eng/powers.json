@@ -139,5 +139,8 @@
   "STS2_MULUNDUS-CARBO_LOAD_POWER.smartDescription": "This turn, whenever you play a [gold]Goodberry[/gold], [color=#C49A6C]Sow[/color] {Amount}.",
   "STS2_MULUNDUS-LONGSTRIDER_POWER.title": "Longstrider",
   "STS2_MULUNDUS-LONGSTRIDER_POWER.description": "Next turn, [color=#C49A6C]Sow[/color] 4 and draw a card.",
-  "STS2_MULUNDUS-LONGSTRIDER_POWER.smartDescription": "Next turn, [color=#C49A6C]Sow[/color] 4 and draw a card {Amount:plural:once|{} times}."
+  "STS2_MULUNDUS-LONGSTRIDER_POWER.smartDescription": "Next turn, [color=#C49A6C]Sow[/color] 4 and draw a card {Amount:plural:once|{} times}.",
+  "STS2_MULUNDUS-BARBED_SHIELD_POWER.title": "Barbed Shield",
+  "STS2_MULUNDUS-BARBED_SHIELD_POWER.description": "The next time an enemy attacks you before your next turn, your [gold]Thorns[/gold] deal double damage to it.",
+  "STS2_MULUNDUS-BARBED_SHIELD_POWER.smartDescription": "Your next {Amount} incoming enemy attack {Amount:plural:hit|hits} before your next turn trigger double [gold]Thorns[/gold] damage."
 }

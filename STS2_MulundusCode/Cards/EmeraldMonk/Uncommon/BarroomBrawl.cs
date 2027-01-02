@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -14,6 +15,7 @@ public class BarroomBrawl : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/barroom_brawl.png";
     public BarroomBrawl() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.RandomEnemy)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<HangoverPower>()]);
         WithDamage(4);
         WithCalculatedVar("CalculatedHits", 2, 1, (card, _) => card.Owner.Creature.GetPowerAmount<HangoverPower>());
     }

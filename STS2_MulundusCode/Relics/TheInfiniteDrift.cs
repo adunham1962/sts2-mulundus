@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -12,6 +13,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 [Pool(typeof(EventRelicPool))]
 public class TheInfiniteDrift : STS2_MulundusRelic
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.Static(StaticHoverTip.Transform)];
+
     public override RelicRarity Rarity => RelicRarity.Ancient;
     
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/the_infinite_drift.png";

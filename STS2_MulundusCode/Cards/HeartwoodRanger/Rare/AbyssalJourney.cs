@@ -13,6 +13,7 @@ public class AbyssalJourney : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/abyssal_journey.png";
     public AbyssalJourney() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithTip(CardKeyword.Exhaust);
         WithPower<WisdomPower>(2);
         WithKeyword(CardKeyword.Ethereal);
     }

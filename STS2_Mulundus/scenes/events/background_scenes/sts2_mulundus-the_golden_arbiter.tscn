@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqmjatt4baugb"]
+
+[ext_resource type="Texture2D" uid="uid://ce14tuv7w6kpy" path="res://STS2_Mulundus/images/ancients/Kreyl'dur.png" id="1_hu1ak"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_hu1ak")

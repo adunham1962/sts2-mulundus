@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +16,7 @@ public class OrdersDemand : EmeraldMonkCard
 
     public OrdersDemand() : base(2, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Balanced), HoverTipFactory.Static(StaticHoverTip.Stun)]);
         WithKeyword(CardKeyword.Exhaust);
     }
 

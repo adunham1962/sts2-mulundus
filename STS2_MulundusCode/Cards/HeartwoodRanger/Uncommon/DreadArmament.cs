@@ -13,6 +13,7 @@ public class DreadArmament : HeartWoodRangerCard
 
     public DreadArmament() : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
+        WithTip(CardKeyword.Exhaust);
         WithDamage(10);
         WithVar("ExhaustAmount", 1);
         WithTags(MulundusTags.Wood);

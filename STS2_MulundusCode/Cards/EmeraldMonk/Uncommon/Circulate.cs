@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +14,7 @@ public class Circulate : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/circulate.png";
     public Circulate() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithCards(2);
         WithKeyword(EmeraldMonkKeywords.Flow);
         WithPower<CirculatePower>(2);

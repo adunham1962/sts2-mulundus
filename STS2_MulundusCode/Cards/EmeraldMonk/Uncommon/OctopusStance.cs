@@ -15,7 +15,9 @@ public class OctopusStance : EmeraldMonkCard
     public OctopusStance() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithKeyword(EmeraldMonkKeywords.Sink);
-        WithTips(_ => [HoverTipFactory.FromCard<TentacleLash>()]);
+        WithTips(c => c.IsUpgraded
+            ? [HoverTipFactory.FromCard<TentacleLash>(), ..HoverTipFactory.FromEnchantment<Inky>()]
+            : [HoverTipFactory.FromCard<TentacleLash>()]);
     }
 
     protected override async Task OnPlay(

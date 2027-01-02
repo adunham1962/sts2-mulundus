@@ -1,12 +1,10 @@
-using MegaCrit.Sts2.Core.HoverTips;
-using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.ValueProps;
 using STS2_Mulundus.STS2_MulundusCode.Character;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Uncommon;
 
@@ -17,8 +15,8 @@ public class BarbedShield : HeartWoodRangerCard
     public BarbedShield() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithBlock(8);
-        WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ThornsPower>()]);
+        WithPower<BarbedShieldPower>(1);
+        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>()]);
         WithTags(MulundusTags.Wood);
     }
 
@@ -27,11 +25,11 @@ public class BarbedShield : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardBlock(this, play);
-        await Cultivate<ThornsPower>(choiceContext, Owner.Creature);
+        await CommonActions.ApplySelf<BarbedShieldPower>(choiceContext, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(2);
+        DynamicVars.Block.UpgradeValueBy(3);
     }
 }

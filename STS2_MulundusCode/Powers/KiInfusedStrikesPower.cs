@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -10,6 +11,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class KiInfusedStrikesPower : CustomPowerModel
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromPower<WisdomPower>()];
+
     public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/empowered_strikes_power.png";
     public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/empowered_strikes_power.png";
     public override PowerType Type => PowerType.Buff;

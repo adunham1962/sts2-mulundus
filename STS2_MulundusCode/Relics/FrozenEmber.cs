@@ -21,7 +21,8 @@ public class FrozenEmber : STS2_MulundusRelic
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromOrb<FrostOrb>()
+        HoverTipFactory.FromOrb<FrostOrb>(),
+        HoverTipFactory.Static(StaticHoverTip.Channeling)
     ];
 
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)

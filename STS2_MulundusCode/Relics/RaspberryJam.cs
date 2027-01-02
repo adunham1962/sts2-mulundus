@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,6 +14,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 [Pool(typeof(EventRelicPool))]
 public class RaspberryJam() : STS2_MulundusRelic
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, ..HoverTipFactory.FromEnchantment<Sticky>()];
+
     public override RelicRarity Rarity => RelicRarity.Ancient;
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/raspberry_jam.png";
 

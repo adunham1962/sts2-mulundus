@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,6 +15,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 [Pool(typeof(EventRelicPool))]
 public class RaspberryWine() : STS2_MulundusRelic
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.Static(StaticHoverTip.Transform), ..HoverTipFactory.FromEnchantment<Tipsy>()];
+
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/raspberry_wine.png";
     public override RelicRarity Rarity => RelicRarity.Ancient;
 

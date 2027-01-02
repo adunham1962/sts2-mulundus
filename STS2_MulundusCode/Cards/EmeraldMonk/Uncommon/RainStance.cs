@@ -15,6 +15,7 @@ public class RainStance : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/rain_stance.png";
     public RainStance() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DrenchedPower>()]);
         WithKeyword(MulundusKeywords.Consume);
         WithKeyword(EmeraldMonkKeywords.Sink);
         WithTips(_ => [HoverTipFactory.FromCard<RainBarrage>()]);

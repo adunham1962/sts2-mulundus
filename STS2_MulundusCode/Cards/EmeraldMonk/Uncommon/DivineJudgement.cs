@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +13,7 @@ public class DivineJudgement : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/divine_judgement.png";
     public DivineJudgement() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<WisdomPower>()]);
         WithCalculatedDamage(7, 2, (card, _) => card.Owner.Creature.GetPowerAmount<WisdomPower>());
     }
 

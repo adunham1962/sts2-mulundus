@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +13,7 @@ public class WallOfWater : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/wall_of_water.png";
     public WallOfWater() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DrenchedPower>()]);
         WithBlock(10);
         WithPower<WallOfWaterPower>(1);
         WithKeyword(EmeraldMonkKeywords.Ebb);

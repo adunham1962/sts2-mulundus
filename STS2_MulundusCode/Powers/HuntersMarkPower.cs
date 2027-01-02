@@ -9,6 +9,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class HuntersMarkPower : CustomPowerModel
 {
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/hunters_mark_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/hunters_mark_power.png";
+
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
 

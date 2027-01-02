@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,6 +15,7 @@ public class FrogsLeap : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/frogs_leap.png";
     public FrogsLeap() : base(1, CardType.Skill, CardRarity.Token, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithKeyword(EmeraldMonkKeywords.Stance);
         WithPower<FrogsLeapPower>(4);
         WithCards(3);

@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +14,7 @@ public class WithTheTide : EmeraldMonkCard
     public WithTheTide() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<WithTheTidePower>(1);
+        WithTips(_ => [HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()]);
         WithKeyword(EmeraldMonkKeywords.Ebb);
         WithKeyword(EmeraldMonkKeywords.Flow);
         WithTags(MulundusTags.Water);

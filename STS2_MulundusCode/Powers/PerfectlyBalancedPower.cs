@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -10,6 +11,12 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class PerfectlyBalancedPower : CustomPowerModel
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Balanced)];
+
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/perfectlty_balanced_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/perfectlty_balanced_power.png";
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 

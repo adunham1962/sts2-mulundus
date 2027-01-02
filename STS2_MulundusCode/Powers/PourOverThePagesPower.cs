@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -11,6 +12,12 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class PoreOverThePagesPower : CustomPowerModel
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
+
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/pore_over_the_pages_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/pore_over_the_pages_power.png";
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 

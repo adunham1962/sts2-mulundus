@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
@@ -20,6 +21,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 [Pool(typeof(EventRelicPool))]
 public class TheFirstFlame() : STS2_MulundusRelic
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, ..HoverTipFactory.FromEnchantment<Vigorous>(8)];
+
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/the_first_flame.png";
     public override RelicRarity Rarity => RelicRarity.Ancient;
 

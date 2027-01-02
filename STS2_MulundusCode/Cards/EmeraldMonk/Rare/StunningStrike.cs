@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -19,6 +20,7 @@ public class StunningStrike : EmeraldMonkCard
     
     public StunningStrike() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
+        WithTips(_ => [HoverTipFactory.Static(StaticHoverTip.Stun)]);
         WithDamage(10);
         WithKeyword(CardKeyword.Exhaust);
     }

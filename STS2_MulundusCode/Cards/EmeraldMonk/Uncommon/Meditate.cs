@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -14,7 +15,7 @@ public class Meditate : EmeraldMonkCard
 
     public Meditate() : base(-1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
-        WithTip(EmeraldMonkKeywords.Balanced);
+        WithTips(_ => [HoverTipFactory.FromPower<WisdomPower>()]);
     }
     
     protected override async Task OnPlay(

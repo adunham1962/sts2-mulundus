@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,6 +12,7 @@ public class PerfectlyBalanced : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/perfectly_balanced.png";
     public PerfectlyBalanced() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Balanced)]);
         WithPower<PerfectlyBalancedPower>(1);
         WithEnergy(1);
     }

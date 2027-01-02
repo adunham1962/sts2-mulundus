@@ -9,6 +9,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class MeldedInStonePower() : CustomPowerModel()
 {
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/melded_into_stone_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/melded_into_stone_power.png";
+
     
     public override bool ShouldPlay(CardModel card, AutoPlayType _)
     {

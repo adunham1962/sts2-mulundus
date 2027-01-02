@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
@@ -18,6 +20,7 @@ public class CrispAle : ConstructedCardModel
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/crisp_ale.png";
     public CrispAle() : base(0, CardType.Skill, CardRarity.Token, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()]);
         WithPower<CrispAleStrengthPower>(1);
         WithPower<HangoverPower>(1);
         WithPower<ConstitutionPower>(1);

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -14,6 +15,7 @@ public class VortexStrike : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/vortex_strike.png";
     public VortexStrike() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
         WithTags(CardTag.Strike, MulundusTags.Water);
         WithDamage(10);
         WithCalculatedVar("CalculatedDrenchedPower", 1, 1, (card, _) => card.Owner.Creature.GetPowerAmount<DexterityPower>());

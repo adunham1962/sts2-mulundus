@@ -28,12 +28,5 @@ public abstract class STS2_MulundusRelic : CustomRelicModel
         }
     }
 
-    protected override string BigIconPath
-    {
-        get
-        {
-            var path = $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
-            return ResourceLoader.Exists(path) ? path : "relic.png".BigRelicImagePath();
-        }
-    }
+    protected override string BigIconPath => PackedIconPath;
 }

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -11,8 +12,11 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class DrunkenMasteryPower : CustomPowerModel
 {
-    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/drunken_mastery_power.png";
-    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/drunken_mastery_power.png";
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Ebb), HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Flow), HoverTipFactory.FromCard<CrispAle>()];
+
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/drunk_mastery_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/drunk_mastery_power.png";
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Single;
 

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,6 +12,7 @@ public class WaterBreathing : EmeraldMonkCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/water_breathing.png";
     public WaterBreathing() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
+        WithTips(_ => [HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Flow)]);
         WithPower<WaterBreathingPower>(1);
         WithKeyword(EmeraldMonkKeywords.Ebb);
         WithKeyword(CardKeyword.Exhaust);

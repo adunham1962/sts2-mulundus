@@ -7,5 +7,8 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class NecroticWavePower : TemporaryStrengthPower, ICustomPower
 {
+    public string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/necrotic_wave_power.png";
+    public string CustomBigIconPath => "res://STS2_Mulundus/images/powers/necrotic_wave_power.png";
+
     public override AbstractModel OriginModel => ModelDb.Card<NecroticWave>();
 }

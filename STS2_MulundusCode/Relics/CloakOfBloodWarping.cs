@@ -19,7 +19,8 @@ public class CloakOfBloodWarping : STS2_MulundusRelic
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/cloak_of_blood_warping.png";
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<BloodWarp>()
+        HoverTipFactory.FromCard<BloodWarp>(),
+        HoverTipFactory.FromPower<DexterityPower>()
     ];
     public override async Task AfterObtained()
     {

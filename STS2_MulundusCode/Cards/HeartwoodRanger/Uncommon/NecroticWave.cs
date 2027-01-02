@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +17,7 @@ public class NecroticWave : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/necrotic_wave.png";
     public NecroticWave() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
     {
+        WithTips(_ => [HoverTipFactory.FromPower<StrengthPower>()]);
         WithKeyword(CardKeyword.Exhaust);
         WithCalculatedVar("CalculatedWilting", 1, (card, _) => PileType.Exhaust.GetPile(card.Owner).Cards.Count);
     }

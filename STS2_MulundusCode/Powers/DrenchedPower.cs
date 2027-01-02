@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using BaseLib.Utils;
@@ -15,6 +16,9 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class DrenchedPower : CustomPowerModel
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(MulundusKeywords.Consume), HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Sow), HoverTipFactory.FromPower<SownPower>()];
+
     public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/drenched_power.png";
     public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/drenched_power.png";
     public override PowerType Type => PowerType.Debuff;

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -11,6 +12,12 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 
 public class SownPower : STS2_MulundusPower
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Cultivate)];
+
+    public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/sown_power.png";
+    public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/sown_power.png";
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
