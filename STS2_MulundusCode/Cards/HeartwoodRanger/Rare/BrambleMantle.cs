@@ -22,10 +22,11 @@ public class BrambleMantle : HeartWoodRangerCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.ApplySelf<BrambleMantlePower>(choiceContext, this);
+        Owner.Creature.GetPower<BrambleMantlePower>()?.RegisterApplication();
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["BrambleMantlePower"].UpgradeValueBy(3);
+        DynamicVars["BrambleMantlePower"].UpgradeValueBy(2);
     }
 }

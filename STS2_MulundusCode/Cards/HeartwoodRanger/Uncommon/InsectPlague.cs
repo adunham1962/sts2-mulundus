@@ -14,7 +14,6 @@ public class InsectPlague : HeartWoodRangerCard
     public InsectPlague() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
     {
         WithDamage(1);
-        WithKeyword(MulundusKeywords.Consume);
         WithTips(_ => [HoverTipFactory.FromPower<SownPower>()]);
     }
     
@@ -22,7 +21,7 @@ public class InsectPlague : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var hits = await ConsumeSown();
+        var hits = Owner.Creature.GetPowerAmount<SownPower>();
         if (hits > 0)
             await CommonActions.CardAttack(this, play, hits).Execute(choiceContext);
     }

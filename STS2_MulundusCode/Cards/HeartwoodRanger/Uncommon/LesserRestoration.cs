@@ -14,6 +14,7 @@ public class LesserRestoration : HeartWoodRangerCard
     public LesserRestoration() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithHeal(1);
+        WithKeyword(HeartwoodRangerKeywords.Sow);
         WithKeyword(CardKeyword.Exhaust);
     }
     
@@ -23,7 +24,10 @@ public class LesserRestoration : HeartWoodRangerCard
     {
         var debuffs = Owner.Creature.Powers.Count(p => p.Type == PowerType.Debuff);
         if (debuffs > 0)
+        {
             await CreatureCmd.Heal(Owner.Creature, DynamicVars.Heal.BaseValue * debuffs);
+            await Sow(choiceContext, debuffs);
+        }
     }
 
     protected override void OnUpgrade()

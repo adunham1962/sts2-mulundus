@@ -15,18 +15,18 @@ public class InflictWounds : HeartWoodRangerCard
     public InflictWounds() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithKeyword(CardKeyword.Exhaust);
-        WithTips(_ => [HoverTipFactory.FromPower<BleedPower>()]);
+        WithPower<BleedPower>(2);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        var amount = PileType.Exhaust.GetPile(Owner).Cards.Count;
+        var amount = PileType.Exhaust.GetPile(Owner).Cards.Count * DynamicVars["BleedPower"].IntValue;
         if (amount > 0 && play.Target is { IsAlive: true } target)
             await PowerCmd.Apply<BleedPower>(choiceContext, target, amount, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        DynamicVars["BleedPower"].UpgradeValueBy(1);
     }
 }

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -22,13 +23,17 @@ public class BrambleMantlePower() : STS2_MulundusPower()
     public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/bramble_mantle_power.png";
     public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/bramble_mantle_power.png";
 
-    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
-        decimal amount, Creature? applier, CardModel? cardSource)
-    {
-        if (power is not ThornsPower || power.Owner != Owner || amount <= 0 || !Owner.IsAlive)
-            return;
+    private int _applications;
+    public void RegisterApplication() => _applications++;
 
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    {
+        if (side != Owner.Side || !participants.Contains(Owner) || !Owner.IsAlive ||
+            Owner.Player?.PlayerCombatState is not { } state || state.Energy <= 0)
+            return;
+        var energy = state.Energy;
         Flash();
-        await CreatureCmd.GainBlock(Owner, new BlockVar(Amount, ValueProp.Unpowered), null);
+        await PowerCmd.Apply<ThornsPower>(choiceContext, Owner, energy * Math.Max(1, _applications), Owner, null);
+        await CreatureCmd.GainBlock(Owner, new BlockVar(Amount * energy, ValueProp.Unpowered), null);
     }
 }

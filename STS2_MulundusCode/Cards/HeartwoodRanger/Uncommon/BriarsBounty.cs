@@ -21,19 +21,19 @@ public class BriarsBounty : HeartWoodRangerCard
     {
         WithDamage(8);
         WithTags(MulundusTags.Wood);
-        WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<ConstrictingVinesPower>(), HoverTipFactory.FromCard<Goodberry>()]);
+        WithCards(2);
+        WithTips(_ => [HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Cultivate), HoverTipFactory.FromCard<Goodberry>()]);
     }
     
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var targetWasConstricted = play.Target?.HasPower<ConstrictingVinesPower>() == true;
+        var cultivated = HasCultivatedThisTurn;
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        if (CombatState is null || !targetWasConstricted) return;
+        if (CombatState is null || !cultivated) return;
 
-        var amount = await ConsumeSown();
+        var amount = DynamicVars.Cards.IntValue;
         foreach (var berry in Goodberry.Create(Owner, amount, CombatState))
         {
             if (IsUpgraded)
@@ -42,12 +42,10 @@ public class BriarsBounty : HeartWoodRangerCard
         }
     }
     
-    private bool ShouldGetBerries => Owner.Creature.GetPowerAmount<SownPower>() > 0 && CombatState != null &&
-                                     CombatState.HittableEnemies.Any(c =>
-                                         c.HasPower<ConstrictingVinesPower>());
+    private bool ShouldGetBerries => HasCultivatedThisTurn;
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

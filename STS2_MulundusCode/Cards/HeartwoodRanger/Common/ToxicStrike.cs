@@ -13,9 +13,8 @@ public class ToxicStrike : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/toxic_strike.png";
     public ToxicStrike() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithCalculatedDamage(7, 1, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
+        WithCalculatedDamage(9, 1, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
         WithTags(CardTag.Strike, MulundusTags.Wood);
-        WithKeyword(HeartwoodRangerKeywords.Cultivate);
         WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
     }
 
@@ -23,7 +22,6 @@ public class ToxicStrike : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await Cultivate<PoisonPower>(choiceContext, Owner.Creature);
         if (play.Target is { IsAlive: true })
             await CommonActions.CardAttack(this, play).Execute(choiceContext);
     }

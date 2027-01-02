@@ -13,7 +13,7 @@ public class ToxicFortitude : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/toxic_fortitude.png";
     public ToxicFortitude() : base(2, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithCalculatedBlock(12, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
+        WithBlock(14);
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
         WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
         WithKeyword(MulundusKeywords.Brutish);
@@ -23,12 +23,12 @@ public class ToxicFortitude : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await Cultivate<PoisonPower>(choiceContext, Owner.Creature);
         await CommonActions.CardBlock(this, play);
+        await Cultivate<PoisonPower>(choiceContext, Owner.Creature);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(4);
+        DynamicVars.Block.UpgradeValueBy(4);
     }
 }

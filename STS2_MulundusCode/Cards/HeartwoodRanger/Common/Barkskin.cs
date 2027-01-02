@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,7 +14,8 @@ public class Barkskin : HeartWoodRangerCard
     public Barkskin() : base(2, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
         WithBlock(10);
-        WithPower<PlatingPower>(4);
+        WithKeyword(HeartwoodRangerKeywords.Cultivate);
+        WithTips(_ => [HoverTipFactory.FromPower<PlatingPower>()]);
         WithKeyword(CardKeyword.Exhaust);
         WithTags(MulundusTags.Wood);
     }
@@ -23,7 +25,7 @@ public class Barkskin : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardBlock(this, play);
-        await CommonActions.ApplySelf<PlatingPower>(choiceContext, this);
+        await Cultivate<PlatingPower>(choiceContext, Owner.Creature);
     }
 
     protected override void OnUpgrade()

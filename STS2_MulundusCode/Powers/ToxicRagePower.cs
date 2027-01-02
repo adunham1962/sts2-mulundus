@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
@@ -22,12 +24,10 @@ public class ToxicRagePower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
-        CardModel? cardSource)
+    public override int ModifyAttackHitCount(AttackCommand attack, int hitCount)
     {
-        if (power.Owner == Owner && power is PoisonPower && amount > 0)
-        {
-            await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, new DamageVar(amount * Amount, ValueProp.Unpowered), Owner);
-        }
+        if (attack.Attacker != Owner || attack.ModelSource is not CardModel { Type: CardType.Attack })
+            return hitCount;
+        return hitCount + Amount * (Owner.GetPowerAmount<PoisonPower>() / 10);
     }
 }

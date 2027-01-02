@@ -1,3 +1,5 @@
+using STS2_Mulundus.STS2_MulundusCode.Powers;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,7 +16,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 public class HeartwoodStaff() : STS2_MulundusRelic()
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [..base.ExtraHoverTips, HoverTipFactory.FromPower<StrengthPower>()];
+        [..base.ExtraHoverTips, HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Sow)];
 
     
     public override RelicRarity Rarity => RelicRarity.Starter;
@@ -101,8 +103,9 @@ public class HeartwoodStaff() : STS2_MulundusRelic()
     {
         if (room.RoomType is not (RoomType.Boss or RoomType.Elite or RoomType.Monster))
             return;
-        Flash();
         var amount = CardPile.GetCards(Owner, PileType.Deck).Count() / 10;
+        if (amount <= 0) return;
+        Flash();
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, amount, Owner.Creature, null);
     }
 
@@ -110,4 +113,13 @@ public class HeartwoodStaff() : STS2_MulundusRelic()
    // {
    //     return card.Type == CardType.Attack && card.Owner == Owner;
    // } 
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player != Owner || !Owner.Creature.IsAlive) return;
+        var amount = CardPile.GetCards(Owner, PileType.Deck).Count() / 10;
+        if (amount <= 0) return;
+        Flash();
+        await PowerCmd.Apply<SownPower>(choiceContext, Owner.Creature, amount, Owner.Creature, null);
+    }
 }

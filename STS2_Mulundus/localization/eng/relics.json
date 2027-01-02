@@ -1,5 +1,5 @@
 {
-  "STS2_MULUNDUS-HEARTWOOD_STAFF.description": "At the start of combat, gain 1 [gold]Strength[/gold] for every 10 cards in your deck.",
+  "STS2_MULUNDUS-HEARTWOOD_STAFF.description": "At the start of combat, gain 1 [gold]Strength[/gold] for every 10 cards in your [gold]Deck[/gold]. At the start of each turn, [color=#C49A6C]Sow[/color] 1 for every 10 cards in your [gold]Deck[/gold].",
   "STS2_MULUNDUS-HEARTWOOD_STAFF.flavor": "The Heartwood Ranger's staff. It was gifted to her by an ancient tree of the Silvan Woods when she swore her oath to defend the denizens of the forest.",
   "STS2_MULUNDUS-HEARTWOOD_STAFF.title": "Heartwood Staff",
   "STS2_MULUNDUS-DARK_CONTRACT.description": "On pickup, lose 10 Max HP.\nCard rewards now may include [gold]Necrobinder[/gold] cards.",

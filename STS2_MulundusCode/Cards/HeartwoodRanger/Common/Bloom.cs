@@ -1,3 +1,6 @@
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Commands;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,8 +15,7 @@ public class Bloom : HeartWoodRangerCard
     
     public Bloom() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithKeyword(HeartwoodRangerKeywords.Sow);
-        WithPower<SownPower>(3);
+        WithPower<StrengthPower>(3);
         WithKeyword(CardKeyword.Exhaust);
         WithTags(MulundusTags.Wood);
     }
@@ -22,11 +24,11 @@ public class Bloom : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await Sow(choiceContext, DynamicVars["SownPower"].IntValue);
+        await PowerCmd.Apply<BloomPower>(choiceContext, Owner.Creature, DynamicVars.Strength.BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["SownPower"].UpgradeValueBy(3);
+        RemoveKeyword(CardKeyword.Exhaust);
     }
 }

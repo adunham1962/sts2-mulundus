@@ -14,8 +14,7 @@ public class HarvestTheDead : HeartWoodRangerCard
     public HarvestTheDead() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithDamage(8);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
-        WithPower<SownPower>(3);
+        WithKeyword(HeartwoodRangerKeywords.Grim);
     }
     
     protected override async Task OnPlay(
@@ -23,11 +22,17 @@ public class HarvestTheDead : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await Sow(choiceContext, DynamicVars["SownPower"].IntValue);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(3);
+    }
+
+    public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Models.CardModel card, bool causedByEthereal)
+    {
+        if (card == this && Owner.Creature.IsAlive)
+            await CreatureCmd.GainMaxHp(Owner.Creature, 1);
+        await base.AfterCardExhausted(choiceContext, card, causedByEthereal);
     }
 }

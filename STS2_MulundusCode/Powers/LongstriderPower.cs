@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -9,7 +10,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 public class LongstriderPower : STS2_MulundusPower
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Sow)];
+        [..base.ExtraHoverTips, HoverTipFactory.FromPower<DexterityPower>()];
 
     public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/longstrider_power.png";
     public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/longstrider_power.png";
@@ -28,7 +29,7 @@ public class LongstriderPower : STS2_MulundusPower
         if (amount <= 0)
             return;
 
-        await PowerCmd.Apply<SownPower>(choiceContext, player.Creature, amount * 4, player.Creature, null);
+        await PowerCmd.Apply<DexterityPower>(choiceContext, player.Creature, amount, player.Creature, null);
         await CardPileCmd.Draw(choiceContext, amount, player);
     }
 }

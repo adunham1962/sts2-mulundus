@@ -17,7 +17,7 @@ public class ThrillOfTheHunt : HeartWoodRangerCard
     public ThrillOfTheHunt() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
-        WithCalculatedVar("CalculatedDexterity", 0,
+        WithCalculatedVar("CalculatedDexterity", 1,
             (c, _) => c.Owner.Creature.Powers.Count(p => p.Type == PowerType.Debuff));
     }
 

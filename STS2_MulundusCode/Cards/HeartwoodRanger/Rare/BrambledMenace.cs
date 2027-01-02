@@ -28,6 +28,6 @@ public class BrambledMenace : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        EnergyCost.UpgradeBy(-1);
     }
 }

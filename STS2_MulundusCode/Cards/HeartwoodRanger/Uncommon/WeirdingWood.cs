@@ -1,3 +1,6 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.HoverTips;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
@@ -17,8 +20,7 @@ public class WeirdingWood : HeartWoodRangerCard
         WithDamage(4);
         WithTags(MulundusTags.Wood);
         WithKeyword(CardKeyword.Exhaust);
-        WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>(), HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
     }
 
     protected override async Task OnPlay(
@@ -26,11 +28,22 @@ public class WeirdingWood : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await Cultivate<ConstrictingVinesPower>(choiceContext, play.Target);
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
+    }
+
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    {
+        if (Pile?.Type != PileType.Exhaust || side != Owner.Creature.Side ||
+            !participants.Contains(Owner.Creature) || !Owner.Creature.IsAlive || CombatState is null)
+            return;
+        await PowerCmd.Apply<ThornsPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        var enemies = CombatState.HittableEnemies.ToList();
+        if (enemies.Count > 0)
+            await PowerCmd.Apply<ConstrictingVinesPower>(choiceContext,
+                enemies[Owner.RunState.Rng.CombatTargets.NextInt(enemies.Count)], 1, Owner.Creature, this);
     }
 }

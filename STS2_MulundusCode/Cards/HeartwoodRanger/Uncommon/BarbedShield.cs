@@ -15,8 +15,7 @@ public class BarbedShield : HeartWoodRangerCard
     public BarbedShield() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithBlock(8);
-        WithPower<BarbedShieldPower>(1);
-        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>()]);
+        WithPower<ThornsPower>(1);
         WithTags(MulundusTags.Wood);
     }
 
@@ -25,7 +24,7 @@ public class BarbedShield : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardBlock(this, play);
-        await CommonActions.ApplySelf<BarbedShieldPower>(choiceContext, this);
+        await CommonActions.ApplySelf<ThornsPower>(choiceContext, this);
     }
 
     protected override void OnUpgrade()

@@ -15,6 +15,7 @@ public class PoisonedBarbs : HeartWoodRangerCard
     {
         WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>(), HoverTipFactory.FromPower<PoisonPower>()]);
         WithPower<PoisonBarbsPower>(1);
+        WithKeyword(HeartwoodRangerKeywords.Grim);
         WithTags(MulundusTags.Wood);
     }
 
@@ -27,6 +28,6 @@ public class PoisonedBarbs : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Innate);
+        DynamicVars["PoisonBarbsPower"].UpgradeValueBy(1);
     }
 }

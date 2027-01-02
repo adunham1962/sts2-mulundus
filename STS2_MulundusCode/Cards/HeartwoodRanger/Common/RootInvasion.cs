@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.CardSelection;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,8 +17,7 @@ public class RootInvasion : HeartWoodRangerCard
     public RootInvasion() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
         WithDamage(4);
-        WithPower<SownPower>(1);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
+        WithKeyword(CardKeyword.Exhaust);
         WithTags(MulundusTags.Wood);
     }
 
@@ -25,11 +26,15 @@ public class RootInvasion : HeartWoodRangerCard
         CardPlay play)
     {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await Sow(choiceContext, DynamicVars["SownPower"].IntValue);
+        if (PileType.Hand.GetPile(Owner).Cards.Count == 0 || CombatManager.Instance.IsOverOrEnding) return;
+        var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1);
+        var selected = (await CardSelectCmd.FromHand(choiceContext, Owner, prefs, null, this)).FirstOrDefault();
+        if (selected is not null)
+            await CardCmd.Exhaust(choiceContext, selected);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["SownPower"].UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }

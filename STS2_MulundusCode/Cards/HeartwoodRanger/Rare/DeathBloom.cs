@@ -15,12 +15,11 @@ public class DeathBloom : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/death_bloom.png";
     public DeathBloom() : base(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
-        WithPower<SownPower>(3);
+        WithEnergy(3);
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
         WithKeyword(CardKeyword.Exhaust);
         WithEnergyTip();
-        WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<StrengthPower>()]);
         WithTags(MulundusTags.Wood);
     }
 
@@ -28,18 +27,12 @@ public class DeathBloom : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var amount = await ConsumeSown();
-        if (amount > 0)
-        {
-            await PlayerCmd.GainEnergy(amount, Owner);
-            await PowerCmd.Apply<PoisonPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
-        }
-
-        await Sow(choiceContext, DynamicVars["SownPower"].IntValue);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+        await Cultivate<DeathBloomStrengthPower>(choiceContext, Owner.Creature);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["SownPower"].UpgradeValueBy(3);
+        RemoveKeyword(CardKeyword.Exhaust);
     }
 }

@@ -18,16 +18,13 @@ public class VolatileFrenzy : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/volatile_frenzy.png";
     public VolatileFrenzy() : base(6, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
     {
-        WithCalculatedDamage(0, 3, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
-        WithKeyword(HeartwoodRangerKeywords.Cultivate);
+        WithCalculatedDamage(12, 3, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
         WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        await Cultivate<PoisonPower>(choiceContext, Owner.Creature);
-        var poison = Owner.Creature.GetPowerAmount<PoisonPower>();
-        if (poison > 0 && CombatState is not null && CombatState.HittableEnemies.Count > 0)
+        if (CombatState is not null && CombatState.HittableEnemies.Count > 0)
             await CommonActions.CardAttack(this, play).Execute(choiceContext);
     }
 

@@ -16,9 +16,8 @@ public class SanguineHarvest : HeartWoodRangerCard
 
     public SanguineHarvest() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
-        WithDamage(10);
+        WithDamage(12);
         WithKeyword(MulundusKeywords.Consume);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
         WithTips(_ => [HoverTipFactory.FromPower<BleedPower>()]);
     }
 
@@ -26,18 +25,15 @@ public class SanguineHarvest : HeartWoodRangerCard
     {
         if (play.Target is not { IsAlive: true } target) return;
 
-        var amount = target.GetPowerAmount<BleedPower>() > 0
-            ? await Consume<BleedPower>(target)
-            : 0;
-
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        if (!target.IsAlive) return;
+        var amount = target.GetPowerAmount<BleedPower>() > 0 ? await Consume<BleedPower>(target) : 0;
         if (amount <= 0) return;
 
         if (target.IsAlive)
-            await CreatureCmd.Damage(choiceContext, target, amount,
+            await CreatureCmd.Damage(choiceContext, target, amount * 2,
                 ValueProp.Unpowered | ValueProp.Unblockable, Owner.Creature);
 
-        await Sow(choiceContext, amount);
     }
 
     protected override void OnUpgrade()

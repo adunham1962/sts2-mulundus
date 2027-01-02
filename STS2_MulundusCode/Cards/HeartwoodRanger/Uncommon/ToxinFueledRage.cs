@@ -15,7 +15,7 @@ public class ToxinFueledRage : HeartWoodRangerCard
 {
     
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/toxin_fueled_rage.png";
-    public ToxinFueledRage() : base(4, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    public ToxinFueledRage() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
         WithPower<ToxicRagePower>(1);
@@ -30,15 +30,7 @@ public class ToxinFueledRage : HeartWoodRangerCard
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        AddKeyword(CardKeyword.Innate);
     }
     
-    public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
-    {
-        if (power is PoisonPower && power.Owner == Owner.Creature && amount > 0)
-        {
-            EnergyCost.AddThisCombat(-1);
-        }
-        return Task.CompletedTask;
-    }
 }

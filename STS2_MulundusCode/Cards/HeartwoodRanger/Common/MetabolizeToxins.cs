@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Commands;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -12,11 +13,10 @@ public class MetabolizeToxins : HeartWoodRangerCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/metabolize.png";
 
-    public MetabolizeToxins() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+    public MetabolizeToxins() : base(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
     {
         WithKeyword(MulundusKeywords.Consume);
         WithKeyword(CardKeyword.Exhaust);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
         WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
         WithTags(MulundusTags.Wood);
     }
@@ -25,11 +25,11 @@ public class MetabolizeToxins : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        if (Owner.Creature.GetPowerAmount<PoisonPower>() <= 0)
+        if (play.Target is not { IsAlive: true } target || Owner.Creature.GetPowerAmount<PoisonPower>() <= 0)
             return;
 
         var amount = await Consume<PoisonPower>(Owner.Creature);
-        await Sow(choiceContext, amount);
+        await PowerCmd.Apply<PoisonPower>(choiceContext, target, amount, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

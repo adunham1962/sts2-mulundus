@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Commands;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,9 +13,9 @@ public class Wither : HeartWoodRangerCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/wither.png";
     
-    public Wither() : base(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+    public Wither() : base(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithPower<WeakPower>(3);
+        WithPower<StrengthPower>(3);
         WithKeyword(CardKeyword.Exhaust);
         WithTags(MulundusTags.Wood);
     }
@@ -23,11 +25,11 @@ public class Wither : HeartWoodRangerCard
         CardPlay play)
     {
         if (play.Target is null) return;
-        await CommonActions.Apply<WeakPower>(choiceContext, play.Target, this);
+        await PowerCmd.Apply<WitherStrengthPower>(choiceContext, play.Target, -DynamicVars.Strength.BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["WeakPower"].UpgradeValueBy(1);
+        RemoveKeyword(CardKeyword.Exhaust);
     }
 }

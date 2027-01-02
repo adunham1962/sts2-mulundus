@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,8 +15,8 @@ public class Longstrider : HeartWoodRangerCard
     public Longstrider() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<LongstriderPower>(1);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
-        WithBlock(9);
+        WithBlock(10);
+        WithTips(_ => [HoverTipFactory.FromPower<DexterityPower>()]);
     }
 
     protected override async Task OnPlay(

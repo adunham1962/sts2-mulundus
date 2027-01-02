@@ -17,8 +17,7 @@ public class CommuneWithNature : HeartWoodRangerCard
     public CommuneWithNature() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithCards(2);
-        WithPower<SownPower>(2);
-        WithKeyword(HeartwoodRangerKeywords.Sow);
+        WithPower<WisdomPower>(1);
         WithTags(MulundusTags.Wood);
     }
 
@@ -28,12 +27,11 @@ public class CommuneWithNature : HeartWoodRangerCard
     {
         var isFirst = IsFirstCardThisTurn;
         await CommonActions.Draw(this, choiceContext);
-        var amount = DynamicVars["SownPower"].IntValue;
-        await Sow(choiceContext, isFirst ? amount * 2 : amount);
+        if (isFirst) await CommonActions.ApplySelf<WisdomPower>(choiceContext, this);
     }
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        DynamicVars["WisdomPower"].UpgradeValueBy(1);
     }
 }

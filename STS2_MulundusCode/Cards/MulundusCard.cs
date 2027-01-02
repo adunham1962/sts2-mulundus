@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Combat;
+using System.Runtime.CompilerServices;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
@@ -81,7 +83,15 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
     protected async Task<int> ConsumeSown()
     {
         var amount = Owner.Creature.GetPowerAmount<SownPower>();
-        return amount > 0 ? await Consume<SownPower>(Owner.Creature) : 0;
+        if (amount <= 0) return 0;
+        var consumed = await Consume<SownPower>(Owner.Creature);
+        if (consumed > 0 && CombatState is not null && Owner.PlayerCombatState is not null)
+        {
+            var tracker = CultivationTurns.GetValue(Owner, _ => new CultivationTurn());
+            tracker.Combat = CombatState;
+            tracker.Turn = Owner.PlayerCombatState.TurnNumber;
+        }
+        return consumed;
     }
 
     protected Task Cultivate<TPower>(PlayerChoiceContext context, Creature? target) where TPower : PowerModel =>
@@ -163,4 +173,15 @@ public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, T
         return creature.Monster?.NextMove.Intents.Any(intent => intent.IntentType == intentType) ?? false;
     }
     
+
+    private sealed class CultivationTurn
+    {
+        public ICombatState? Combat;
+        public int Turn;
+    }
+    private static readonly ConditionalWeakTable<Player, CultivationTurn> CultivationTurns = new();
+
+    protected bool HasCultivatedThisTurn => CombatState is not null && Owner.PlayerCombatState is not null &&
+        CultivationTurns.TryGetValue(Owner, out var tracker) &&
+        ReferenceEquals(tracker.Combat, CombatState) && tracker.Turn == Owner.PlayerCombatState.TurnNumber;
 }

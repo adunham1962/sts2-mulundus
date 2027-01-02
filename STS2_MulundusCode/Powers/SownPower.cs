@@ -1,3 +1,5 @@
+using STS2_Mulundus.STS2_MulundusCode.Cards.Token;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,7 +15,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 public class SownPower : STS2_MulundusPower
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Cultivate)];
+        [..base.ExtraHoverTips, HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Cultivate), HoverTipFactory.FromKeyword(MulundusKeywords.Consume), HoverTipFactory.FromCard<Goodberry>()];
 
     public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/sown_power.png";
     public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/sown_power.png";
@@ -48,5 +50,18 @@ public class SownPower : STS2_MulundusPower
 
         Flash();
         await PowerCmd.ModifyAmount(choiceContext, this, energy, card.Owner.Creature, card);
+    }
+
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
+        IEnumerable<Creature> participants)
+    {
+        if (side != Owner.Side || !participants.Contains(Owner) || !Owner.IsAlive ||
+            Owner.Player is not { } player || Owner.CombatState is not { } combat || Amount < 10)
+            return;
+
+        Flash();
+        await PowerCmd.ModifyAmount(choiceContext, this, -10, Owner, null);
+        var berry = combat.CreateCard<Goodberry>(player);
+        await CardPileCmd.AddGeneratedCardToCombat(berry, PileType.Hand, player);
     }
 }

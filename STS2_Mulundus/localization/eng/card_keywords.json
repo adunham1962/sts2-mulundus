@@ -20,7 +20,7 @@
   "STS2_MULUNDUS-BRUTISH.description": "This card gains additional [gold]Block[/gold] equal to your [gold]Strength[/gold] rather than your [gold]Dexterity[/gold].",
   "STS2_MULUNDUS-BRUTISH.title": "Brutish",
   "STS2_MULUNDUS-SOW.title": "Sow",
-  "STS2_MULUNDUS-SOW.description": "Gain the specified amount of [color=#C49A6C]Sown[/color] to [color=#C49A6C]cultivate[/color] later.",
+  "STS2_MULUNDUS-SOW.description": "Gain the specified amount of [color=#C49A6C]Sown[/color] to [color=#C49A6C]Cultivate[/color] later. At the end of your turn, if you have 10 or more [color=#C49A6C]Sown[/color], [gold]Consume[/gold] 10 and add a [gold]Goodberry[/gold] to your [gold]Hand[/gold].",
   "STS2_MULUNDUS-CULTIVATE.title": "Cultivate",
   "STS2_MULUNDUS-CULTIVATE.description": "Consume all your [color=#C49A6C]Sown[/color] resources. Perform the specified effect using the amount consumed for each indicated target. If you have no [color=#C49A6C]Sown[/color], the Cultivate effect does nothing."
 }
