@@ -14,23 +14,12 @@ public class ReforgedSoul : ConstructedCardModel
     {
         WithCards(2);
     }
-    private int _timesPlayedThisCombat;
-    private int TimesPlayedThisCombat
-    {
-        get => _timesPlayedThisCombat;
-        set
-        {
-            AssertMutable();
-            _timesPlayedThisCombat = value;
-        }
-    }
-    
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         await CommonActions.Draw(this, choiceContext);
-        TimesPlayedThisCombat++;
+        DynamicVars.Cards.BaseValue += 1;
         EnergyCost.AddThisCombat(1);
     }
 

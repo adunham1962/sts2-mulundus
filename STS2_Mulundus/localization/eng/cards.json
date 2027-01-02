@@ -114,7 +114,7 @@
   "STS2_MULUNDUS-JAKE.title": "Jake",
   "STS2_MULUNDUS-ALJMOR.description": "Gain 1 [gold]Dexterity[/gold].",
   "STS2_MULUNDUS-ALJMOR.title": "Aljmor",
-  "STS2_MULUNDUS-REFORGED_SOUL.description": "Draw {Cards:diff()} cards.\nIncrease this card's cost by 1.",
+  "STS2_MULUNDUS-REFORGED_SOUL.description": "Draw {Cards:diff()} cards.\nIncrease this card's cost and draw by 1 this combat.",
   "STS2_MULUNDUS-REFORGED_SOUL.title": "Reforged Soul",
   "STS2_MULUNDUS-WRATH_OF_NATURE.description": "[gold]Exhaust[/gold] your [gold]Discard Pile[/gold].\nDeal {Damage:diff()} damage to ALL enemies for each card exhausted.",
   "STS2_MULUNDUS-WRATH_OF_NATURE.title": "Wrath of Nature",

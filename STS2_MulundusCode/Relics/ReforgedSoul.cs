@@ -2,6 +2,8 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Entities.Players;
+using STS2_Mulundus.STS2_MulundusCode.Character;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
@@ -17,6 +19,8 @@ public class ReforgedSoul() : STS2_MulundusRelic
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;
     
+    public override bool IsAllowedAtNeow(Player player) => player.Character is HeartwoodRanger;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromCard<Cards.Ancient.ReforgedSoul>()
     ];
