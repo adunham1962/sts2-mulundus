@@ -18,7 +18,7 @@ public class WeirdingWood : HeartWoodRangerCard
         WithTags(MulundusTags.Wood);
         WithKeyword(CardKeyword.Exhaust);
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
     }
 
     protected override async Task OnPlay(

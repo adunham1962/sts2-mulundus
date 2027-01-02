@@ -14,7 +14,7 @@ public class Forage : HeartWoodRangerCard
 {
     public Forage() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromPower<SownPower>()]);
+        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
         WithTags(MulundusTags.Wood);
     }

@@ -12,7 +12,7 @@ namespace STS2_Mulundus.STS2_MulundusCode.Powers;
 public class CarboLoadPower : STS2_MulundusPower
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [..base.ExtraHoverTips, HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Sow), HoverTipFactory.FromPower<SownPower>()];
+        [..base.ExtraHoverTips, HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromKeyword(HeartwoodRangerKeywords.Sow)];
 
     public override string CustomPackedIconPath => "res://STS2_Mulundus/images/powers/carbo_load_power.png";
     public override string CustomBigIconPath => "res://STS2_Mulundus/images/powers/carbo_load_power.png";

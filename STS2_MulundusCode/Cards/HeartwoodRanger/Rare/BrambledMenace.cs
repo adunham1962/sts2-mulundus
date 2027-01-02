@@ -13,7 +13,7 @@ public class BrambledMenace : HeartWoodRangerCard
     public BrambledMenace() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ThornsPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>()]);
         WithTags(MulundusTags.Wood);
     }
 

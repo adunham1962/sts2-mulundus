@@ -15,7 +15,7 @@ public class ToxicStrength : HeartWoodRangerCard
     public ToxicStrength() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<PoisonPower>(), HoverTipFactory.FromPower<StrengthPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>(), HoverTipFactory.FromPower<StrengthPower>()]);
     }
 
     protected override async Task OnPlay(

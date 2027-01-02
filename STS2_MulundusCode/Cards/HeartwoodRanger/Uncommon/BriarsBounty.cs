@@ -22,7 +22,7 @@ public class BriarsBounty : HeartWoodRangerCard
         WithDamage(8);
         WithTags(MulundusTags.Wood);
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ConstrictingVinesPower>(), HoverTipFactory.FromCard<Goodberry>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<ConstrictingVinesPower>(), HoverTipFactory.FromCard<Goodberry>()]);
     }
     
     protected override async Task OnPlay(

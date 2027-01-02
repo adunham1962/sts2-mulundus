@@ -15,7 +15,7 @@ public class CarboLoad : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/carbo_load.png";
     public CarboLoad() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>(), HoverTipFactory.FromPower<SownPower>()]);
+        WithTips(_ => [HoverTipFactory.FromCard<Goodberry>()]);
         WithPower<CarboLoadPower>(1);
         WithKeyword(HeartwoodRangerKeywords.Sow);
         WithKeyword(CardKeyword.Exhaust);

@@ -21,7 +21,7 @@ public class BrambledLegion : HeartWoodRangerCard
     {
         WithCalculatedBlock(0, (card, _) => card.Owner.Creature.GetPowerAmount<SownPower>());
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ThornsPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<ThornsPower>()]);
         WithKeyword(CardKeyword.Exhaust);
         WithTags(MulundusTags.Wood);
     }

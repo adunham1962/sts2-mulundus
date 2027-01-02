@@ -1,5 +1,3 @@
-using STS2_Mulundus.STS2_MulundusCode.Powers;
-using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,7 +13,6 @@ public class MagmaSurge: ConstructedCardModel
     
     public MagmaSurge() : base(0, CardType.Attack, CardRarity.Ancient, TargetType.RandomEnemy)
     {
-        WithTips(_ => [HoverTipFactory.FromPower<DrenchedPower>()]);
         WithDamage(12);
         WithTags(MulundusTags.Fire);
     }

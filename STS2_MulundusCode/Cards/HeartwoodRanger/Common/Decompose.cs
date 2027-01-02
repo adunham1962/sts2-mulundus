@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using STS2_Mulundus.STS2_MulundusCode.Cards.Token;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 
@@ -18,7 +17,6 @@ public class Decompose : HeartWoodRangerCard
     {
         WithTip(CardKeyword.Exhaust);
         WithKeyword(HeartwoodRangerKeywords.Sow);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>()]);
         WithTags(MulundusTags.Wood);
     }
 

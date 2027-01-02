@@ -13,7 +13,7 @@ public class BloomingForm : HeartWoodRangerCard
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/blooming_form.png";
     public BloomingForm() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromKeyword(CardKeyword.Exhaust)]);
+        WithTips(_ => [HoverTipFactory.FromKeyword(CardKeyword.Exhaust)]);
         WithPower<BloomingFormPower>(1);
         WithKeyword(HeartwoodRangerKeywords.Sow);
         WithTags(MulundusTags.Wood);

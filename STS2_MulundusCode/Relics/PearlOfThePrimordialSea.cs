@@ -1,5 +1,3 @@
-using STS2_Mulundus.STS2_MulundusCode.Powers;
-using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -14,9 +12,6 @@ namespace STS2_Mulundus.STS2_MulundusCode.Relics;
 [Pool(typeof(EventRelicPool))]
 public class PearlOfThePrimordialSea : STS2_MulundusRelic
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [..base.ExtraHoverTips, HoverTipFactory.FromPower<DrenchedPower>(), HoverTipFactory.FromPower<SownPower>()];
-
     public override RelicRarity Rarity => RelicRarity.Ancient;
     
     public override string PackedIconPath => "res://STS2_Mulundus/images/relics/pearl_of_the_primordial_sea.png";

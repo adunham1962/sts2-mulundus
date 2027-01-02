@@ -17,7 +17,7 @@ public class MetabolizeToxins : HeartWoodRangerCard
         WithKeyword(MulundusKeywords.Consume);
         WithKeyword(CardKeyword.Exhaust);
         WithKeyword(HeartwoodRangerKeywords.Sow);
-        WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>(), HoverTipFactory.FromPower<SownPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
         WithTags(MulundusTags.Wood);
     }
 

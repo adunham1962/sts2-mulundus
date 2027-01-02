@@ -41,7 +41,7 @@
   "STS2_MULUNDUS-DRAGON_TITANS_SCALE.description": "At the start of your turn, gain [gold]Block[/gold] and deal damage to ALL enemies equal to the turn number.",
   "STS2_MULUNDUS-DRAGON_TITANS_SCALE.flavor": "",
   "STS2_MULUNDUS-DRAGON_TITANS_SCALE.title": "Dragon Titan's Scale",
-  "STS2_MULUNDUS-HOARDKEEPERS_FANG.description": "Whenever you gain gold, heal 3 HP.",
+  "STS2_MULUNDUS-HOARDKEEPERS_FANG.description": "At the start of combat, gain [blue]1[/blue] [gold]Strength[/gold] for every [blue]250[/blue] Gold you have.",
   "STS2_MULUNDUS-HOARDKEEPERS_FANG.flavor": "",
   "STS2_MULUNDUS-HOARDKEEPERS_FANG.title": "Hoardkeeper's Fang",
   "STS2_MULUNDUS-THE_FIRST_FLAME.description": "On pickup, [gold]Enchant[/gold] 2 Attacks with [purple]Vigorous[/purple] 8.\nEach floor, take 1 damage.",

@@ -15,7 +15,7 @@ public class ToxicFortitude : HeartWoodRangerCard
     {
         WithCalculatedBlock(12, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<PoisonPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
         WithKeyword(MulundusKeywords.Brutish);
     }
 

@@ -1,4 +1,3 @@
-using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -17,7 +16,6 @@ public class TideOfRenewal : ConstructedCardModel
     public TideOfRenewal()
         : base(1, CardType.Skill, CardRarity.Ancient, TargetType.Self)
     {
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>()]);
         WithBlock(7);
         WithPower<DrenchedPower>(3);
         WithTags(MulundusTags.Water);

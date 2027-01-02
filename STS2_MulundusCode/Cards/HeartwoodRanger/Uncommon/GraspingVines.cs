@@ -15,7 +15,7 @@ public class GraspingVines : HeartWoodRangerCard
     {
         WithDamage(6);
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<ConstrictingVinesPower>()]);
         WithTags(MulundusTags.Wood);
     }
     

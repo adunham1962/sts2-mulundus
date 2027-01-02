@@ -1,5 +1,5 @@
 using BaseLib.Utils;
-using MegaCrit.Sts2.Core.Commands;
+using STS2_Mulundus.STS2_MulundusCode.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using STS2_Mulundus.STS2_MulundusCode.Character;
@@ -10,14 +10,15 @@ namespace STS2_Mulundus.STS2_MulundusCode.Cards.HeartwoodRanger.Uncommon;
 public class CommuneWithNature : HeartWoodRangerCard
 {
     public override string PortraitPath => "res://STS2_Mulundus/images/card_portraits/commune_with_nature.png";
-    private bool GainEnergy => !Instance.History.CardPlaysFinished.Any(e => e.HappenedThisTurn(CombatState) && e.CardPlay.Card.Owner == Owner);
+    private bool IsFirstCardThisTurn => !Instance.History.CardPlaysFinished.Any(e => e.HappenedThisTurn(CombatState) && e.CardPlay.Card.Owner == Owner);
 
-    protected override bool ShouldGlowGoldInternal => GainEnergy;
+    protected override bool ShouldGlowGoldInternal => IsFirstCardThisTurn;
     
     public CommuneWithNature() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         WithCards(2);
-        WithEnergy(1);
+        WithPower<SownPower>(2);
+        WithKeyword(HeartwoodRangerKeywords.Sow);
         WithTags(MulundusTags.Wood);
     }
 
@@ -25,11 +26,10 @@ public class CommuneWithNature : HeartWoodRangerCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
+        var isFirst = IsFirstCardThisTurn;
         await CommonActions.Draw(this, choiceContext);
-        if (GainEnergy)
-        {
-            await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
-        }
+        var amount = DynamicVars["SownPower"].IntValue;
+        await Sow(choiceContext, isFirst ? amount * 2 : amount);
     }
 
     protected override void OnUpgrade()

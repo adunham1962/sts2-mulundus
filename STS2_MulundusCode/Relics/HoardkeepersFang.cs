@@ -18,9 +18,7 @@ public class HoardkeepersFang : STS2_MulundusRelic
     private const int GoldPerStrength = 250;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromPower<StrengthPower>()
-    ];
+        [HoverTipFactory.FromPower<StrengthPower>()];
 
     public override async Task BeforeCombatStart()
     {

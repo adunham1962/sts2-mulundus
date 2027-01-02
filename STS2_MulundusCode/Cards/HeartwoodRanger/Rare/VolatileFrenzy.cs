@@ -20,7 +20,7 @@ public class VolatileFrenzy : HeartWoodRangerCard
     {
         WithCalculatedDamage(0, 3, (card, _) => card.Owner.Creature.GetPowerAmount<PoisonPower>());
         WithKeyword(HeartwoodRangerKeywords.Cultivate);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>(), HoverTipFactory.FromPower<PoisonPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<PoisonPower>()]);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

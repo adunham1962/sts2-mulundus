@@ -7,32 +7,13 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 
 namespace STS2_Mulundus.STS2_MulundusCode.Cards;
 
-public abstract class MulundusCard : ConstructedCardModel
+public abstract class MulundusCard(int cost, CardType type, CardRarity rarity, TargetType target) :
+    ConstructedCardModel(cost, type, rarity, target)
 {
-    protected MulundusCard(int cost, CardType type, CardRarity rarity, TargetType target)
-        : base(cost, type, rarity, target)
-    {
-        // Elemental subtypes and related keywords aren't PowerVars.
-        WithTips(GetMechanicHoverTips);
-    }
-
-    private static IEnumerable<IHoverTip> GetMechanicHoverTips(CardModel card)
-    {
-        if ((card.IsWater() && (card.Type == CardType.Attack || card.GainsBlock)) || card.IsFire() || card.IsWood())
-            yield return HoverTipFactory.FromPower<DrenchedPower>();
-        if (card.IsWater() || card.IsWood() ||
-            card.Keywords.Contains(HeartwoodRangerKeywords.Sow) ||
-            card.Keywords.Contains(HeartwoodRangerKeywords.Cultivate))
-            yield return HoverTipFactory.FromPower<SownPower>();
-        if (card.Keywords.Contains(EmeraldMonkKeywords.Sink))
-            yield return HoverTipFactory.FromKeyword(EmeraldMonkKeywords.Stance);
-    }
-
     protected IEnumerable<CardModel> LatestCardsCreated = [];
     protected bool ShouldGlowGoldFromBalance => HasBalanceEffect && Owner.IsBalanced();
 

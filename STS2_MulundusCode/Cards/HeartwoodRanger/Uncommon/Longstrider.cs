@@ -1,7 +1,6 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using STS2_Mulundus.STS2_MulundusCode.Powers;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 
@@ -15,7 +14,6 @@ public class Longstrider : HeartWoodRangerCard
     {
         WithPower<LongstriderPower>(1);
         WithKeyword(HeartwoodRangerKeywords.Sow);
-        WithTips(_ => [HoverTipFactory.FromPower<SownPower>()]);
         WithBlock(9);
     }
 

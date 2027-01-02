@@ -1,4 +1,3 @@
-using STS2_Mulundus.STS2_MulundusCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
@@ -29,7 +28,7 @@ public class PrimordialCoal : STS2_MulundusRelic
     private bool _usedThisTurn;
     private CardPlay? _pendingPlay;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [..HoverTipFactory.FromEnchantment<Firebending>(), HoverTipFactory.FromPower<DrenchedPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<Firebending>();
 
     public override async Task AfterObtained()
     {

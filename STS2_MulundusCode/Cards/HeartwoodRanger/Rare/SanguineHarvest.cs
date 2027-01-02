@@ -19,7 +19,7 @@ public class SanguineHarvest : HeartWoodRangerCard
         WithDamage(10);
         WithKeyword(MulundusKeywords.Consume);
         WithKeyword(HeartwoodRangerKeywords.Sow);
-        WithTips(_ => [HoverTipFactory.FromPower<BleedPower>(), HoverTipFactory.FromPower<SownPower>()]);
+        WithTips(_ => [HoverTipFactory.FromPower<BleedPower>()]);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
