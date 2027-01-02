@@ -1,7 +1,6 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Events;
 using STS2_Mulundus.STS2_MulundusCode.Character;
 using MegaCrit.Sts2.Core.Models.Events;
 using STS2_Mulundus.STS2_MulundusCode.Relics;
@@ -10,7 +9,10 @@ namespace STS2_Mulundus.STS2_MulundusCode.Ancients;
 
 public class TheRaspberryKing : CustomAncientModel
 {
-    protected override OptionPools MakeOptionPools => BuildPools(true);
+    // Canonical models expose all options for asset preloading. Mutable event instances
+    // have their own pool cache and an Owner before BaseLib rolls the options.
+    protected override OptionPools MakeOptionPools =>
+        BuildPools(Owner is null || Owner.Character is HeartwoodRanger);
 
     private OptionPools BuildPools(bool heartwood)
     {
@@ -44,10 +46,6 @@ public class TheRaspberryKing : CustomAncientModel
         }
         return new OptionPools(first, second, third);
     }
-
-    protected override IReadOnlyList<EventOption> GenerateInitialOptions() =>
-        BuildPools(Owner!.Character is HeartwoodRanger).Roll(Rng, Owner.RunState)
-            .Select(option => RelicOption(option.ModelForOption)).ToList();
 
     public override bool ShouldForceSpawn(ActModel act, AncientEventModel? rngChosenAncient) => rngChosenAncient is Neow;
 
